@@ -31,7 +31,7 @@
       ],
       "icon": "icons/workflow-zimage.svg",
       "mirrors": [
-        "packages/workflow-zimage-1.0.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-zimage-1.0.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -52,7 +52,7 @@
       "publishedAt": "2026-11-21T10:30:00.000Z",
       "updatedAt": "2026-12-01T22:30:00.000Z",
       "format": "package",
-      "url": "packages/workflow-zimage-1.0.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-zimage-1.0.1.zip",
       "sha256": "a5f3281ea9d4f7877fe773e9c54ce03d33f26dcfbde44ab5bd59b08cbd165485",
       "resources": [
         "zimage"
@@ -81,7 +81,7 @@
       ],
       "icon": "icons/workflow-moss.svg",
       "mirrors": [
-        "packages/workflow-moss-1.0.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-moss-1.0.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -102,7 +102,7 @@
       "publishedAt": "2026-11-21T10:30:00.000Z",
       "updatedAt": "2026-12-01T22:30:00.000Z",
       "format": "package",
-      "url": "packages/workflow-moss-1.0.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-moss-1.0.1.zip",
       "sha256": "4c1b6f1d9986f5bf45fff4f9e036703329c46e767d985051b250037324b03563",
       "resources": [
         "moss",
@@ -133,7 +133,7 @@
       ],
       "icon": "icons/workflow-krea2.svg",
       "mirrors": [
-        "packages/workflow-krea2-1.0.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-krea2-1.0.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -154,7 +154,7 @@
       "publishedAt": "2026-11-21T10:30:00.000Z",
       "updatedAt": "2026-12-01T22:30:00.000Z",
       "format": "package",
-      "url": "packages/workflow-krea2-1.0.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-krea2-1.0.1.zip",
       "sha256": "f411f14cf9dabfb5e68e87f34fffc432687096febe7a678822018636f0651583",
       "resources": [
         "krea2",
@@ -190,7 +190,7 @@
       ],
       "icon": "icons/workflow-qwen21.svg",
       "mirrors": [
-        "packages/workflow-qwen21-1.0.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-qwen21-1.0.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -211,7 +211,7 @@
       "publishedAt": "2026-11-21T10:30:00.000Z",
       "updatedAt": "2026-12-01T22:30:00.000Z",
       "format": "package",
-      "url": "packages/workflow-qwen21-1.0.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-qwen21-1.0.1.zip",
       "sha256": "379eaf81b0045e5af08f392ccd333b253ee768bd798ae22d33f4ea4ea32c3167",
       "resources": [
         "qwen21",
@@ -248,7 +248,7 @@
       ],
       "icon": "icons/workflow-h3.svg",
       "mirrors": [
-        "packages/workflow-h3-1.0.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-h3-1.0.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -269,7 +269,7 @@
       "publishedAt": "2026-11-21T10:30:00.000Z",
       "updatedAt": "2026-12-01T22:30:00.000Z",
       "format": "package",
-      "url": "packages/workflow-h3-1.0.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-h3-1.0.1.zip",
       "sha256": "c6603ce8fe2236fbdc0f73f97675a84e7572af431d0eb157dea90d00d0b09ba8",
       "resources": [
         "h3",
@@ -308,7 +308,7 @@
       ],
       "icon": "icons/workflow-h3image.svg",
       "mirrors": [
-        "packages/workflow-h3image-1.0.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-h3image-1.0.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -329,7 +329,7 @@
       "publishedAt": "2026-11-21T10:30:00.000Z",
       "updatedAt": "2026-12-01T22:30:00.000Z",
       "format": "package",
-      "url": "packages/workflow-h3image-1.0.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-h3image-1.0.1.zip",
       "sha256": "3760477bc848baa860b6dbb644ab382978efeba68705bd71885f7d38017f6563",
       "resources": [
         "h3-image",
@@ -360,7 +360,7 @@
       ],
       "icon": "icons/workflow-upscale.svg",
       "mirrors": [
-        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/workflow-upscale-1.0.0.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-upscale-1.0.0.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -381,7 +381,7 @@
       "publishedAt": "2026-11-21T10:30:00.000Z",
       "updatedAt": "2026-11-21T10:30:00.000Z",
       "format": "package",
-      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/workflow-upscale-1.0.0.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/workflow-upscale-1.0.0.zip",
       "sha256": "f8a9c56592bc092e55b031c9a649b3f417877efd6678b8a9644c47200866cfc1",
       "resources": [
         "upscale",
@@ -413,7 +413,7 @@
         "反推"
       ],
       "mirrors": [
-        "image-toolkit.js"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/image-toolkit.js"
       ],
       "featured": false,
       "trust": "official",
@@ -434,7 +434,7 @@
       "publishedAt": "2026-11-19T12:00:00.000Z",
       "updatedAt": "2026-12-01T19:50:00.000Z",
       "format": "module",
-      "url": "image-toolkit.js",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/image-toolkit.js",
       "resources": [
         "krea2-four-view",
         "krea2_edit_node",
@@ -481,7 +481,7 @@
         "参考加速"
       ],
       "mirrors": [
-        "packages/video-toolkit-1.2.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/video-toolkit-1.2.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -502,7 +502,7 @@
       "publishedAt": "2026-11-19T12:00:00.000Z",
       "updatedAt": "2026-12-01T21:00:00.000Z",
       "format": "package",
-      "url": "packages/video-toolkit-1.2.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/video-toolkit-1.2.1.zip",
       "sha256": "106904c5ef5fbb133755b2852fad1bea89e19256d9fe05b0c746eb465f14cf6d",
       "resources": [
         "upscale",
@@ -540,7 +540,7 @@
         "DWD"
       ],
       "mirrors": [
-        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/video-toolkit-draft-1.2.2.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/video-toolkit-draft-1.2.2.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -561,7 +561,7 @@
       "publishedAt": "2026-11-21T00:00:00.000Z",
       "updatedAt": "2026-11-25T15:30:00.000Z",
       "format": "package",
-      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/video-toolkit-draft-1.2.2.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/video-toolkit-draft-1.2.2.zip",
       "sha256": "f8ff38dd98f66735218b71644e481fa74b0226c2179ea7e9efc87fbea218a329",
       "resources": [
         "h3-fused-draft"
@@ -592,7 +592,7 @@
         "云端"
       ],
       "mirrors": [
-        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/prompt-toolkit-1.0.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/prompt-toolkit-1.0.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -614,7 +614,7 @@
       "publishedAt": "2026-11-19T14:30:00.000Z",
       "updatedAt": "2026-11-24T05:35:48Z",
       "format": "package",
-      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/prompt-toolkit-1.0.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/prompt-toolkit-1.0.1.zip",
       "sha256": "53a7cb255110442cda27de3c7d6c1a3bcc08010f2471b69574069546aca021bc",
       "resources": [
         "prompt-local",
@@ -646,7 +646,7 @@
         "多选"
       ],
       "mirrors": [
-        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/selection-toolkit.js"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/selection-toolkit.js"
       ],
       "featured": false,
       "trust": "official",
@@ -665,7 +665,7 @@
       "publishedAt": "2026-11-19T15:40:00.000Z",
       "updatedAt": "2026-12-01T19:00:00.000Z",
       "format": "module",
-      "url": "selection-toolkit.js",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/selection-toolkit.js",
       "icon": "icons/selection-toolkit.svg"
     },
     {
@@ -690,7 +690,7 @@
         "生成"
       ],
       "mirrors": [
-        "packages/free-card-1.1.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/free-card-1.1.1.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -710,7 +710,7 @@
       "publishedAt": "2026-11-19T15:40:00.000Z",
       "updatedAt": "2026-12-01T19:30:00.000Z",
       "format": "package",
-      "url": "packages/free-card-1.1.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/free-card-1.1.1.zip",
       "sha256": "3393c0898dd4ead6ea18f2e2860806eb560460b295984ee52585961eb9db9367",
       "icon": "icons/free-card.svg"
     },
@@ -736,7 +736,7 @@
         "图像"
       ],
       "mirrors": [
-        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/generation-preview-1.1.0.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/generation-preview-1.1.0.zip"
       ],
       "featured": false,
       "trust": "official",
@@ -756,7 +756,7 @@
       "publishedAt": "2026-11-21T00:00:00.000Z",
       "updatedAt": "2026-11-21T00:00:00.000Z",
       "format": "package",
-      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/generation-preview-1.1.0.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/generation-preview-1.1.0.zip",
       "sha256": "61f0b4df4b11246f14de8b844b20a1ad3b93fa2313aaf11979f5007e08da537a",
       "resources": [
         "kjnodes",
@@ -787,7 +787,7 @@
       ],
       "icon": "icons/model3d.svg",
       "mirrors": [
-        "packages/model3d-1.1.1.zip"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/model3d-1.1.1.zip"
       ],
       "featured": true,
       "trust": "official",
@@ -808,7 +808,7 @@
       "publishedAt": "2026-11-19T08:00:00.000Z",
       "updatedAt": "2026-12-01T22:30:00.000Z",
       "format": "package",
-      "url": "packages/model3d-1.1.1.zip",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/packages/model3d-1.1.1.zip",
       "sha256": "c2b8f3e7772033098642cb5fe52c25eb6c3ec650600385d8ffcee9fa4b8aa8cf",
       "resources": [
         "image3d-scene",
@@ -841,7 +841,7 @@
         "画布"
       ],
       "mirrors": [
-        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/right-click-gestures.js"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/right-click-gestures.js"
       ],
       "featured": false,
       "trust": "official",
@@ -860,7 +860,7 @@
       "publishedAt": "2026-11-25T15:30:00.000Z",
       "updatedAt": "2026-11-25T16:10:00.000Z",
       "format": "module",
-      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/right-click-gestures.js",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/right-click-gestures.js",
       "icon": "icons/right-click-gestures.svg"
     },
     {
@@ -897,12 +897,12 @@
         "fs": "none"
       },
       "mirrors": [
-        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/comfyui-lora.js"
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/comfyui-lora.js"
       ],
       "publishedAt": "2026-12-01T00:00:00.000Z",
       "updatedAt": "2026-12-01T00:00:00.000Z",
       "format": "module",
-      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/comfyui-lora.js",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/comfyui-lora.js",
       "icon": "icons/comfyui-lora.svg"
     }
   ]
