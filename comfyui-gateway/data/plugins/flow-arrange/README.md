@@ -1,6 +1,6 @@
 # 流光线与卡片对齐整理 · flow-arrange
 
-无界画布 / infinite-canvas 单文件插件。作者 **Tangso**，版本 **1.0.0**。LOGO：发光流线穿过卡片。
+无涯画布 / infinite-canvas 单文件插件。作者 **Tangso**，版本 **1.0.0**。LOGO：发光流线穿过卡片。
 
 由两个插件合并而成，一份装完三件事都有：
 
@@ -98,7 +98,7 @@ node tools/merge.mjs --no-catalog   # 发布版 → index.release.js（会自检
 2. **模块 URL**：
    - `http://127.0.0.1:3077/flow-arrange-1.0.0.js`（画布同源，零跨域）
    - `http://127.0.0.1:8765/flow-arrange-1.0.0.js`（带 CORS 的本地分发服务，`node tools/serve.mjs`）
-3. **直接放目录**：宿主启动时扫描 `G:\0无界画布\插件\`（指向 `comfyui-gateway\data\plugins`），把文件夹丢进去即可。
+3. **直接放目录**：宿主启动时扫描 `G:\0无涯画布\插件\`（指向 `comfyui-gateway\data\plugins`），把文件夹丢进去即可。
 
 升级 = 同 id 重新安装 / 覆盖文件，然后刷新画布页。旧的「流光线与对齐」要停用，否则注册 id 冲突。
 

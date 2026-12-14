@@ -8,13 +8,13 @@ const _0x14f2a5=_0x74b0,_0x73c816=_0x74b0;(function(_0x5d29fd,_0x302f2c){const _
 }
 
 function __arrangeModule() {
-// 整理（Arrange）· 无界画布插件 v2.0.13
+// 整理（Arrange）· 无涯画布插件 v2.0.13
 // 面板 = 列数 + 行数（两者联动反推）+ 紧凑模式 + 完成。
 // 走宿主原生 selectionActions 槽位：选中 ≥2 张卡片时，在选中工具条里
 // （和「打组 / 解组」同一排、同一套样式）出现「整理」，点开是列数面板。
 // 排布算法与宿主内置宫格一致：行容差 100 排序、每列宽度取该列最宽、间距 40。
 //
-// 依赖的宿主契约（无界画布 0.25.x）：
+// 依赖的宿主契约（无涯画布 0.25.x）：
 //   ctx.canvas.selectionActions.register({ id, title, label, icon, when, run })
 //   run({ nodes, host })，host.getNodes() / host.getNode(id) / host.updateNode(id, { position })
 //   node = { id, type, title, position:{x,y}, width, height, metadata }
