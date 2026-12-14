@@ -904,6 +904,53 @@
       "format": "module",
       "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/comfyui-lora.js",
       "icon": "icons/comfyui-lora.svg"
+    },
+    {
+      "id": "drama-studio",
+      "name": "整剧创作",
+      "version": "2.1.0",
+      "kind": "feature",
+      "summary": "文案/剧本/分镜脚本 → 本地 LLM 分镜与资产提取 → 画布节点跑图 → Studio 一键成片。",
+      "description": "整剧创作插件：三选一输入（文案/剧本/分镜脚本）→ 本地 LLM 提取分镜与资产 → 铺成画布节点跑图/视频 → Studio 一键成片。含分镜脚本、角色设定图、镜头视频节点与整片合成链路。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "工作流",
+        "视频",
+        "创作"
+      ],
+      "tags": [
+        "整剧创作",
+        "分镜",
+        "剧本",
+        "短剧",
+        "Studio"
+      ],
+      "mirrors": [
+        "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/drama-studio.js"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "2.1.0 · 整剧创作：分镜/资产提取、画布铺节点、Studio 一键成片。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z",
+      "format": "module",
+      "url": "https://www.modelscope.cn/datasets/ranxuan/wuya-canvas-plugins/resolve/master/drama-studio.js"
     }
   ]
 }
