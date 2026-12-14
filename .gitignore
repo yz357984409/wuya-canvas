@@ -1,0 +1,38 @@
+# runtimes & compiled launcher bundle (rebuilt / provided separately)
+node/
+launcher/app/
+*.exe
+*.dll
+
+# dependencies (reinstall: npm ci inside comfyui-gateway)
+node_modules/
+
+# runtime state / generated outputs / caches
+comfyui-gateway/data/outputs/
+comfyui-gateway/data/runtime-cache/
+comfyui-gateway/data/tasks.json
+comfyui-gateway/data/swap-chain/
+comfyui-gateway/data/te-man-quarantine/
+
+# local machine-specific config (keep config.example.json instead)
+launcher/config.json
+
+# logs / pid files
+*.log
+*.pid
+
+# backups / update artifacts
+*.bak
+*.bak-*
+*.BAK-*
+*.BEFORE-*
+*.bak-before-*
+.update/
+.update-backup/
+
+# dead build artifact (index.html references index-DRTkV5q2.js)
+index-DRTkV5q_.js
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Free card">
+  <rect width="48" height="48" rx="12" fill="#0f172a"/><rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="9.5" y="12.5" width="29" height="23" rx="5" fill="none" stroke="#fb7185" stroke-width="3"/>
+      <path d="M15 20h12M15 25h8" stroke="#fda4af" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M33 27.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#fecdd3"/>
+</svg>

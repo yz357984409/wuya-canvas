@@ -1,0 +1,59 @@
+{
+  "id": "prompt-toolkit",
+  "name": "提示词优化与反推",
+  "version": "1.0.1",
+  "kind": "mixed",
+  "apiVersion": 1,
+  "defaultEnabled": false,
+  "description": "提示词优化（本地/云端）与文本面板反推引擎（Qwen3.5 / 云端），随包附带 h3-prompt-writing skill 与提示词工作流模板。",
+  "engines": {
+    "canvas": ">=0.24",
+    "gateway": ">=0.24",
+    "comfyui": ">=0.44"
+  },
+  "client": {
+    "entry": "index.js",
+    "inject": [
+      "canvas"
+    ]
+  },
+  "gateway": {
+    "entry": "gateway/index.js",
+    "inject": [
+      "gateway"
+    ]
+  },
+  "contributes": {
+    "promptOptimize": [
+      "image",
+      "video"
+    ],
+    "promptModels": [
+      "image"
+    ],
+    "routes": [
+      "/v1/prompts/optimize",
+      "/v1/prompts/optimize-image",
+      "/v1/prompts/caption",
+      "/plugins/prompt-toolkit/version",
+      "/plugins/prompt-toolkit/skills"
+    ],
+    "resources": [
+      "prompt-local",
+      "prompt_llama_node",
+      "prompt_te_man"
+    ],
+    "skills": [
+      "h3-prompt-writing"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "gateway",
+      "cloud"
+    ],
+    "secrets": "none",
+    "storage": "plugin",
+    "fs": "plugin"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Upscale arrows">
+  <rect width="48" height="48" rx="12" fill="#0f172a"/><rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <path d="M13 20v-7h7M35 28v7h-7" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 15l7 7M33 33l-7-7" stroke="#d9f99d" stroke-width="3" stroke-linecap="round"/>
+      <rect x="19.5" y="19.5" width="9" height="9" rx="2" fill="none" stroke="#65a30d" stroke-width="2.5"/>
+</svg>

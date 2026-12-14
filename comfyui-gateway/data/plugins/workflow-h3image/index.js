@@ -1,0 +1,1 @@
+var o="workflow-h3image",t="H3-Image\uFF08\u5DE5\u4F5C\u6D41\uFF09",e="1.0.1",n="MiniMax H3-Image \u6587\u751F\u56FE\u4E0E\u7F16\u8F91\u5DE5\u4F5C\u6D41\u3002",c=["canvas"];function i(){}export{i as apply,n as description,o as id,c as inject,t as name,e as version};

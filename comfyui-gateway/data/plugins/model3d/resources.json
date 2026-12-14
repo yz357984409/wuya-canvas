@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "version": "2026.11.24-1",
+  "channel": "stable",
+  "packs": [
+    {
+      "id": "image3d-scene",
+      "label": "3D 场景（全景）",
+      "description": "普通图片 → 2:1 等距柱状全景 → Qwen 修接缝；只保留 H3-Image + Qwen 2.1 全景方案。",
+      "family": "image3d",
+      "tier": "quality",
+      "optional": true,
+      "standalone": true,
+      "autoRecommend": false,
+      "resources": [
+        "h3_image_unet_pruned_int8_convrot",
+        "h3_te_qwen3vl_32b_int8_convrot",
+        "h3_image_vae_fp16",
+        "qwen_image_2.1_turbo_int8_convrot",
+        "qwen3vl_8b_int8_convrot",
+        "qwen_image_2.1_vae_bf16",
+        "kjnodes",
+        "goohai_tools",
+        "te_speed_qwen_node"
+      ],
+      "optionalResources": [
+        "h3_image_unet_pruned_int8_convrot",
+        "h3_te_qwen3vl_32b_int8_convrot",
+        "h3_image_vae_fp16",
+        "qwen_image_2.1_turbo_int8_convrot",
+        "qwen3vl_8b_int8_convrot",
+        "qwen_image_2.1_vae_bf16",
+        "kjnodes",
+        "goohai_tools",
+        "te_speed_qwen_node"
+      ],
+      "workflows": [
+        "image-scene-3d",
+        "image-scene3d-pano",
+        "image-scene3d-seam"
+      ],
+      "workflowDependencies": {
+        "image-scene-3d": [
+          "h3_image_unet_pruned_int8_convrot",
+          "h3_te_qwen3vl_32b_int8_convrot",
+          "h3_image_vae_fp16",
+          "qwen_image_2.1_turbo_int8_convrot",
+          "qwen3vl_8b_int8_convrot",
+          "qwen_image_2.1_vae_bf16",
+          "kjnodes",
+          "goohai_tools",
+          "te_speed_qwen_node"
+        ],
+        "image-scene3d-pano": [
+          "h3_image_unet_pruned_int8_convrot",
+          "h3_te_qwen3vl_32b_int8_convrot",
+          "h3_image_vae_fp16",
+          "kjnodes",
+          "goohai_tools",
+          "te_speed_qwen_node"
+        ],
+        "image-scene3d-seam": [
+          "qwen_image_2.1_turbo_int8_convrot",
+          "qwen3vl_8b_int8_convrot",
+          "qwen_image_2.1_vae_bf16",
+          "goohai_tools"
+        ]
+      },
+      "optionalLabel": "3D 场景"
+    }
+  ],
+  "resources": [
+    {
+      "id": "te_speed_qwen_node",
+      "type": "node",
+      "label": "TE-Speed Qwen Image 2.1 节点",
+      "target": "custom_nodes/TE-Speed-QwenImage21",
+      "size": 176977,
+      "license": "见上游",
+      "downloadable": false,
+      "note": "3D 全景链的 Qwen 2.1 加速节点；未找到可确认的国内下载源，请自行搜索 TE-Speed-QwenImage21；安装后重启 ComfyUI。",
+      "provides": [
+        "TESpeedQwenImage21"
+      ]
+    }
+  ]
+}

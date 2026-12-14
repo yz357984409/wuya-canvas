@@ -1,0 +1,79 @@
+{
+    "schema": 1,
+    "resources": [
+        {
+            "id": "OmniSR_X4_DIV2K",
+            "type": "model",
+            "label": "OmniSR X4 DIV2K 放大模型",
+            "target": "upscale_models/OmniSR_X4_DIV2K.safetensors",
+            "size": 1697536,
+            "license": "Apache-2.0",
+            "note": "Krea2 四视图/放大工作流使用；优先国内镜像。",
+            "sources": [
+                {
+                    "url": "https://hf-mirror.com/Acly/Omni-SR/resolve/main/OmniSR_X4_DIV2K.safetensors",
+                    "label": "hf-mirror"
+                },
+                {
+                    "url": "https://huggingface.co/Acly/Omni-SR/resolve/main/OmniSR_X4_DIV2K.safetensors",
+                    "label": "HuggingFace"
+                }
+            ]
+        },
+        {
+            "id": "krea2_promptstyler_node",
+            "type": "node",
+            "label": "ComfyUI-Krea2-PromptStyler 节点",
+            "target": "custom_nodes/ComfyUI-Krea2-PromptStyler",
+            "size": 558921,
+            "license": "见上游",
+            "note": "Krea2 四视图/美学工作流的提示词拼接节点；安装后重启 ComfyUI。",
+            "provides": [
+                "Krea2PromptStyler"
+            ],
+            "sources": [
+                {
+                    "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/nodes/krea2_promptstyler_node-776eac89043ce97707e162c7a99422630e90f102654fb40fc05356a4c91d63a9.zip",
+                    "label": "魔搭（pinned）",
+                    "size": 86243,
+                    "sha256": "776eac89043ce97707e162c7a99422630e90f102654fb40fc05356a4c91d63a9"
+                },
+                {
+                    "url": "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/nodes/krea2_promptstyler_node-776eac89043ce97707e162c7a99422630e90f102654fb40fc05356a4c91d63a9.zip",
+                    "label": "GitHub 镜像（pinned）",
+                    "size": 86243,
+                    "sha256": "776eac89043ce97707e162c7a99422630e90f102654fb40fc05356a4c91d63a9"
+                }
+            ],
+            "sha256": "776eac89043ce97707e162c7a99422630e90f102654fb40fc05356a4c91d63a9"
+        },
+        {
+            "id": "ultimate_sd_upscale_node",
+            "type": "node",
+            "label": "ComfyUI_UltimateSDUpscale 节点",
+            "target": "custom_nodes/ComfyUI_UltimateSDUpscale",
+            "size": 9081278,
+            "license": "GPL-3.0（见上游）",
+            "note": "Krea2 四视图放大阶段使用；安装后重启 ComfyUI。",
+            "provides": [
+                "UltimateSDUpscale"
+            ],
+            "sources": [
+                {
+                    "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/nodes/ultimate_sd_upscale_node-8d83755f06fb53cf7fa86da0298dcaf939df55c0bc9397b64407acd3f9c95868.zip",
+                    "label": "魔搭（pinned）",
+                    "size": 272946,
+                    "sha256": "8d83755f06fb53cf7fa86da0298dcaf939df55c0bc9397b64407acd3f9c95868"
+                },
+                {
+                    "url": "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/nodes/ultimate_sd_upscale_node-8d83755f06fb53cf7fa86da0298dcaf939df55c0bc9397b64407acd3f9c95868.zip",
+                    "label": "GitHub 镜像（pinned）",
+                    "size": 272946,
+                    "sha256": "8d83755f06fb53cf7fa86da0298dcaf939df55c0bc9397b64407acd3f9c95868"
+                }
+            ],
+            "sha256": "8d83755f06fb53cf7fa86da0298dcaf939df55c0bc9397b64407acd3f9c95868"
+        }
+    ],
+    "packs": []
+}

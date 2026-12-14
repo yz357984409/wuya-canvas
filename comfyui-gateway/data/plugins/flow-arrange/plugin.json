@@ -1,0 +1,27 @@
+{
+  "id": "flow-arrange",
+  "name": "流光线与卡片对齐整理",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "feature",
+  "defaultEnabled": true,
+  "description": "功能一：选中卡片后，关联连线上才有光柱，提供 8 种光柱风格、光柱总开关，可调周期与颜色。功能二：拖拽卡片时显示对齐参考线并吸附。功能三：选中两张以上卡片后，整理按列数 / 行数排成宫格，支持紧凑模式。单选时不显示。",
+  "summary": "流光线光柱 + 对齐吸附 + 卡片宫格整理，三合一",
+  "author": {
+    "name": "Tangso"
+  },
+  "icon": "icon-256.png",
+  "license": "MIT",
+  "engines": {
+    "canvas": ">=0.24"
+  },
+  "client": {
+    "entry": "index.js"
+  },
+  "permissions": {
+    "network": [],
+    "secrets": "none",
+    "storage": "plugin",
+    "fs": "none"
+  }
+}

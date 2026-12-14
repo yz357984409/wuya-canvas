@@ -1,0 +1,909 @@
+{
+  "schema": 1,
+  "name": "无涯官方插件仓库",
+  "description": "由无涯工作台维护的官方插件目录。只收录经过验证、可随画布版本更新的插件。",
+  "updatedAt": "2026-12-01T22:30:00.000Z",
+  "submission": {
+    "type": "pull_request",
+    "url": "https://github.com/1314521gjy/wujie-canvas-plugin/compare?expand=1&template=plugin-submission.md",
+    "guide": "https://github.com/1314521gjy/wujie-canvas-plugin/blob/main/CONTRIBUTING.md"
+  },
+  "plugins": [
+    {
+      "id": "workflow-zimage",
+      "name": "Z-Image Turbo（工作流）",
+      "version": "1.0.1",
+      "kind": "workflow",
+      "summary": "专攻真实人像，快速，真实",
+      "description": "Z-Image Turbo 工作流插件：携带工作流定义、默认参数与模型别名，并注册 SelfLift 生图加速配方；禁用插件后对应模型入口一并移除。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与工作流来源",
+      "categories": [
+        "工作流",
+        "文生图"
+      ],
+      "tags": [
+        "Z-Image",
+        "文生图",
+        "加速"
+      ],
+      "icon": "icons/workflow-zimage.svg",
+      "mirrors": [
+        "packages/workflow-zimage-1.0.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.0 · 工作流迁入插件卡；工作流定义、默认参数、模型别名与加速配方随插件。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-12-01T22:30:00.000Z",
+      "format": "package",
+      "url": "packages/workflow-zimage-1.0.1.zip",
+      "sha256": "a5f3281ea9d4f7877fe773e9c54ce03d33f26dcfbde44ab5bd59b08cbd165485",
+      "resources": [
+        "zimage"
+      ]
+    },
+    {
+      "id": "workflow-moss",
+      "name": "MOSS-Image（工作流）",
+      "version": "1.0.1",
+      "kind": "workflow",
+      "summary": "二次元生图神器",
+      "description": "MOSS-Image 工作流插件：携带 8/12/50 步档位、int8/bf16 精度变体与档位/精度设置区段，并兼容旧模型 id。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与工作流来源",
+      "categories": [
+        "工作流",
+        "文生图"
+      ],
+      "tags": [
+        "MOSS",
+        "文生图",
+        "档位",
+        "精度"
+      ],
+      "icon": "icons/workflow-moss.svg",
+      "mirrors": [
+        "packages/workflow-moss-1.0.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.0 · 工作流迁入插件卡；档位、精度与旧模型 id 兼容随插件。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-12-01T22:30:00.000Z",
+      "format": "package",
+      "url": "packages/workflow-moss-1.0.1.zip",
+      "sha256": "4c1b6f1d9986f5bf45fff4f9e036703329c46e767d985051b250037324b03563",
+      "resources": [
+        "moss",
+        "tespeed_moss",
+        "kjnodes"
+      ]
+    },
+    {
+      "id": "workflow-krea2",
+      "name": "Krea2（工作流）",
+      "version": "1.0.1",
+      "kind": "workflow",
+      "summary": "全能选手，但速度较慢，画面艺术感极强，开源生图模型的质量天花板",
+      "description": "Krea2 工作流插件：携带 Turbo/四视图工作流、官方 FP8/INT8 底模、生成档位与 SelfLift 生成加速设置。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与工作流来源",
+      "categories": [
+        "工作流",
+        "文生图"
+      ],
+      "tags": [
+        "Krea2",
+        "文生图",
+        "四视图",
+        "加速"
+      ],
+      "icon": "icons/workflow-krea2.svg",
+      "mirrors": [
+        "packages/workflow-krea2-1.0.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.0 · 工作流迁入插件卡；档位、四视图与 SelfLift 加速随插件。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-12-01T22:30:00.000Z",
+      "format": "package",
+      "url": "packages/workflow-krea2-1.0.1.zip",
+      "sha256": "f411f14cf9dabfb5e68e87f34fffc432687096febe7a678822018636f0651583",
+      "resources": [
+        "krea2",
+        "krea2-four-view",
+        "krea2_edit_node",
+        "OmniSR_X4_DIV2K",
+        "krea2_promptstyler_node",
+        "ultimate_sd_upscale_node",
+        "kjnodes"
+      ]
+    },
+    {
+      "id": "workflow-qwen21",
+      "name": "Qwen Image 2.1（工作流）",
+      "version": "1.0.1",
+      "kind": "workflow",
+      "summary": "开源最强图片编辑模型之一，但生图能力较弱。",
+      "description": "Qwen Image 2.1 工作流插件：携带文生图、编辑、局部重绘、扩图、元素移除与多角度工作流，保留原模式/参考分辨率/透明背景 UI 与执行顺序。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与工作流来源",
+      "categories": [
+        "工作流",
+        "文生图"
+      ],
+      "tags": [
+        "Qwen",
+        "文生图",
+        "编辑",
+        "局部重绘",
+        "多角度"
+      ],
+      "icon": "icons/workflow-qwen21.svg",
+      "mirrors": [
+        "packages/workflow-qwen21-1.0.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.0 · 工作流迁入插件卡；混合档位设置区段与执行顺序随插件。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-12-01T22:30:00.000Z",
+      "format": "package",
+      "url": "packages/workflow-qwen21-1.0.1.zip",
+      "sha256": "379eaf81b0045e5af08f392ccd333b253ee768bd798ae22d33f4ea4ea32c3167",
+      "resources": [
+        "qwen21",
+        "qwenmultiangle",
+        "inpaint_cropandstitch",
+        "kjnodes",
+        "qwen_angle_prompt",
+        "goohai_tools",
+        "layerstyle_node",
+        "comfyroll_node"
+      ]
+    },
+    {
+      "id": "workflow-h3",
+      "name": "H3 视频（工作流）",
+      "version": "1.0.1",
+      "kind": "workflow",
+      "summary": "生视频的基础模型及工作流",
+      "description": "H3 视频工作流插件：携带正式视频（VDN/无 VDN）、Viggle Remake 与 HyperFlow 工作流，以及帧数、首尾帧、多参和参考加速等网关执行逻辑；极速草稿由独立插件提供。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与工作流来源",
+      "categories": [
+        "工作流",
+        "视频"
+      ],
+      "tags": [
+        "H3",
+        "视频",
+        "Viggle",
+        "HyperFlow",
+        "多参"
+      ],
+      "icon": "icons/workflow-h3.svg",
+      "mirrors": [
+        "packages/workflow-h3-1.0.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.0 · 工作流与 H3/Viggle 执行链迁入插件卡；制备帧、swap-chain 与插帧路由随插件。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-12-01T22:30:00.000Z",
+      "format": "package",
+      "url": "packages/workflow-h3-1.0.1.zip",
+      "sha256": "c6603ce8fe2236fbdc0f73f97675a84e7572af431d0eb157dea90d00d0b09ba8",
+      "resources": [
+        "h3",
+        "viggle",
+        "h3-hyperflow",
+        "h3_te_speed_node",
+        "h3_audio_t8_node",
+        "h3_yc_nodes",
+        "h3_selflift_node",
+        "h3_solattn_node",
+        "h3_trt_vae_node",
+        "h3_vhs_node",
+        "kjnodes",
+        "h3_vdn_node"
+      ]
+    },
+    {
+      "id": "workflow-h3image",
+      "name": "H3-Image（工作流）",
+      "version": "1.0.1",
+      "kind": "workflow",
+      "summary": "原生16mp超清大图，中等的生图速度，上等的生图质量，兼顾生图和图片编辑。",
+      "description": "H3-Image 工作流插件：携带 MiniMax H3-Image 文生图与编辑工作流定义、默认参数和模型别名。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与工作流来源",
+      "categories": [
+        "工作流",
+        "文生图"
+      ],
+      "tags": [
+        "H3-Image",
+        "文生图",
+        "编辑"
+      ],
+      "icon": "icons/workflow-h3image.svg",
+      "mirrors": [
+        "packages/workflow-h3image-1.0.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.0 · 工作流迁入插件卡。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-12-01T22:30:00.000Z",
+      "format": "package",
+      "url": "packages/workflow-h3image-1.0.1.zip",
+      "sha256": "3760477bc848baa860b6dbb644ab382978efeba68705bd71885f7d38017f6563",
+      "resources": [
+        "h3-image",
+        "h3_realism_node",
+        "h3_audio_t8_node"
+      ]
+    },
+    {
+      "id": "workflow-upscale",
+      "name": "超分（工作流）",
+      "version": "1.0.0",
+      "kind": "workflow",
+      "summary": "将视频和图片变得高清",
+      "description": "超分工作流插件：携带 ESRGAN / SeedVR2 / RelayVSR 图像与视频超分工作流，供图片/视频超分工具调用。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与工作流来源",
+      "categories": [
+        "工作流",
+        "工具"
+      ],
+      "tags": [
+        "超分",
+        "ESRGAN",
+        "SeedVR2",
+        "RelayVSR"
+      ],
+      "icon": "icons/workflow-upscale.svg",
+      "mirrors": [
+        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/workflow-upscale-1.0.0.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.0 · 超分工作流迁入插件卡。",
+      "publishedAt": "2026-11-21T10:30:00.000Z",
+      "updatedAt": "2026-11-21T10:30:00.000Z",
+      "format": "package",
+      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/workflow-upscale-1.0.0.zip",
+      "sha256": "f8a9c56592bc092e55b031c9a649b3f417877efd6678b8a9644c47200866cfc1",
+      "resources": [
+        "upscale",
+        "seedvr2_node",
+        "h3_vhs_node"
+      ]
+    },
+    {
+      "id": "image-toolkit",
+      "name": "图片便捷工具包",
+      "version": "1.0.4",
+      "kind": "feature",
+      "summary": "便捷的生图工具栏，包括角度转换，四视图，裁切，放大，超分等功能的综合插件包。",
+      "description": "图片便捷工具包把反推提示词、镜头角度、四视图、裁切、放大和 AI 超分注册为图片卡原有快捷工具。反推支持本地/云端二选一，选择后直接创建一张连接到图片的中文文本卡。位置、图标、文案和「配置快捷工具」保持一致。图片对比由多选工具包提供。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "图片",
+        "工具"
+      ],
+      "tags": [
+        "图片",
+        "角度",
+        "四视图",
+        "裁切",
+        "超分",
+        "反推"
+      ],
+      "mirrors": [
+        "image-toolkit.js"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.0.4 · 多角度弹层：预览限高/内容可滚/生成按钮常驻改用内联样式（修复拆仓后任意值 Tailwind 类未被宿主生成导致预览高度塌 0）。\n1.0.3 · 反推区 UX：去掉第二个「生成」形按钮（退出反推改为图标）；反推模型改为就地下拉（本地 Qwen3.5-9B / 云端当前配置模型），选中即写回，不再跳设置。\n1.0.2 · 反推提示词迁入图片工具包：本地/云端二选一，单张文本卡直接连图并写入中文结果；弹层锚定按钮，外部点击/Esc 关闭；不再写 caption 预览字段避免重复显示。\n1.0.1 · 图片对比移交多选工具包，图片工具包只保留镜头角度、四视图、裁切、放大与 AI 超分。\n1.0.0 · 图片卡工具条直接提供镜头角度、四视图、对比、裁切、放大与 AI 超分。",
+      "publishedAt": "2026-11-19T12:00:00.000Z",
+      "updatedAt": "2026-12-01T19:50:00.000Z",
+      "format": "module",
+      "url": "image-toolkit.js",
+      "resources": [
+        "krea2-four-view",
+        "krea2_edit_node",
+        "OmniSR_X4_DIV2K",
+        "esrgan_x4plus",
+        "seedvr2_7b_dit",
+        "seedvr2_vae",
+        "seedvr2_dep_diffusers",
+        "seedvr2_dep_rotary",
+        "seedvr2_dep_omegaconf",
+        "seedvr2_dep_opencv",
+        "seedvr2_dep_einops",
+        "seedvr2_node",
+        "krea2_promptstyler_node",
+        "ultimate_sd_upscale_node",
+        "kjnodes",
+        "prompt-local",
+        "prompt_llama_node",
+        "prompt_te_man"
+      ],
+      "icon": "icons/image-toolkit.svg"
+    },
+    {
+      "id": "video-toolkit",
+      "name": "视频便捷工具包",
+      "version": "1.2.1",
+      "kind": "feature",
+      "summary": "便捷的生视频工具栏，包括视频编辑能力，插帧，提取首尾帧或关键帧，多参生视频加速等功能的综合插件包。",
+      "description": "视频便捷工具包把视频编辑、RIFE 插帧 2× 和视频超分注册到视频卡原有悬浮快捷栏的对应位置；首帧/尾帧/当前帧注册到视频卡右键菜单；多参生视频的参考加速由本插件注册，开关在设置→偏好设置的原有「参考加速」位置。顺序、图标、文案和触发方式与原版一致。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "视频",
+        "工具"
+      ],
+      "tags": [
+        "视频",
+        "抽帧",
+        "插帧",
+        "超分",
+        "视频编辑",
+        "参考加速"
+      ],
+      "mirrors": [
+        "packages/video-toolkit-1.2.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.2.1 · 客户端产物随包更新：偏好设置「参考加速」下方显示功能说明「多参生视频加速」（index.js 同源重建，包内无源码）。\n1.2.0 · 多参生视频参考加速迁入；开关放回设置→偏好设置原位置。\n1.1.1 · 恢复视频编辑弹窗；极速草稿拆分为独立插件。",
+      "publishedAt": "2026-11-19T12:00:00.000Z",
+      "updatedAt": "2026-12-01T21:00:00.000Z",
+      "format": "package",
+      "url": "packages/video-toolkit-1.2.1.zip",
+      "sha256": "106904c5ef5fbb133755b2852fad1bea89e19256d9fe05b0c746eb465f14cf6d",
+      "resources": [
+        "upscale",
+        "h3",
+        "qwen21",
+        "seedvr2_node",
+        "h3_vhs_node",
+        "rife_node",
+        "qwen_image_2.1_bf16",
+        "p_q_image_2.1_6_steps",
+        "oldx_qwen21_character_replace"
+      ],
+      "icon": "icons/video-toolkit.svg"
+    },
+    {
+      "id": "video-toolkit-draft",
+      "name": "极速草稿",
+      "version": "1.2.2",
+      "kind": "feature",
+      "summary": "提供极速的生视频草稿功能",
+      "description": "独立的视频草稿插件：按主卡模式生成 480P 草稿卡；支持文生、首尾帧、图片多参；pi-H3 4步 DWD + SelfLift 2+2 + Spark warmup=0；草稿时长跟随主卡设置；底模与主卡同步，不切换模型。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "视频",
+        "工具"
+      ],
+      "tags": [
+        "视频",
+        "草稿",
+        "pi-H3",
+        "SelfLift",
+        "DWD"
+      ],
+      "mirrors": [
+        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/video-toolkit-draft-1.2.2.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.2.2 · 草稿时长改为跟随主卡设置，不再固定 5 秒。\n1.2.1 · 草稿生成接回网关采样预览与步数回调，草稿子卡显示实时预览。\n1.2.0 · 切换 pi-H3 FL2VA 融合链：文生/首尾帧/图片多参，4步 DWD + SelfLift 2+2 + Spark warmup=0，480P/5s；底模跟随主卡。\n1.0.0 · 从视频工具包拆出极速草稿。",
+      "publishedAt": "2026-11-21T00:00:00.000Z",
+      "updatedAt": "2026-11-25T15:30:00.000Z",
+      "format": "package",
+      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/video-toolkit-draft-1.2.2.zip",
+      "sha256": "f8ff38dd98f66735218b71644e481fa74b0226c2179ea7e9efc87fbea218a329",
+      "resources": [
+        "h3-fused-draft"
+      ],
+      "icon": "icons/video-toolkit-draft.svg"
+    },
+    {
+      "id": "prompt-toolkit",
+      "name": "提示词优化与反推",
+      "version": "1.0.1",
+      "kind": "mixed",
+      "summary": "根据图片反推提示词，或在生图生视频前进行提示词优化。",
+      "description": "提示词优化与文本面板反推引擎插件：图片卡「优化提示词」、视频卡「H3 优化」与反推引擎选择；本地（imagePe / TE_MAN / Qwen3.5-9B）与云端（OpenAI 兼容）双引擎；随插件附带 h3-prompt-writing skill 与 3 个提示词工作流模板。图片工具条的反推入口由图片便捷工具包提供。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "功能",
+        "提示词"
+      ],
+      "tags": [
+        "提示词",
+        "优化",
+        "反推",
+        "H3",
+        "本地",
+        "云端"
+      ],
+      "mirrors": [
+        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/prompt-toolkit-1.0.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway",
+          "cloud"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "plugin"
+      },
+      "changelog": "1.0.1 · 图片工具条反推入口移出到图片便捷工具包；保留提示词优化与文本面板反推引擎。\n1.0.0 — 提示词优化（图片/H3）与反推（Qwen3.5/云端）插件化；网关路由、模板与 skill 随插件分发。",
+      "publishedAt": "2026-11-19T14:30:00.000Z",
+      "updatedAt": "2026-11-24T05:35:48Z",
+      "format": "package",
+      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/prompt-toolkit-1.0.1.zip",
+      "sha256": "53a7cb255110442cda27de3c7d6c1a3bcc08010f2471b69574069546aca021bc",
+      "resources": [
+        "prompt-local",
+        "prompt_llama_node",
+        "prompt_te_man"
+      ],
+      "icon": "icons/prompt-toolkit.svg"
+    },
+    {
+      "id": "selection-toolkit",
+      "name": "多选工具包",
+      "version": "1.2.0",
+      "kind": "feature",
+      "summary": "提供图片对比，和视频的同时播放功能",
+      "description": "把原版多选工具条的批量下载、同步播放与图片对比插件化：位置、图标、文案、顺序与原版一致；对比支持滚轮放大，原比例是最小比例。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "工具",
+        "多选"
+      ],
+      "tags": [
+        "批量下载",
+        "同步播放",
+        "图片对比",
+        "滚轮放大",
+        "多选"
+      ],
+      "mirrors": [
+        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/selection-toolkit.js"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.2.0 · 多选 gate 改为媒体能力判断：自由卡（图片）可参与对比与批量下载。\n1.1.1 · 修复对比弹窗滚轮未绑定：舞台节点挂载后再监听 wheel，1×–8× 正常。\n1.1.0 · 图片对比迁入多选工具包；对比弹窗支持滚轮放大，1× 为最小比例。\n1.0.0 · 批量下载与同步播放改为插件贡献，行为不变。",
+      "publishedAt": "2026-11-19T15:40:00.000Z",
+      "updatedAt": "2026-12-01T19:00:00.000Z",
+      "format": "module",
+      "url": "selection-toolkit.js",
+      "icon": "icons/selection-toolkit.svg"
+    },
+    {
+      "id": "free-card",
+      "name": "自由卡片",
+      "version": "1.1.1",
+      "kind": "feature",
+      "summary": "可自由载入非官方工作流，并可在画布对自选工作流进行参数调整。",
+      "description": "自由卡片插件包含节点、卡片面板、画布侧栏工作流库与网关工作流管理：从 ComfyUI 工作流目录导入、同步、归档、打开编辑，并按卡片参数发起图片/视频生成。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "卡片",
+        "工作流"
+      ],
+      "tags": [
+        "自由卡片",
+        "ComfyUI",
+        "工作流",
+        "生成"
+      ],
+      "mirrors": [
+        "packages/free-card-1.1.1.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "plugin"
+      },
+      "changelog": "1.1.1 — 面板文案改为符合生成规格：空白卡直接落本卡、有图后再生成才建子卡。\n1.1.0 — 自由卡成为官方图片卡超集：mediaKind 声明 + 官方图片内容/双击预览/图片工具/多图批量组/多选对比；工作流角标改为 overlay。\n1.0.0 — 自由卡片节点与工作流库插件化。",
+      "publishedAt": "2026-11-19T15:40:00.000Z",
+      "updatedAt": "2026-12-01T19:30:00.000Z",
+      "format": "package",
+      "url": "packages/free-card-1.1.1.zip",
+      "sha256": "3393c0898dd4ead6ea18f2e2860806eb560460b295984ee52585961eb9db9367",
+      "icon": "icons/free-card.svg"
+    },
+    {
+      "id": "generation-preview",
+      "name": "生成预览",
+      "version": "1.1.0",
+      "kind": "feature",
+      "summary": "在生成出成品的图片或视频前，提前看到生成效果，方便及时停止跑歪的生成，节省时间。",
+      "description": "生成预览插件在网关侧为导入的 API 工作流注入 ModelPreviewOverrideKJ 预览节点；前端通过节点覆盖层显示当前图片/视频槽位的采样预览，图像/视频预览开关也在插件设置中。已完成迁移到 WebSocket 推送，history 仅作 2s 兜底。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "工具",
+        "预览"
+      ],
+      "tags": [
+        "预览",
+        "工作流",
+        "H3",
+        "图像"
+      ],
+      "mirrors": [
+        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/packages/generation-preview-1.1.0.zip"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.1.0 — 预览显示/开关迁入插件（nodeOverlays），批量主图按槽位序；网关完成改 WebSocket 推送。",
+      "publishedAt": "2026-11-21T00:00:00.000Z",
+      "updatedAt": "2026-11-21T00:00:00.000Z",
+      "format": "package",
+      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/packages/generation-preview-1.1.0.zip",
+      "sha256": "61f0b4df4b11246f14de8b844b20a1ad3b93fa2313aaf11979f5007e08da537a",
+      "resources": [
+        "kjnodes",
+        "h3_tiny_vae"
+      ],
+      "icon": "icons/generation-preview.svg"
+    },
+    {
+      "id": "model3d",
+      "name": "3D 模型与场景",
+      "version": "1.1.1",
+      "kind": "feature",
+      "summary": "一键图片转3D场景",
+      "description": "3D 场景插件：H3-Image 全景扩图 + Qwen 接缝修复。插件包含画布节点、工具条动作与资源/工作流清单；模型权重通过资源中心按需安装。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "见插件清单与上游资源许可",
+      "categories": [
+        "3D",
+        "创作"
+      ],
+      "tags": [
+        "3D",
+        "全景",
+        "H3-Image",
+        "Qwen"
+      ],
+      "icon": "icons/model3d.svg",
+      "mirrors": [
+        "packages/model3d-1.1.1.zip"
+      ],
+      "featured": true,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.1.0 · 摘除重复界面：设置弹窗不再有「3D」页签、资源检查页/侧栏/Alt+3 命令一并移除（资源统一走资源中心）；3D 节点、工具条、工作流与资源包能力不变。\n1.0.0 · 官方 3D 场景插件；支持 H3-Image 全景 + Qwen 接缝。",
+      "publishedAt": "2026-11-19T08:00:00.000Z",
+      "updatedAt": "2026-12-01T22:30:00.000Z",
+      "format": "package",
+      "url": "packages/model3d-1.1.1.zip",
+      "sha256": "c2b8f3e7772033098642cb5fe52c25eb6c3ec650600385d8ffcee9fa4b8aa8cf",
+      "resources": [
+        "image3d-scene",
+        "h3-image",
+        "qwen21",
+        "kjnodes",
+        "goohai_tools",
+        "te_speed_qwen_node"
+      ]
+    },
+    {
+      "id": "right-click-gestures",
+      "name": "中键手势操作",
+      "version": "1.1.0",
+      "kind": "feature",
+      "summary": "丰富鼠标中键的功能，包括更便捷的创建/切断卡片连线，更便捷的召唤卡片等等，在一定程度上替代键盘，解放一只手。",
+      "description": "画布中键手势插件：按住中键滑动显示光效轨迹；松手后划过的连线删除（Ctrl+Z 撤销）；从一张卡划到另一张卡按顺序连线，可串多张；闭合三角形创建图片卡、圆形创建视频卡；Esc 取消当前手势。中键不再平移画布，平移用平移工具或 Space+左键。",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "license": "MIT",
+      "categories": [
+        "画布",
+        "效率"
+      ],
+      "tags": [
+        "右键",
+        "手势",
+        "连线",
+        "画布"
+      ],
+      "mirrors": [
+        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/right-click-gestures.js"
+      ],
+      "featured": false,
+      "trust": "official",
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "changelog": "1.1.0 · 改用中键触发，绕开 Edge 原生右键鼠标手势；中键平移改由平移工具/Space+左键承担。\n1.0.0 · 首个右键手势插件：留痕、切线、串联卡片、闭合图形建卡；Esc 取消，Ctrl+Z 撤销。",
+      "publishedAt": "2026-11-25T15:30:00.000Z",
+      "updatedAt": "2026-11-25T16:10:00.000Z",
+      "format": "module",
+      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/right-click-gestures.js",
+      "icon": "icons/right-click-gestures.svg"
+    },
+    {
+      "id": "comfyui-lora",
+      "name": "LoRA 叠层",
+      "version": "1.1.0",
+      "kind": "feature",
+      "summary": "提供lora注入能力。",
+      "description": "独立的 LoRA 注入卡：最多叠加 10 个 LoRA 并分别调节强度，接到图片或视频节点前。",
+      "license": "MIT",
+      "author": {
+        "name": "无涯工作台"
+      },
+      "categories": [
+        "画布",
+        "插件"
+      ],
+      "tags": [
+        "LoRA 叠层"
+      ],
+      "trust": "official",
+      "featured": false,
+      "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+      },
+      "permissions": {
+        "network": [
+          "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+      },
+      "mirrors": [
+        "https://raw.githubusercontent.com/1314521gjy/wujie-canvas-official-plugins/main/comfyui-lora.js"
+      ],
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z",
+      "format": "module",
+      "url": "https://modelscope.cn/datasets/shensanshu/wujie-canvas-plugins/resolve/master/comfyui-lora.js",
+      "icon": "icons/comfyui-lora.svg"
+    }
+  ]
+}

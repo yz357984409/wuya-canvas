@@ -1,0 +1,127 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_image_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "H3-Image INT8 DiT"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "H3-Image Qwen3-VL-32B"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_image_vae_fp16.safetensors"
+    },
+    "_meta": {
+      "title": "H3-Image VAE"
+    }
+  },
+  "4": {
+    "class_type": "MiniMaxH3ImageConditioning",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": [
+        "9001",
+        0
+      ],
+      "width": 0,
+      "height": 0,
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "H3-Image 条件与 Latent"
+    }
+  },
+  "6": {
+    "class_type": "H3RealismKSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "4",
+        1
+      ],
+      "seed": 42,
+      "mode": "spectral 6 (fast, highest likeness)",
+      "eta": 0.85,
+      "spectral_cutoff": 0.25,
+      "hf_scale": 1,
+      "detail": 0.07,
+      "texture_from": 0.55,
+      "schedule": "simple 6 (same layout as KSampler)"
+    },
+    "_meta": {
+      "title": "H3 Realism 6-step (spectral 6)"
+    }
+  },
+  "7": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "7",
+        0
+      ],
+      "filename_prefix": "H3IMG"
+    }
+  },
+  "11": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": ""
+    },
+    "_meta": {
+      "title": "用户提示词"
+    }
+  },
+  "9001": {
+    "class_type": "NSFWFilterNode",
+    "inputs": {
+      "text": [
+        "11",
+        0
+      ],
+      "blocked_text": "正能量"
+    },
+    "_meta": {
+      "title": "NSFW 过滤"
+    }
+  }
+}

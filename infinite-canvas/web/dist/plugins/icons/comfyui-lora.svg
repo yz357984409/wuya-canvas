@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="LoRA layers">
+  <rect width="48" height="48" rx="12" fill="#0f172a"/><rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <path d="M24 8.5l13 7-13 7-13-7z" fill="none" stroke="#c084fc" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M11 23.5l13 7 13-7M11 30.5l13 7 13-7" fill="none" stroke="#a855f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="24" cy="15.5" r="2" fill="#e9d5ff"/>
+</svg>

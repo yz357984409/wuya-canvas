@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>无界工作台 · 启动台</title>
+<style>
+  :root{--bg:#0a0e13;--panel:#111821;--panel2:#0e141b;--line:#1e2833;--text:#e7eef6;--muted:#8593a5;--dim:#5c6a7a;--accent:#39d3b8;--accent-soft:rgba(57,211,184,.12);--danger:#f08a7e;--warn:#e5b567;--radius:14px}
+  *{box-sizing:border-box}
+  html{height:100%}
+  body{min-height:100vh;margin:0;padding:24px;background:#05080b;display:flex;flex-direction:column;font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.42}
+  .lz{flex:1;width:100%;display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 15% -10%,#12212a 0%,var(--bg) 55%);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 auto}
+  .app{flex:1;display:grid;grid-template-columns:212px 1fr;min-height:660px}
+  .rail{border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#0d131a,#0a0e13)}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 18px}
+  .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#2b6f66,#123c3a);border:1px solid #2f5b55;display:grid;place-items:center;color:#bff5ea;font-weight:700}
+  .brand b{display:block;font-size:14px;letter-spacing:.2px}
+  .brand small{display:block;color:var(--dim);font-size:11px;font-weight:400}
+  .nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+  .navitem{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;color:var(--dim);font-size:13px;user-select:none;background:transparent;border:0;width:100%;text-align:left}
+  .navitem .dot{width:6px;height:6px;border-radius:2px;background:#2a3a49}
+  .navitem.active{background:var(--accent-soft);color:#d9fff7}
+  .navitem.active .dot{background:var(--accent)}
+  .navitem[aria-disabled="true"]{opacity:.55}
+  .railFoot{margin-top:auto;color:var(--dim);font-size:11px;padding:10px 8px 0;border-top:1px solid var(--line);line-height:1.7}
+  .main{padding:22px 26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .top h1{margin:0;font-size:20px;font-weight:650;letter-spacing:.3px}
+  .top p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:6px 11px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(57,211,184,.12)}
+  .pill.bad .dot{background:var(--danger);box-shadow:0 0 0 3px rgba(240,138,126,.12)}
+  .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;min-width:0}
+  .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .card{background:linear-gradient(180deg,var(--panel),#0f151d);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;min-width:0}
+  .card::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(57,211,184,.35),transparent)}
+  .cardHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .cardHead h2{margin:0;font-size:13px;font-weight:600;color:#cfdae7;letter-spacing:.4px}
+  .tiny{font-size:11px;color:var(--dim);white-space:nowrap}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:9px;background:var(--panel2);border:1px solid #1a2430;min-width:0}
+  .row .name{display:flex;align-items:center;gap:9px;font-size:13px;white-space:nowrap}
+  .led{width:7px;height:7px;border-radius:50%;background:#385062;box-shadow:0 0 0 3px rgba(56,80,98,.18);flex:0 0 auto}
+  .led.on{background:var(--accent);box-shadow:0 0 0 3px rgba(57,211,184,.15)}
+  .led.warn{background:var(--warn);box-shadow:0 0 0 3px rgba(229,181,103,.14)}
+  .row .meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cta{display:flex;gap:10px}
+  .btn{border:1px solid var(--line);background:#141d27;color:var(--text);padding:10px 14px;border-radius:10px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:border-color .15s,background .15s;min-width:0}
+  .btn svg{width:14px;height:14px;flex:0 0 auto}
+  .btn.primary{background:linear-gradient(180deg,#2ea896,#1f7f72);border-color:#2f9c8c;color:#eafffb;font-weight:600;flex:1}
+  .btn.ghost{color:var(--muted)}
+  .btn.half{flex:1}
+  .btn.full{width:100%}
+  .btn:hover:not(:disabled){border-color:#2f5b55}
+  [hidden]{display:none!important}
+  .resource-main{flex:1;padding:22px 26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .back{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:6px 11px;border-radius:999px;font-size:12.5px}
+  .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:7px 12px;border-radius:999px;font-size:12.5px}
+  .tab.on{background:var(--accent-soft);border-color:#27554f;color:#d9fff7}
+  .search{margin-left:auto;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:7px 11px;color:var(--text);font-size:12.5px;min-width:210px;outline:none}
+  .search::placeholder{color:var(--dim)}
+  .resource-body{display:grid;grid-template-columns:232px minmax(0,1fr);gap:14px;min-height:430px}
+  .panel{background:linear-gradient(180deg,var(--panel),#0f151d);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;min-width:0}
+  .panel h3{margin:2px 6px 6px;font-size:12px;color:#cfdae7;font-weight:600;letter-spacing:.4px}
+  .pack{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;color:var(--muted);font-size:12.5px;border:1px solid transparent;background:transparent;text-align:left;width:100%}
+  .pack.sel{background:var(--accent-soft);color:#d9fff7;border-color:#1f3a35}
+  .pack b{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pack span{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .pack.sel span{color:#7fc9bd}
+  .reslist{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:430px;padding-right:2px}
+  .resitem{display:grid;grid-template-columns:24px minmax(0,1fr) 96px 154px;gap:10px;align-items:center;background:var(--panel2);border:1px solid #1a2430;border-radius:11px;padding:10px 12px;min-width:0}
+  .cb{width:14px;height:14px;border-radius:4px;border:1px solid #33465a;background:#0d131a;display:grid;place-items:center;padding:0;flex:0 0 auto}
+  .cb.on{background:var(--accent);border-color:var(--accent);color:#063b34;font-size:10px;font-weight:700;line-height:1}
+  .resname{min-width:0}
+  .resname b{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#dbe6f1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .resname small{display:block;font-size:11px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .size{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+  .mini{border:1px solid var(--line);background:#141d27;color:var(--text);padding:6px 10px;border-radius:8px;font-size:12px;white-space:nowrap}
+  .mini.primary{background:#1f7f72;border-color:#2f9c8c;color:#eafffb;font-weight:600}
+  .mini.ghost{color:var(--muted)}
+  .badge{display:inline-block;font-size:10.5px;padding:2px 6px;border-radius:999px;border:1px solid #2a3a49;color:var(--dim);white-space:nowrap}
+  .badge.ok{border-color:#27554f;color:#7fc9bd;background:#12211f}
+  .badge.no{border-color:#4a3a26;color:#d9b374;background:#1d1710}
+  .badge.part{border-color:#39465a;color:#9db2c9;background:#131b24}
+  .badge.rec{border-color:#2f4a7a;color:#a9c4ff;background:#111b2c}
+  .subhead b{font-weight:500;color:#c8d4e2}
+  .resfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+  .resfoot b{font-size:13px}
+  .resfoot span{font-size:12px;color:var(--muted);margin-left:10px}
+  .resource-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 12px}
+  .summary-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+  .summary-actions{display:flex;gap:8px}
+  .packlist{display:flex;flex-direction:column;gap:2px;overflow:auto;max-height:520px}
+  .pack-area{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+  .packcards{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:560px;padding-right:2px}
+  .packcard{flex:0 0 auto;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel),#0f151d);overflow:hidden}
+  .packhead{display:flex;align-items:flex-start;gap:10px;padding:12px 12px 10px}
+  .packhead .cb{margin-top:2px}
+  .packmain{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;background:transparent;border:0;text-align:left;color:inherit;padding:0}
+  .packtitle{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#dbe6f1}
+  .packdesc{font-size:11px;color:var(--dim);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .packtags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+  .packactions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .packchev{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+  .packchev:hover{border-color:#2f5b55;color:var(--text)}
+  .packbody{border-top:1px solid var(--line);padding:10px 12px 12px;display:flex;flex-direction:column;gap:12px;background:#0b1118}
+  .subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#b9c7d6;margin-bottom:6px}
+  .subhead span{color:var(--dim);font-weight:400}
+  .itemlist{display:flex;flex-direction:column;gap:6px}
+  .itemrow{display:grid;grid-template-columns:20px minmax(0,1fr) 86px 74px;gap:8px;align-items:center;border:1px solid #1a2430;background:var(--panel2);border-radius:9px;padding:7px 9px;min-width:0}
+  .itemrow.no-check{grid-template-columns:minmax(0,1fr) 86px 74px}
+  .itemname{min-width:0}
+  .itemname b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#dbe6f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .itemname small{display:block;font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .itemname small.warn{color:var(--warn)}
+  .itemtag{font-size:10px;border:1px solid #2a3a49;border-radius:999px;padding:2px 6px;color:var(--dim);white-space:nowrap;justify-self:end}
+  .itemtag.ok{border-color:#27554f;color:#7fc9bd;background:#12211f}
+  .itemtag.no{border-color:#4a3a26;color:#d9b374;background:#1d1710}
+  .itemtag.blocked{border-color:#4a2b28;color:var(--danger);background:#1d1210}
+  .itemtag.part{border-color:#39465a;color:#9db2c9}
+  .itemtag.self{border-color:#2f4a7a;color:#a9c4ff;background:#111b2c}
+  .itemactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .itemrow .size{font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .workflowrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1px solid #1a2430;background:var(--panel2);border-radius:9px;padding:7px 9px;min-width:0}
+  .workflowrow .wfname{min-width:0}
+  .workflowrow .wfname b{font-size:12px;font-weight:500;color:#dbe6f1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .workflowrow .wfname small{font-size:10px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mainmodel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #1f3a35;background:#0f1d1b;border-radius:9px;padding:8px 10px}
+  .mainmodel label{font-size:11px;color:#8fdfd2;white-space:nowrap}
+  .mainmodel select{flex:1;min-width:180px;border:1px solid #27554f;background:#0b1514;color:var(--text);border-radius:7px;padding:6px 8px;font-size:12px;outline:none}
+  .packempty{font-size:11px;color:var(--dim);padding:8px 2px}
+  .asset-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;overflow:auto;min-height:0;padding:2px;align-content:start}
+  .asset-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0;text-align:left;padding:0;color:inherit}
+  .asset-card:hover{border-color:#2f5b55}
+  .asset-media{aspect-ratio:4/3;background:#0b1118;display:grid;place-items:center;overflow:hidden}
+  .asset-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .asset-icon{font-size:28px;color:var(--dim)}
+  .asset-meta{padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--dim)}
+  .asset-meta b{font-size:12px;color:#dbe6f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logbox{flex:1;min-height:0;margin:0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#070b10;color:#b9c7d6;padding:12px;font:12px/1.65 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;word-break:break-all}
+  .settings-card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel),#0f151d);padding:16px;display:flex;flex-direction:column;gap:10px;max-width:960px}
+  .settings-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:start;font-size:12px;padding:8px 10px;border:1px solid #1a2430;border-radius:9px;background:var(--panel2)}
+  .settings-row span{color:var(--dim)}
+  .settings-row code{color:#c8d4e2;word-break:break-all;font-family:Consolas,"Cascadia Mono",monospace}
+  .settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .preview-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.78)}
+  .preview-box{width:min(1100px,92vw);max-height:90vh;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#0b1118;overflow:hidden}
+  .preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+  .preview-body{flex:1;min-height:0;display:grid;place-items:center;background:#05080b;overflow:auto}
+  .preview-body img,.preview-body video{max-width:100%;max-height:calc(90vh - 120px);display:block}
+  .preview-body audio{width:80%}
+  .preview-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .note{font-size:11px;color:var(--dim);padding:2px 4px;line-height:1.5}
+  .resempty{border:1px dashed #1c2732;border-radius:10px;padding:28px 18px;text-align:center;color:var(--dim);font-size:12px;line-height:1.8}
+  .jobbar{border:1px solid #1f3a35;background:#0f1d1b;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:7px}
+  .jobtop{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#b8e8df}
+  .progress{height:6px;border-radius:999px;background:#1a2430;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ea896,#4fe3c8);border-radius:999px;transition:width .3s}
+  .jobinfo{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:1200px){.resitem{grid-template-columns:24px minmax(0,1fr) 86px 140px}.resource-body{grid-template-columns:200px minmax(0,1fr)}}
+  @media (max-width:980px){.resource-body{grid-template-columns:1fr}.reslist{max-height:none}.resitem{grid-template-columns:24px minmax(0,1fr) 80px}.resitem .acts{grid-column:2 / -1;justify-content:flex-start}}
+  .hint{font-size:11.5px;color:var(--dim);margin-top:-2px;min-height:17px;line-height:1.5}
+  .hint.warn{color:var(--warn)}
+  .hint.bad{color:var(--danger)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px;background:var(--panel2);border:1px solid #1a2430;border-radius:12px}
+  .seg button{padding:9px 10px;border-radius:9px;text-align:left;color:var(--muted);display:flex;flex-direction:column;gap:2px;background:transparent;border:1px solid transparent;min-width:0}
+  .seg button b{font-size:13px;font-weight:600;color:#c8d4e2;display:flex;align-items:center;gap:7px;min-width:0}
+  .seg button span{font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .seg button.sel{background:#132a28;border-color:#27554f;color:#d9fff7}
+  .seg button.sel b{color:#eafffb}
+  .seg button.sel span{color:#7fc9bd}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:1;border:1px solid #27554f;color:#7fc9bd;border-radius:999px;padding:3px 6px;white-space:nowrap}
+  .tag.run{border-color:#2f9c8c;background:rgba(57,211,184,.12);color:#d9fff7}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:12.5px;margin:0;min-width:0}
+  .kv dt{color:var(--dim);white-space:nowrap}
+  .kv dd{margin:0;color:#c2ceda;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{height:6px;border-radius:999px;background:#1a2430;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ea896,#4fe3c8);border-radius:999px;transition:width .3s}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .stat{background:var(--panel2);border:1px solid #1a2430;border-radius:10px;padding:9px 10px;min-width:0}
+  .stat b{display:block;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat span{font-size:11px;color:var(--dim)}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .thumb{aspect-ratio:4/3;border-radius:9px;border:1px solid #1a2430;background:radial-gradient(120% 90% at 20% 10%,#2b3f4d 0%,#182430 55%,#0f1720 100%);overflow:hidden;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb.clickable{cursor:pointer}
+  .thumb.clickable:hover{border-color:#2f5b55}
+  .thumb .fallback{position:absolute;inset:0;display:grid;place-items:center;color:#435466;font-size:11px}
+  .emptyNote{margin-top:auto;font-size:11px;color:var(--dim);border-top:1px dashed #1c2732;padding-top:9px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .linkbtn{border:0;background:transparent;color:#7fc9bd;padding:0;font-size:11px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .linkbtn svg{width:12px;height:12px}
+  .checkup{display:flex;flex-direction:column;gap:8px;border-top:1px dashed #1c2732;padding-top:10px;margin-top:2px}
+  .checkup[hidden]{display:none}
+  .checkupTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .checkupTitle{font-size:12px;color:#c8d4e2}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:10.5px;border:1px solid #1f3a35;background:rgba(57,211,184,.08);color:#8fdfd2;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .chip.warn{border-color:#4a3a22;background:rgba(229,181,103,.08);color:#e5b567}
+  .chip.bad{border-color:#4a2b28;background:rgba(240,138,126,.08);color:var(--danger)}
+  .checks{display:flex;flex-direction:column;gap:6px}
+  .check{border:1px solid #1a2430;border-radius:9px;background:var(--panel2);padding:8px 9px}
+  .check summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:12px;color:#c2ceda}
+  .check summary::-webkit-details-marker{display:none}
+  .check summary::after{content:"+";margin-left:auto;color:var(--dim);font-size:14px;line-height:1}
+  .check[open] summary::after{content:"−"}
+  .check .details{margin:7px 0 0;padding:0 0 0 15px;color:var(--dim);font-size:11px;line-height:1.6;list-style:disc}
+  .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .status-dot.warn{background:var(--warn)}
+  .status-dot.bad{background:var(--danger)}
+  @media (max-width: 1020px){.app{grid-template-columns:1fr}.rail{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.nav{flex-direction:row;margin:0 0 0 12px}.railFoot{display:none}.grid{grid-template-columns:1fr}.main{padding:18px}.brand{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="lz">
+  <div class="app">
+    <aside class="rail">
+      <div class="brand"><div class="mark">无</div><div><b>无界工作台</b><small>本地启动台</small></div></div>
+      <nav class="nav" aria-label="启动台导航">
+        <button class="navitem active" id="navLauncher" type="button" aria-current="page"><i class="dot"></i>启动台</button>
+        <button class="navitem" id="navResources" type="button"><i class="dot"></i>资源</button>
+        <button class="navitem" id="navAssets" type="button"><i class="dot"></i>资产</button>
+        <button class="navitem" id="navLogs" type="button"><i class="dot"></i>日志</button>
+        <button class="navitem" id="navSettings" type="button"><i class="dot"></i>设置</button>
+      </nav>
+      <div class="railFoot" id="railFoot">包内 Python —<br/>工作台 —</div>
+    </aside>
+    <main class="main" id="launcherView">
+      <header class="top">
+        <div><h1>启动台</h1><p>ComfyUI + 无界画布 · 本地工作台</p></div>
+        <div class="pills">
+          <span class="pill" id="envPill"><i class="dot"></i><span id="envPillText">连接中…</span></span>
+          <span class="pill" id="portPill">端口 — / —</span>
+        </div>
+      </header>
+      <div class="grid">
+        <div class="col">
+          <section class="card">
+            <div class="cardHead"><h2>画布版本</h2><span class="tiny">两棵树端口相同，只能启动一个</span></div>
+            <div class="seg" id="targetSeg" role="group" aria-label="画布版本"></div>
+            <div class="cta">
+              <button class="btn primary" id="startBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+                <span id="startBtnText">启动画布</span>
+              </button>
+              <button class="btn ghost" id="stopBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                停止服务
+              </button>
+            </div>
+            <div class="cta">
+              <button class="btn half" id="updateBtn" type="button">更新</button>
+              <button class="btn half" id="checkupBtn" type="button">体检</button>
+            </div>
+            <div class="cta"><button class="btn full" id="resourcesBtn" type="button">资源下载</button></div>
+            <div class="hint" id="versionHint">更新：对当前版本检查并应用最新补丁；体检：目录 / 工作流 / ComfyUI 对接；资源下载：在启动器内选择安装或启用资源。</div>
+            <div class="checkup" id="checkupPanel" hidden>
+              <div class="checkupTop"><span class="checkupTitle" id="checkupTitle">体检结果</span><span class="tiny" id="checkupAt"></span></div>
+              <div class="chips" id="checkupChips"></div>
+              <div class="checks" id="checkupList"></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="cardHead"><h2>服务状态</h2><span class="tiny" id="taskHint">已连接</span></div>
+            <div class="row"><span class="name"><i class="led" id="comfyLed"></i>ComfyUI</span><span class="meta" id="comfyMeta">检测中…</span></div>
+            <div class="row"><span class="name"><i class="led" id="gatewayLed"></i>网关</span><span class="meta" id="gatewayMeta">检测中…</span></div>
+            <div class="row"><span class="name"><i class="led" id="canvasLed"></i>画布</span><span class="meta" id="canvasMeta">检测中…</span></div>
+            <div class="hint">启动后自动打开浏览器；关闭标签页不会停止后端。</div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card">
+            <div class="cardHead"><h2>运行环境</h2><span class="tiny">实时</span></div>
+            <dl class="kv">
+              <dt>ComfyUI</dt><dd id="envComfy">—</dd>
+              <dt>Python</dt><dd id="envPython">—</dd>
+              <dt>显存</dt><dd id="envVram">—</dd>
+            </dl>
+            <div class="bar" aria-hidden="true"><i id="vramBar"></i></div>
+            <dl class="kv">
+              <dt>内存</dt><dd id="envRam">—</dd>
+              <dt>GPU</dt><dd id="envGpu">—</dd>
+            </dl>
+          </section>
+          <section class="card">
+            <div class="cardHead"><h2>资产</h2><span class="tiny" id="assetTotal">—</span></div>
+            <div class="stats">
+              <div class="stat"><b id="assetImages">—</b><span>图片</span></div>
+              <div class="stat"><b id="assetVideos">—</b><span>视频</span></div>
+              <div class="stat"><b id="assetAudios">—</b><span>音频</span></div>
+              <div class="stat"><b id="assetFavorites">—</b><span>收藏</span></div>
+            </div>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="emptyNote">
+              <span>只看最近生成；完整资产在画布左侧资源栏里管理。</span>
+              <button class="linkbtn" id="openOutputBtn" type="button" title="打开输出目录">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+                输出目录
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <main class="resource-main" id="resourcesView" hidden>
+      <header class="top">
+        <div><h1>资源下载</h1><p>展开资源包，自选需要的模型和组件；不需要启动画布</p></div>
+        <button class="back" id="backBtn" type="button">← 返回启动台</button>
+      </header>
+      <div class="resource-summary">
+        <div class="summary-meta">
+          <span id="resourceIndex">资源索引 —</span>
+          <span id="resourceCounts">—</span>
+          <span id="resourceHardware">—</span>
+        </div>
+        <div class="summary-actions">
+          <button class="mini" id="resourceRefresh" type="button">刷新索引</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="tab on" type="button" data-filter="all">全部</button>
+        <button class="tab" type="button" data-filter="missing">未安装</button>
+        <button class="tab" type="button" data-filter="installed">已安装</button>
+        <input class="search" id="resourceSearch" type="search" placeholder="搜索资源包、模型或组件…" autocomplete="off" />
+      </div>
+      <div class="jobbar" id="resourceJob" hidden>
+        <div class="jobtop"><span id="jobText">下载中…</span><button class="mini ghost" id="jobCancel" type="button">取消</button></div>
+        <div class="progress"><i id="jobProgress"></i></div>
+        <div class="jobinfo" id="jobInfo"></div>
+      </div>
+      <div class="resource-body">
+        <aside class="panel">
+          <h3>资源包</h3>
+          <div id="packList" class="packlist"></div>
+          <div class="note" id="resourceNote">展开资源包查看模型和组件；已安装项只显示状态，不再提供重复下载。</div>
+        </aside>
+        <section class="pack-area">
+          <div class="packcards" id="resourceList"></div>
+          <div class="resempty" id="resourceEmpty" hidden>没有匹配的资源包。</div>
+        </section>
+      </div>
+      <div class="resfoot">
+        <div><b id="selectedCount">已选 0 项</b><span id="selectedSize"></span></div>
+        <div class="acts">
+          <button class="mini" id="clearSelection" type="button">取消选择</button>
+          <button class="mini primary" id="downloadSelected" type="button">下载选中</button>
+        </div>
+      </div>
+    </main>
+
+    <main class="resource-main" id="assetsView" hidden>
+      <header class="top">
+        <div><h1>资产</h1><p>最近生成的图片、视频和音频</p></div>
+        <button class="back" id="assetsBack" type="button">← 返回启动台</button>
+      </header>
+      <div class="resource-summary">
+        <div class="summary-meta" id="assetsSummary">—</div>
+        <div class="summary-actions">
+          <button class="mini" id="assetsRefresh" type="button">刷新</button>
+          <button class="mini" id="assetsOpenOutput" type="button">输出目录</button>
+        </div>
+      </div>
+      <div class="asset-grid" id="assetGrid"></div>
+      <div class="resempty" id="assetsEmpty" hidden>正在读取资产…</div>
+    </main>
+
+    <main class="resource-main" id="logsView" hidden>
+      <header class="top">
+        <div><h1>日志</h1><p>启动器与网关最近日志</p></div>
+        <button class="back" id="logsBack" type="button">← 返回启动台</button>
+      </header>
+      <div class="resource-summary">
+        <div class="summary-meta">
+          <button class="tab on" id="logLauncherTab" type="button">启动器</button>
+          <button class="tab" id="logGatewayTab" type="button">网关</button>
+        </div>
+        <div class="summary-actions">
+          <button class="mini" id="logsRefresh" type="button">刷新</button>
+          <button class="mini" id="logsOpen" type="button">打开程序目录</button>
+        </div>
+      </div>
+      <pre class="logbox" id="logBox">正在读取…</pre>
+    </main>
+
+    <main class="resource-main" id="settingsView" hidden>
+      <header class="top">
+        <div><h1>设置</h1><p>当前启动器配置与路径</p></div>
+        <button class="back" id="settingsBack" type="button">← 返回启动台</button>
+      </header>
+      <section class="settings-card" id="settingsCard">
+        <div class="settings-row"><span>程序目录</span><code id="setRoot">—</code></div>
+        <div class="settings-row"><span>配置文件</span><code id="setConfig">—</code></div>
+        <div class="settings-row"><span>ComfyUI 目录</span><code id="setComfyDir">—</code></div>
+        <div class="settings-row"><span>ComfyUI 地址</span><code id="setComfyUrl">—</code></div>
+        <div class="settings-row"><span>端口（控制 / 网关 / 画布）</span><code id="setPorts">—</code></div>
+        <div class="settings-row"><span>画布版本</span><code id="setTargets">—</code></div>
+        <div class="settings-actions">
+          <button class="mini" id="settingsOpenConfig" type="button">打开配置文件</button>
+          <button class="mini" id="settingsOpenRoot" type="button">打开程序目录</button>
+        </div>
+        <div class="note">端口和 ComfyUI 目录修改后需要重启启动器生效。</div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="preview-backdrop" id="previewBackdrop" hidden>
+  <div class="preview-box" role="dialog" aria-modal="true" aria-label="预览">
+    <div class="preview-head"><b id="previewTitle">预览</b><button class="mini" id="previewClose" type="button">关闭</button></div>
+    <div class="preview-body" id="previewBody"></div>
+    <div class="preview-foot"><span id="previewMeta"></span><a class="mini" id="previewDownload" download>下载</a></div>
+  </div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const state = { data: null, loading: false, busy: false, notice: "", noticeLevel: "", thumbKey: "", checkup: null, checkupBusy: false, view: "launcher", resources: null, resourceFilter: "all", resourcePack: "all", resourceSearch: "", selectedPacks: new Set(), selectedOptional: new Set(), expandedPacks: new Set(), resourceInited: false, resourceJob: null, resourceNotice: "", resourceBusy: false, assets: null, assetsLoading: false, logKind: "launcher", logs: null, logsLoading: false, settings: null };
+  const phaseText = { starting: "正在启动…", stopping: "正在停止…", switching: "正在切换目标…", checking: "正在检查端口…", updating: "正在更新…", checkup: "正在体检…" };
+  const esc = (value) => String(value ?? "");
+  const fmtBytes = (bytes) => {
+    const n = Number(bytes) || 0;
+    if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(1)} GB`;
+    if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)} MB`;
+    if (n >= 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${n} B`;
+  };
+  const fmtMem = (mb) => `${(Number(mb) / 1024).toFixed(1)} GB`;
+  const statusText = { pass: "通过", warn: "警告", fail: "失败" };
+
+  async function request(path, options = {}) {
+    const res = await fetch(path, { cache: "no-store", ...options, headers: { "content-type": "application/json", ...(options.headers || {}) } });
+    let body = null;
+    try { body = await res.json(); } catch { body = null; }
+    return { ok: res.ok, status: res.status, body };
+  }
+
+  function setNotice(text, level = "") {
+    state.notice = text || "";
+    state.noticeLevel = level;
+    renderVersionHint();
+  }
+
+  function currentTarget() {
+    return (state.data?.targets || []).find((item) => item.id === state.data?.activeTargetId) || {};
+  }
+
+  function renderVersionHint() {
+    const hint = $("versionHint");
+    if (state.notice) {
+      hint.textContent = state.notice;
+      hint.className = `hint ${state.noticeLevel || ""}`.trim();
+      return;
+    }
+    if (state.data?.error) {
+      hint.textContent = state.data.error;
+      hint.className = "hint bad";
+      return;
+    }
+    if (state.data?.update?.active) {
+      hint.textContent = state.data.update.message || "正在更新…";
+      hint.className = "hint warn";
+      return;
+    }
+    if (state.busy || state.data?.busy) {
+      hint.textContent = phaseText[state.data?.phase] || "处理中…";
+      hint.className = "hint warn";
+      return;
+    }
+    const update = currentTarget().update;
+    if (update && update.available === false && update.reason) {
+      hint.textContent = `更新：${update.reason}；体检：目录 / 工作流 / ComfyUI 对接；资源下载：在启动器内选择安装或启用资源。`;
+      hint.className = "hint warn";
+      return;
+    }
+    hint.textContent = "更新：对当前选中的版本检查并应用最新补丁；体检：检查目录、工作流与 ComfyUI 对接。";
+    hint.className = "hint";
+  }
+
+  function led(id, on, warn = false) {
+    const el = $(id);
+    el.classList.toggle("on", Boolean(on));
+    el.classList.toggle("warn", Boolean(warn));
+  }
+
+  function renderServices(data) {
+    const services = data.services || {};
+    const comfy = services.comfy || {};
+    const gateway = services.gateway || {};
+    const canvas = services.canvas || {};
+    led("comfyLed", comfy.online);
+    led("gatewayLed", gateway.online);
+    led("canvasLed", canvas.running);
+    $("comfyMeta").textContent = comfy.online ? `在线${comfy.version ? ` · v${String(comfy.version).replace(/^v/, "")}` : ""}` : "离线";
+    $("gatewayMeta").textContent = gateway.online ? `在线${Number.isFinite(gateway.workflows) ? ` · ${gateway.workflows} 工作流` : ""}` : "离线";
+    const runningTarget = (data.targets || []).find((item) => item.id === canvas.targetId);
+    $("canvasMeta").textContent = canvas.running ? `运行中${runningTarget ? ` · ${runningTarget.label}` : ""}` : "未启动";
+    $("taskHint").textContent = data.tasks?.active > 0 ? `${data.tasks.active} 个任务运行中` : "空闲 · 无任务";
+    const healthy = Boolean(comfy.online && gateway.online);
+    $("envPill").classList.toggle("bad", !healthy);
+    $("envPillText").textContent = healthy ? "环境正常" : "环境异常";
+    const target = currentTarget();
+    const gatewayPort = target.gatewayPort || data.ports?.gateway || 8190;
+    const canvasPort = target.canvasPort || data.ports?.canvas || 3000;
+    $("portPill").textContent = `端口 ${canvasPort} / ${gatewayPort}`;
+    const running = Boolean(canvas.running);
+    const busy = Boolean(state.busy || data.busy);
+    $("startBtnText").textContent = busy ? "处理中…" : running ? "打开画布" : "启动画布";
+    $("startBtn").disabled = busy;
+    $("stopBtn").disabled = busy || !running;
+    const update = target.update || {};
+    $("updateBtn").disabled = busy || update.available === false || Boolean(data.update?.active);
+    $("updateBtn").title = update.available === false ? update.reason || "当前版本未接入可靠更新源" : "检查并应用当前版本的官方更新";
+    if (data.update?.active) $("updateBtn").textContent = `更新 ${Math.round((Number(data.update.progress) || 0) * 100)}%`;
+    else $("updateBtn").textContent = "更新";
+    $("checkupBtn").disabled = busy || state.checkupBusy;
+    $("checkupBtn").textContent = state.checkupBusy ? "体检中…" : "体检";
+  }
+
+  function renderTargets(data) {
+    const seg = $("targetSeg");
+    const targets = data.targets || [];
+    const runningId = data.services?.canvas?.targetId || "";
+    const selectedId = data.activeTargetId || "";
+    seg.innerHTML = "";
+    for (const target of targets) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.targetId = target.id;
+      button.className = target.id === selectedId ? "sel" : "";
+      button.disabled = Boolean(state.busy || data.busy);
+      const title = document.createElement("b");
+      title.textContent = target.label;
+      if (target.id === runningId) {
+        const tag = document.createElement("span");
+        tag.className = "tag run";
+        tag.textContent = "运行中";
+        title.appendChild(tag);
+      }
+      const meta = document.createElement("span");
+      meta.textContent = `${target.version || "—"} · ${target.note || (target.id === selectedId ? "当前目标" : "可切换")}`;
+      button.append(title, meta);
+      seg.appendChild(button);
+    }
+    renderVersionHint();
+  }
+
+  function renderEnv(data) {
+    const env = data.env || {};
+    const comfy = data.services?.comfy || {};
+    $("envComfy").textContent = env.comfyDir ? `${env.comfyDir} · ${comfy.version || env.comfyVersion || "—"}` : (comfy.version || "—");
+    $("envComfy").title = env.comfyDir || "";
+    $("envPython").textContent = env.pythonVersion ? `${env.embeddedPython ? "包内" : ""} ${String(env.pythonVersion).split(" ")[0]}`.trim() : "—";
+    const used = Number(env.gpu?.memoryUsedMb) || 0;
+    const total = Number(env.gpu?.memoryTotalMb) || 0;
+    $("envVram").textContent = total ? `${fmtMem(used)} / ${fmtMem(total)}` : "—";
+    $("vramBar").style.width = total ? `${Math.min(100, (used / total) * 100)}%` : "0%";
+    const ramUsed = Number(env.ram?.usedBytes) || 0;
+    const ramTotal = Number(env.ram?.totalBytes) || 0;
+    $("envRam").textContent = ramTotal ? `${fmtMem(ramUsed / 1024 ** 2)} / ${fmtMem(ramTotal / 1024 ** 2)}` : "—";
+    $("envGpu").textContent = env.gpu?.name || "—";
+    $("railFoot").innerHTML = `包内 Python ${env.pythonVersion ? esc(String(env.pythonVersion).split(" ")[0]) : "—"}<br/>工作台 ${esc(data.workbenchVersion || "—")}`;
+  }
+
+  function renderAssets(data) {
+    const assets = data.assets || {};
+    const images = Number(assets.images) || 0;
+    const videos = Number(assets.videos) || 0;
+    const audios = Number(assets.audios) || 0;
+    const total = images + videos + audios;
+    $("assetImages").textContent = images;
+    $("assetVideos").textContent = videos;
+    $("assetAudios").textContent = audios;
+    $("assetFavorites").textContent = Number.isFinite(assets.favorites) ? assets.favorites : "—";
+    $("assetFavorites").title = Number.isFinite(assets.favorites) ? "" : "画布收藏暂未上报";
+    $("assetTotal").textContent = `共 ${total} 个${assets.totalBytes ? ` · ${fmtBytes(assets.totalBytes)}` : ""}`;
+    const recent = Array.isArray(assets.recent) ? assets.recent.slice(0, 4) : [];
+    const key = recent.map((item) => `${item.name}:${item.url}`).join("|");
+    if (key === state.thumbKey) return;
+    state.thumbKey = key;
+    const root = $("thumbs");
+    root.innerHTML = "";
+    for (let i = 0; i < 4; i += 1) {
+      const box = document.createElement("div");
+      box.className = "thumb";
+      const item = recent[i];
+      if (item?.url) {
+        const img = document.createElement("img");
+        img.src = item.url;
+        img.alt = item.name || "最近生成";
+        img.loading = "lazy";
+        img.addEventListener("error", () => { img.remove(); const fallback = document.createElement("span"); fallback.className = "fallback"; fallback.textContent = "无法预览"; box.appendChild(fallback); }, { once: true });
+        box.appendChild(img);
+        box.classList.add("clickable");
+        box.tabIndex = 0;
+        box.title = item.name || "查看大图";
+        box.setAttribute("role", "button");
+        box.addEventListener("click", () => openPreview({ name: item.name || "最近生成", url: item.url, kind: "image" }));
+        box.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          openPreview({ name: item.name || "最近生成", url: item.url, kind: "image" });
+        });
+      } else {
+        const fallback = document.createElement("span");
+        fallback.className = "fallback";
+        fallback.textContent = "暂无生成";
+        box.appendChild(fallback);
+      }
+      root.appendChild(box);
+    }
+  }
+
+  function renderCheckup() {
+    const panel = $("checkupPanel");
+    const result = state.checkup;
+    if (!result?.checks?.length) { panel.hidden = true; return; }
+    panel.hidden = false;
+    $("checkupTitle").textContent = "体检结果";
+    $("checkupAt").textContent = result.at ? new Date(result.at).toLocaleTimeString("zh-CN", { hour12: false }) : "";
+    const counts = { pass: 0, warn: 0, fail: 0 };
+    for (const item of result.checks) counts[item.status] = (counts[item.status] || 0) + 1;
+    $("checkupChips").innerHTML = "";
+    for (const status of ["pass", "warn", "fail"]) {
+      if (!counts[status]) continue;
+      const chip = document.createElement("span");
+      chip.className = `chip ${status === "pass" ? "" : status}`.trim();
+      chip.textContent = `${statusText[status]} ${counts[status]}`;
+      $("checkupChips").appendChild(chip);
+    }
+    const list = $("checkupList");
+    list.innerHTML = "";
+    for (const item of result.checks) {
+      const details = document.createElement("details");
+      details.className = "check";
+      const summary = document.createElement("summary");
+      const dot = document.createElement("i");
+      dot.className = `status-dot ${item.status === "pass" ? "" : item.status}`.trim();
+      const label = document.createElement("span");
+      label.textContent = `${item.label} · ${item.summary || statusText[item.status]}`;
+      summary.append(dot, label);
+      details.appendChild(summary);
+      if (Array.isArray(item.details) && item.details.length) {
+        const ul = document.createElement("ul");
+        ul.className = "details";
+        for (const line of item.details) {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ul.appendChild(li);
+        }
+        details.appendChild(ul);
+      }
+      list.appendChild(details);
+    }
+  }
+
+  function render() {
+    const data = state.data;
+    if (!data) { renderVersionHint(); return; }
+    renderServices(data);
+    renderTargets(data);
+    renderEnv(data);
+    renderAssets(data);
+    renderCheckup();
+    renderVersionHint();
+  }
+
+  async function load() {
+    if (state.loading) return;
+    state.loading = true;
+    try {
+      const { ok, body } = await request("/api/launcher/state");
+      if (!ok || !body?.ok) throw new Error(body?.error || "启动台状态接口不可用");
+      state.data = body;
+      render();
+    } catch (error) {
+      $("envPill").classList.add("bad");
+      $("envPillText").textContent = "连接中断";
+      setNotice(`无法连接启动器：${error.message}`, "bad");
+    } finally {
+      state.loading = false;
+    }
+  }
+
+  async function act(path, body) {
+    if (state.busy) return;
+    state.busy = true;
+    setNotice("处理中…", "warn");
+    render();
+    try {
+      const { ok, body: result } = await request(path, { method: "POST", body: JSON.stringify(body || {}) });
+      if (!ok || result?.ok === false) throw new Error(result?.error || `请求失败（HTTP ${ok ? 200 : "?"}）`);
+      const message = result?.message || "";
+      await load();
+      if (message) setNotice(message, "");
+    } catch (error) {
+      setNotice(error.message || String(error), "bad");
+    } finally {
+      state.busy = false;
+      render();
+    }
+  }
+
+  async function runCheckup() {
+    if (state.busy || state.checkupBusy) return;
+    state.checkupBusy = true;
+    renderServices(state.data || {});
+    try {
+      const { ok, body } = await request("/api/launcher/checkup", { method: "POST", body: "{}" });
+      if (!ok || !body?.ok) throw new Error(body?.error || "体检失败");
+      state.checkup = body;
+      setNotice("", "");
+      render();
+    } catch (error) {
+      setNotice(error.message || String(error), "bad");
+    } finally {
+      state.checkupBusy = false;
+      render();
+    }
+  }
+
+  const resourceActive = () => ["running", "queued", "starting"].includes(String(state.resourceJob?.status || "").toLowerCase());
+  const itemTagText = (item) => item.overridden ? "已用自选" : item.status === "installed" ? "已安装" : item.status === "blocked" ? "依赖缺失" : item.status === "partial" ? "部分安装" : "未安装";
+  const itemTagClass = (item) => item.overridden ? "self" : item.status === "installed" ? "ok" : item.status === "blocked" ? "blocked" : item.status === "partial" ? "part" : "no";
+  const REPLACEABLE_DIRS = new Set(["diffusion_models", "text_encoders", "vae", "loras", "checkpoints", "upscale_models", "vdn"]);
+  const isReplaceable = (item) => {
+    if (item.type !== "model" && item.type !== "bake") return false;
+    const dir = String(item.target || "").replace(/\\/g, "/").split("/")[0];
+    return REPLACEABLE_DIRS.has(dir);
+  };
+
+  const viewIds = { launcher: "launcherView", resources: "resourcesView", assets: "assetsView", logs: "logsView", settings: "settingsView" };
+  const navIds = { launcher: "navLauncher", resources: "navResources", assets: "navAssets", logs: "navLogs", settings: "navSettings" };
+
+  function switchView(view) {
+    const next = viewIds[view] ? view : "launcher";
+    state.view = next;
+    for (const [key, id] of Object.entries(viewIds)) $(id).hidden = key !== next;
+    for (const [key, id] of Object.entries(navIds)) {
+      const item = $(id);
+      item.classList.toggle("active", key === next);
+      if (key === next) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    }
+    try { history.replaceState(null, "", `#${next}`); } catch {}
+    if (next === "resources") void loadResources();
+    if (next === "assets") void loadAssets();
+    if (next === "logs") void loadLogs();
+    if (next === "settings") void loadSettings();
+  }
+
+  function visiblePacks() {
+    const rawPacks = state.resources?.packs || [];
+    const resources = state.resources?.resources || [];
+    return rawPacks
+      .filter((pack) => pack.id !== "agent")
+      .map((pack) => {
+        if (Array.isArray(pack.requiredItems)) {
+          return pack.requiredItems.some((item) => item.special === "runtime") ? null : pack;
+        }
+        const items = resources.filter((item) => item.special !== "runtime" && (item.packIds || []).includes(pack.id));
+        const requiredItems = items.map((item) => ({ ...item, present: item.status === "installed", downloadable: item.downloadable !== false }));
+        const present = requiredItems.filter((item) => item.status === "installed").length;
+        const missing = requiredItems.length - present;
+        return {
+          id: pack.id,
+          label: pack.label,
+          description: "",
+          planned: false,
+          eligible: true,
+          recommended: false,
+          optional: false,
+          runtime: null,
+          mainModel: null,
+          requiredItems,
+          optionalItems: [],
+          workflowDependencies: [],
+          total: requiredItems.length,
+          present,
+          missing,
+          missingSize: requiredItems.filter((item) => item.status !== "installed").reduce((sum, item) => sum + (Number(item.size) || 0), 0),
+          optionalTotal: 0,
+          optionalPresent: 0,
+          optionalMissing: 0,
+          optionalSize: 0,
+          count: requiredItems.length,
+        };
+      })
+      .filter((pack) => pack && (pack.count > 0 || pack.workflowDependencies.length > 0));
+  }
+
+  function packMatches(pack) {
+    if (state.resourcePack !== "all" && pack.id !== state.resourcePack) return false;
+    const totalMissing = pack.missing + pack.optionalMissing;
+    if (state.resourceFilter === "installed" && totalMissing > 0) return false;
+    if (state.resourceFilter === "missing" && totalMissing === 0) return false;
+    const query = state.resourceSearch.trim().toLowerCase();
+    if (!query) return true;
+    const text = [
+      pack.id,
+      pack.label,
+      pack.description,
+      ...pack.requiredItems.map((item) => `${item.id} ${item.label} ${item.target}`),
+      ...pack.optionalItems.map((item) => `${item.id} ${item.label} ${item.target}`),
+      ...pack.workflowDependencies.map((workflow) => `${workflow.id} ${workflow.label}`),
+    ].join(" ").toLowerCase();
+    return text.includes(query);
+  }
+
+  function packCanSelect(pack) {
+    return !pack.planned && pack.eligible !== false && pack.missing > 0;
+  }
+
+  function packInstallIds(pack) {
+    const ids = new Set();
+    for (const item of pack.requiredItems) {
+      if (item.status !== "installed" && item.downloadable !== false) ids.add(item.id);
+    }
+    for (const item of pack.optionalItems) {
+      if (item.status !== "installed" && state.selectedOptional.has(item.id)) ids.add(item.id);
+    }
+    return [...ids];
+  }
+
+  function selectedItems() {
+    const packs = visiblePacks();
+    const byId = new Map();
+    for (const pack of packs) for (const item of [...pack.requiredItems, ...pack.optionalItems]) byId.set(item.id, item);
+    const ids = new Set();
+    for (const pack of packs) {
+      if (!state.selectedPacks.has(pack.id)) continue;
+      for (const item of pack.requiredItems) if (item.status !== "installed") ids.add(item.id);
+    }
+    for (const id of state.selectedOptional) {
+      const item = byId.get(id);
+      if (item && item.status !== "installed") ids.add(id);
+    }
+    return [...ids].map((id) => byId.get(id)).filter(Boolean);
+  }
+
+  function makeCb(checked, disabled, title, onToggle) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `cb ${checked ? "on" : ""}`.trim();
+    button.disabled = Boolean(disabled);
+    button.title = title || "";
+    button.setAttribute("aria-label", title || "选择");
+    button.textContent = checked ? "✓" : "";
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (!button.disabled) onToggle();
+    });
+    return button;
+  }
+
+  function makeTag(text, cls = "") {
+    const tag = document.createElement("span");
+    tag.className = `itemtag ${cls}`.trim();
+    tag.textContent = text;
+    return tag;
+  }
+
+  function makeBadge(text, cls = "") {
+    const badge = document.createElement("span");
+    badge.className = `badge ${cls}`.trim();
+    badge.textContent = text;
+    return badge;
+  }
+
+  function renderResourceSummary() {
+    const data = state.resources;
+    $("resourceIndex").textContent = data ? `索引 ${data.indexVersion || "—"}` : "资源索引 —";
+    $("resourceCounts").textContent = data ? `已安装 ${data.counts?.installed ?? 0} / ${data.counts?.all ?? 0}` : "正在读取…";
+    const hardware = data?.hardware;
+    $("resourceHardware").textContent = data
+      ? hardware?.gpuName
+        ? `${hardware.gpuName}${hardware.vramTotalMb ? ` · ${Math.round(hardware.vramTotalMb / 1024)} GB` : ""}`
+        : (data.comfyRoot || "")
+      : "";
+  }
+
+  function renderResourcePacks() {
+    const root = $("packList");
+    root.innerHTML = "";
+    const packs = visiblePacks();
+    const add = (id, label, count) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `pack ${state.resourcePack === id ? "sel" : ""}`.trim();
+      button.dataset.packId = id;
+      const name = document.createElement("b");
+      name.textContent = label;
+      const value = document.createElement("span");
+      value.textContent = String(count ?? "");
+      button.append(name, value);
+      root.appendChild(button);
+    };
+    add("all", "全部", packs.length);
+    for (const pack of packs) {
+      const totalMissing = pack.missing + pack.optionalMissing;
+      add(pack.id, pack.label, totalMissing > 0 ? `缺 ${totalMissing}` : "已安装");
+    }
+  }
+
+  function renderResourceJob() {
+    const bar = $("resourceJob");
+    const job = state.resourceJob;
+    if (!job) { bar.hidden = true; return; }
+    bar.hidden = false;
+    const items = Array.isArray(job.items) ? job.items : [];
+    const done = items.filter((item) => item.status === "done").length;
+    const failed = items.find((item) => item.status === "error");
+    let progress = Number(job.progress);
+    if (!Number.isFinite(progress)) {
+      const total = items.reduce((sum, item) => sum + (Number(item.size) || 0), 0);
+      const bytes = items.reduce((sum, item) => sum + (Number(item.bytes) || 0), 0);
+      progress = total ? bytes / total : done / Math.max(1, items.length);
+    }
+    $("jobText").textContent = job.message || (job.status === "running" ? "下载中…" : job.status);
+    $("jobProgress").style.width = `${Math.max(0, Math.min(100, progress * 100))}%`;
+    $("jobInfo").textContent = failed ? `${failed.label || failed.id}：${failed.error || "失败"}` : items.length ? `${done}/${items.length} 项完成` : "";
+    $("jobCancel").disabled = !resourceActive();
+  }
+
+  function updateSelection() {
+    const selected = selectedItems();
+    const total = selected.reduce((sum, item) => sum + (Number(item.size) || 0), 0);
+    $("selectedCount").textContent = `已选 ${selected.length} 项`;
+    $("selectedSize").textContent = selected.length ? `合计 ${fmtBytes(total)}` : "";
+    $("clearSelection").disabled = !selected.length;
+    $("downloadSelected").disabled = !selected.length || state.resourceBusy || resourceActive();
+  }
+
+  function renderItemRow(item, optional) {
+    const row = document.createElement("div");
+    row.className = `itemrow ${optional ? "" : "no-check"}`.trim();
+    if (optional) {
+      const disabled = item.status === "installed" || item.downloadable === false || state.resourceBusy || resourceActive();
+      const checkbox = makeCb(
+        state.selectedOptional.has(item.id),
+        disabled,
+        item.status === "installed" ? "已安装" : item.downloadable === false ? "没有可下载来源" : "选择下载",
+        () => {
+          if (state.selectedOptional.has(item.id)) state.selectedOptional.delete(item.id);
+          else state.selectedOptional.add(item.id);
+          renderResourceList();
+          updateSelection();
+        },
+      );
+      checkbox.dataset.itemCheck = item.id;
+      row.appendChild(checkbox);
+    }
+    const name = document.createElement("div");
+    name.className = "itemname";
+    const title = document.createElement("b");
+    title.textContent = item.label;
+    title.title = item.label;
+    const meta = document.createElement("small");
+    meta.textContent = [item.target, item.license, item.sourceLabel].filter(Boolean).join(" · ");
+    meta.title = meta.textContent;
+    name.append(title, meta);
+    if (item.sizeMismatch) {
+      const warning = document.createElement("small");
+      warning.className = "warn";
+      warning.textContent = item.sizeMismatch;
+      name.appendChild(warning);
+    }
+    if (item.overridden && item.overriddenBy) {
+      const warning = document.createElement("small");
+      warning.className = "warn";
+      warning.textContent = `已用自选：${item.overriddenBy}`;
+      name.appendChild(warning);
+    }
+    if (isReplaceable(item)) {
+      const actions = document.createElement("div");
+      actions.className = "itemactions";
+      if (item.overridden) {
+        const restore = document.createElement("button");
+        restore.type = "button";
+        restore.className = "linkbtn";
+        restore.textContent = "恢复默认";
+        restore.title = "去掉自选替换，回到资源默认文件";
+        restore.disabled = state.resourceBusy || resourceActive();
+        restore.addEventListener("click", (event) => {
+          event.stopPropagation();
+          void replaceResource(item, true);
+        });
+        actions.appendChild(restore);
+      }
+      const pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "linkbtn";
+      pick.textContent = item.overridden ? "重新选择" : "自选替换";
+      pick.title = "选择本机模型文件替换这个资源；不改动原文件";
+      pick.disabled = state.resourceBusy || resourceActive();
+      pick.addEventListener("click", (event) => {
+        event.stopPropagation();
+        void replaceResource(item, false);
+      });
+      actions.appendChild(pick);
+      name.appendChild(actions);
+    }
+    const size = document.createElement("div");
+    size.className = "size";
+    size.textContent = fmtBytes(item.size);
+    row.append(name, size, makeTag(itemTagText(item), itemTagClass(item)));
+    return row;
+  }
+
+  function renderMainModel(pack, body) {
+    const model = pack.mainModel;
+    if (!model || !Array.isArray(model.options) || !model.options.length) return;
+    const box = document.createElement("div");
+    box.className = "mainmodel";
+    const label = document.createElement("label");
+    label.textContent = "主模型";
+    const select = document.createElement("select");
+    select.dataset.mainModel = pack.id;
+    const fallback = document.createElement("option");
+    fallback.value = "";
+    fallback.textContent = `默认 · ${model.defaultLabel || model.defaultFile || "工作流原底模"}`;
+    select.appendChild(fallback);
+    const groups = new Map();
+    for (const option of model.options) {
+      const key = option.source || "other";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(option);
+    }
+    const names = { pack: "包内模型", local: "本机模型", other: "其他模型" };
+    for (const [key, options] of groups) {
+      const group = document.createElement("optgroup");
+      group.label = names[key] || key;
+      for (const option of options) {
+        const entry = document.createElement("option");
+        entry.value = option.file;
+        entry.textContent = `${option.label}${option.installed ? "" : "（未安装）"}`;
+        if (!option.installed && option.file !== model.selected) entry.disabled = true;
+        group.appendChild(entry);
+      }
+      select.appendChild(group);
+    }
+    select.value = model.selected || "";
+    select.addEventListener("change", () => void setMainModel(pack, select.value));
+    box.append(label, select);
+    body.appendChild(box);
+  }
+
+  function renderWorkflowRow(pack, workflow) {
+    const row = document.createElement("div");
+    row.className = "workflowrow";
+    const name = document.createElement("div");
+    name.className = "wfname";
+    const title = document.createElement("b");
+    title.textContent = workflow.label;
+    const id = document.createElement("small");
+    id.textContent = workflow.id;
+    name.append(title, id);
+    const tag = workflow.missing > 0
+      ? makeTag(`缺 ${workflow.missing}`, "no")
+      : workflow.available
+        ? makeTag("可用", "ok")
+        : makeTag("异常", "part");
+    row.append(name, tag);
+    if (workflow.modelVisible === false) {
+      row.appendChild(makeTag("画布入口", ""));
+    } else {
+      const checkbox = makeCb(
+        workflow.enabled !== false,
+        state.resourceBusy || resourceActive(),
+        workflow.enabled !== false ? "在画布模型列表显示" : "已停用",
+        () => void setWorkflow(pack, workflow, workflow.enabled === false),
+      );
+      checkbox.dataset.workflowToggle = workflow.id;
+      row.appendChild(checkbox);
+    }
+    return row;
+  }
+
+  function renderRuntimeCard(root) {
+    const runtime = (state.resources?.resources || []).find((item) => item.special === "runtime");
+    if (!runtime) return;
+    const card = document.createElement("article");
+    card.className = "packcard";
+    const head = document.createElement("div");
+    head.className = "packhead";
+    const main = document.createElement("div");
+    main.className = "packmain";
+    const title = document.createElement("div");
+    title.className = "packtitle";
+    title.textContent = runtime.label;
+    const tags = document.createElement("div");
+    tags.className = "packtags";
+    tags.appendChild(makeBadge(itemTagText(runtime), itemTagClass(runtime)));
+    const note = document.createElement("span");
+    note.textContent = "由启动器管理";
+    tags.appendChild(note);
+    const desc = document.createElement("div");
+    desc.className = "packdesc";
+    desc.textContent = "随程序包提供，供画布内置 Agent 使用；不需要启动画布。";
+    main.append(title, tags, desc);
+    const actions = document.createElement("div");
+    actions.className = "packactions";
+    if (runtime.status !== "installed") {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mini primary";
+      button.textContent = "安装运行时";
+      button.disabled = state.resourceBusy || resourceActive();
+      button.addEventListener("click", () => void installRuntime());
+      actions.appendChild(button);
+    }
+    head.append(main, actions);
+    card.appendChild(head);
+    root.appendChild(card);
+  }
+
+  function scrollPackIntoView(id) {
+    requestAnimationFrame(() => {
+      const card = document.querySelector(`[data-pack-card="${id}"]`);
+      if (card) card.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function renderPackCard(root, pack) {
+    const expanded = state.expandedPacks.has(pack.id);
+    const card = document.createElement("article");
+    card.className = "packcard";
+    card.dataset.packCard = pack.id;
+    const head = document.createElement("div");
+    head.className = "packhead";
+    if (packCanSelect(pack)) {
+      const checkbox = makeCb(
+        state.selectedPacks.has(pack.id),
+        state.resourceBusy || resourceActive(),
+        "选择此包的必需项",
+        () => {
+          if (state.selectedPacks.has(pack.id)) state.selectedPacks.delete(pack.id);
+          else state.selectedPacks.add(pack.id);
+          renderResourceList();
+          updateSelection();
+        },
+      );
+      checkbox.dataset.packCheck = pack.id;
+      head.appendChild(checkbox);
+    }
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "packmain";
+    main.dataset.packToggle = pack.id;
+    main.setAttribute("aria-expanded", expanded ? "true" : "false");
+    const title = document.createElement("div");
+    title.className = "packtitle";
+    const label = document.createElement("span");
+    label.textContent = pack.label;
+    title.appendChild(label);
+    if (pack.recommended) title.appendChild(makeBadge("推荐", "rec"));
+    if (pack.optional) title.appendChild(makeBadge("可选", ""));
+    if (pack.eligible === false) title.appendChild(makeBadge("不兼容", "no"));
+    const totalMissing = pack.missing + pack.optionalMissing;
+    title.appendChild(totalMissing > 0 ? makeBadge(`缺 ${totalMissing}`, "no") : makeBadge("已安装", "ok"));
+    if (pack.workflowDependencies.length) title.appendChild(makeBadge(`工作流 ${pack.workflowDependencies.length}`, ""));
+    if (pack.optionalTotal) title.appendChild(makeBadge(`自选 ${pack.optionalTotal}`, ""));
+    if (pack.mainModel?.selected) title.appendChild(makeBadge("已用自选", "rec"));
+    const desc = document.createElement("div");
+    desc.className = "packdesc";
+    desc.textContent = pack.description || "";
+    main.append(title, desc);
+    main.addEventListener("click", () => {
+      if (state.expandedPacks.has(pack.id)) state.expandedPacks.delete(pack.id);
+      else state.expandedPacks.add(pack.id);
+      renderResourceList();
+      if (state.expandedPacks.has(pack.id)) scrollPackIntoView(pack.id);
+    });
+    head.appendChild(main);
+    const actions = document.createElement("div");
+    actions.className = "packactions";
+    const installIds = packInstallIds(pack);
+    if (installIds.length && !pack.planned) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mini primary";
+      button.textContent = "下载此包";
+      button.title = `下载 ${installIds.length} 项`;
+      button.disabled = state.resourceBusy || resourceActive();
+      button.dataset.packInstall = pack.id;
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        void installResources(installIds);
+      });
+      actions.appendChild(button);
+    }
+    const chevron = document.createElement("button");
+    chevron.type = "button";
+    chevron.className = "packchev";
+    chevron.textContent = expanded ? "⌃" : "⌄";
+    chevron.title = expanded ? "收起" : "展开";
+    chevron.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (state.expandedPacks.has(pack.id)) state.expandedPacks.delete(pack.id);
+      else state.expandedPacks.add(pack.id);
+      renderResourceList();
+      if (state.expandedPacks.has(pack.id)) scrollPackIntoView(pack.id);
+    });
+    actions.appendChild(chevron);
+    head.appendChild(actions);
+    card.appendChild(head);
+    if (expanded) {
+      const body = document.createElement("div");
+      body.className = "packbody";
+      renderMainModel(pack, body);
+      if (pack.requiredItems.length) {
+        const section = document.createElement("section");
+        const heading = document.createElement("div");
+        heading.className = "subhead";
+        const name = document.createElement("b");
+        name.textContent = "必需模型 / 组件";
+        const count = document.createElement("span");
+        count.textContent = `${pack.present}/${pack.total}${pack.missingSize ? ` · 缺 ${fmtBytes(pack.missingSize)}` : ""}`;
+        heading.append(name, count);
+        const list = document.createElement("div");
+        list.className = "itemlist";
+        for (const item of pack.requiredItems) list.appendChild(renderItemRow(item, false));
+        section.append(heading, list);
+        body.appendChild(section);
+      }
+      if (pack.workflowDependencies.length) {
+        const section = document.createElement("section");
+        const heading = document.createElement("div");
+        heading.className = "subhead";
+        const name = document.createElement("b");
+        name.textContent = "关联工作流";
+        const hint = document.createElement("span");
+        hint.textContent = "勾选后显示在画布模型列表";
+        heading.append(name, hint);
+        const list = document.createElement("div");
+        list.className = "itemlist";
+        for (const workflow of pack.workflowDependencies) list.appendChild(renderWorkflowRow(pack, workflow));
+        section.append(heading, list);
+        body.appendChild(section);
+      }
+      if (pack.optionalItems.length) {
+        const section = document.createElement("section");
+        const heading = document.createElement("div");
+        heading.className = "subhead";
+        const name = document.createElement("b");
+        name.textContent = "自选组件 / 模型";
+        const hint = document.createElement("span");
+        hint.textContent = pack.optionalMissing ? `缺 ${pack.optionalMissing}${pack.optionalSize ? ` · ${fmtBytes(pack.optionalSize)}` : ""}` : "全部已安装";
+        heading.append(name, hint);
+        const list = document.createElement("div");
+        list.className = "itemlist";
+        for (const item of pack.optionalItems) list.appendChild(renderItemRow(item, true));
+        section.append(heading, list);
+        body.appendChild(section);
+      }
+      if (!body.children.length) {
+        const empty = document.createElement("div");
+        empty.className = "packempty";
+        empty.textContent = "此资源包没有可安装项。";
+        body.appendChild(empty);
+      }
+      card.appendChild(body);
+    }
+    root.appendChild(card);
+  }
+
+  function renderResourceList() {
+    const data = state.resources;
+    const root = $("resourceList");
+    root.innerHTML = "";
+    renderRuntimeCard(root);
+    const packs = visiblePacks().filter(packMatches);
+    for (const pack of packs) renderPackCard(root, pack);
+    $("resourceEmpty").hidden = packs.length > 0;
+    $("resourceEmpty").textContent = data
+      ? (state.resourceSearch || state.resourcePack !== "all" || state.resourceFilter !== "all" ? "当前筛选下没有资源包。" : "资源索引为空。")
+      : "正在读取资源索引…";
+  }
+
+  function renderResources() {
+    renderResourceSummary();
+    renderResourcePacks();
+    renderResourceList();
+    renderResourceJob();
+    updateSelection();
+    const note = $("resourceNote");
+    if (state.resourceNotice) {
+      note.textContent = state.resourceNotice;
+      note.style.color = "#e5b567";
+    } else {
+      note.textContent = "展开资源包查看模型和组件；已安装项只显示状态，不再提供重复下载。";
+      note.style.color = "";
+    }
+  }
+
+  async function loadResources() {
+    if (!state.resources) {
+      state.resourceNotice = "正在读取资源索引…";
+      renderResources();
+    }
+    try {
+      const { ok, body } = await request("/api/launcher/resources");
+      if (!ok || !body?.ok) throw new Error(body?.error || "资源接口不可用");
+      state.resources = body;
+      if (body.job) state.resourceJob = body.job;
+      const packs = visiblePacks();
+      const packIds = new Set(packs.map((pack) => pack.id));
+      for (const id of state.selectedPacks) if (!packIds.has(id)) state.selectedPacks.delete(id);
+      const itemIds = new Set(packs.flatMap((pack) => [...pack.requiredItems, ...pack.optionalItems]).map((item) => item.id));
+      for (const id of state.selectedOptional) if (!itemIds.has(id)) state.selectedOptional.delete(id);
+      for (const id of state.expandedPacks) if (!packIds.has(id)) state.expandedPacks.delete(id);
+      if (!state.resourceInited) {
+        state.resourceInited = true;
+        for (const pack of packs) if (pack.recommended && pack.missing > 0) state.selectedPacks.add(pack.id);
+      }
+      state.resourceNotice = "";
+      renderResources();
+    } catch (error) {
+      state.resourceNotice = `无法读取资源索引：${error.message}`;
+      renderResources();
+    }
+  }
+
+  async function pollResourceJob() {
+    if (!state.resourceJob?.id || !resourceActive()) return;
+    try {
+      const { ok, body } = await request(`/api/launcher/resources/jobs/${encodeURIComponent(state.resourceJob.id)}`);
+      if (!ok || !body?.ok) throw new Error(body?.error || "任务状态不可用");
+      state.resourceJob = body.job;
+      renderResourceJob();
+      if (!resourceActive()) {
+        state.resourceNotice = body.job?.status === "done" ? "下载完成。" : body.job?.error || "";
+        await loadResources();
+      }
+    } catch (error) {
+      state.resourceNotice = `下载任务中断：${error.message}`;
+      renderResourceJob();
+    }
+  }
+
+  async function installResources(ids) {
+    if (!ids.length || state.resourceBusy) return false;
+    state.resourceBusy = true;
+    state.resourceNotice = "";
+    renderResources();
+    try {
+      const { ok, body } = await request("/api/launcher/resources/install", { method: "POST", body: JSON.stringify({ ids }) });
+      if (!ok || body?.ok === false) throw new Error(body?.error || "下载任务启动失败");
+      state.resourceJob = body.job || null;
+      renderResources();
+      return true;
+    } catch (error) {
+      state.resourceNotice = error.message || String(error);
+      renderResources();
+      return false;
+    } finally {
+      state.resourceBusy = false;
+      renderResources();
+    }
+  }
+
+  async function installRuntime() {
+    if (state.resourceBusy) return;
+    state.resourceBusy = true;
+    state.resourceNotice = "正在安装内置 Agent 运行时…";
+    renderResources();
+    try {
+      const { ok, body } = await request("/ensure-assistant", { method: "POST", body: JSON.stringify({ download: true }) });
+      if (!ok || body?.ok === false) throw new Error(body?.error || "运行时安装失败");
+      state.resourceNotice = "内置 Agent 运行时已就绪。";
+      await loadResources();
+    } catch (error) {
+      state.resourceNotice = error.message || String(error);
+      renderResources();
+    } finally {
+      state.resourceBusy = false;
+      renderResources();
+    }
+  }
+
+  async function setWorkflow(pack, workflow, enabled) {
+    if (state.resourceBusy) return;
+    state.resourceBusy = true;
+    state.resourceNotice = "";
+    renderResources();
+    try {
+      const { ok, body } = await request("/api/launcher/resources/workflow", { method: "POST", body: JSON.stringify({ workflowId: workflow.id, enabled }) });
+      if (!ok || body?.ok === false) throw new Error(body?.error || "切换工作流失败");
+      state.resourceNotice = body.message || "";
+      await loadResources();
+    } catch (error) {
+      state.resourceNotice = error.message || String(error);
+      renderResources();
+    } finally {
+      state.resourceBusy = false;
+      renderResources();
+    }
+  }
+
+  async function setMainModel(pack, file) {
+    if (state.resourceBusy) return;
+    state.resourceBusy = true;
+    state.resourceNotice = "";
+    renderResources();
+    try {
+      const { ok, body } = await request("/api/launcher/resources/main-model", { method: "POST", body: JSON.stringify({ packId: pack.id, file }) });
+      if (!ok || body?.ok === false) throw new Error(body?.error || "切换主模型失败");
+      state.resourceNotice = body.message || "";
+      await loadResources();
+    } catch (error) {
+      state.resourceNotice = error.message || String(error);
+      renderResources();
+    } finally {
+      state.resourceBusy = false;
+      renderResources();
+    }
+  }
+
+  async function replaceResource(item, restore = false) {
+    if (state.resourceBusy) return;
+    state.resourceBusy = true;
+    state.resourceNotice = restore ? "正在恢复默认模型…" : "请在弹出的窗口中选择模型文件…";
+    renderResources();
+    try {
+      if (restore) {
+        const { ok, body } = await request("/api/launcher/resources/replacement", {
+          method: "POST",
+          body: JSON.stringify({ resourceId: item.id, file: "" }),
+        });
+        if (!ok || body?.ok === false) throw new Error(body?.error || "恢复默认模型失败");
+        state.resourceNotice = body.message || "已恢复默认模型。";
+      } else {
+        const picked = await request("/api/launcher/resources/pick-replacement", {
+          method: "POST",
+          body: JSON.stringify({ resourceId: item.id }),
+        });
+        if (!picked.ok || picked.body?.ok === false) throw new Error(picked.body?.error || "打开文件选择窗口失败");
+        const file = String(picked.body?.file || "");
+        if (!file) {
+          state.resourceNotice = "已取消选择。";
+          return;
+        }
+        const saved = await request("/api/launcher/resources/replacement", {
+          method: "POST",
+          body: JSON.stringify({ resourceId: item.id, file }),
+        });
+        if (!saved.ok || saved.body?.ok === false) throw new Error(saved.body?.error || "保存自选替换失败");
+        state.resourceNotice = saved.body.message || "已保存自选替换。";
+      }
+      await loadResources();
+    } catch (error) {
+      state.resourceNotice = error.message || String(error);
+      renderResources();
+    } finally {
+      state.resourceBusy = false;
+      renderResources();
+    }
+  }
+
+  async function refreshResources() {
+    if (state.resourceBusy) return;
+    state.resourceBusy = true;
+    state.resourceNotice = "正在刷新资源索引…";
+    renderResources();
+    try {
+      const { ok, body } = await request("/api/launcher/resources/refresh", { method: "POST", body: "{}" });
+      if (!ok || body?.ok === false) throw new Error(body?.error || "刷新失败");
+      state.resourceNotice = "资源索引已刷新。";
+      await loadResources();
+    } catch (error) {
+      state.resourceNotice = error.message || String(error);
+      renderResources();
+    } finally {
+      state.resourceBusy = false;
+      renderResources();
+    }
+  }
+
+  async function cancelResourceJob() {
+    if (!state.resourceJob?.id) return;
+    try {
+      const { ok, body } = await request(`/api/launcher/resources/jobs/${encodeURIComponent(state.resourceJob.id)}/cancel`, { method: "POST", body: "{}" });
+      if (!ok || body?.ok === false) throw new Error(body?.error || "取消失败");
+      state.resourceJob = body.job;
+      renderResourceJob();
+    } catch (error) {
+      state.resourceNotice = error.message || String(error);
+      renderResources();
+    }
+  }
+
+  async function loadAssets() {
+    if (state.assetsLoading) return;
+    state.assetsLoading = true;
+    $("assetsEmpty").hidden = false;
+    $("assetsEmpty").textContent = "正在读取资产…";
+    try {
+      const { ok, body } = await request("/api/launcher/assets");
+      if (!ok || !body?.ok) throw new Error(body?.error || "资产接口不可用");
+      state.assets = body;
+      renderAssetsPage();
+    } catch (error) {
+      $("assetGrid").innerHTML = "";
+      $("assetsSummary").textContent = "—";
+      $("assetsEmpty").hidden = false;
+      $("assetsEmpty").textContent = `无法读取资产：${error.message}`;
+    } finally {
+      state.assetsLoading = false;
+    }
+  }
+
+  function renderAssetsPage() {
+    const data = state.assets;
+    const items = Array.isArray(data?.items) ? data.items : [];
+    $("assetsSummary").textContent = data
+      ? `图片 ${data.images} · 视频 ${data.videos} · 音频 ${data.audios}${data.totalBytes ? ` · ${fmtBytes(data.totalBytes)}` : ""}`
+      : "—";
+    const grid = $("assetGrid");
+    grid.innerHTML = "";
+    $("assetsEmpty").hidden = items.length > 0;
+    if (!items.length) {
+      $("assetsEmpty").textContent = "还没有生成资产。";
+      return;
+    }
+    for (const item of items) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "asset-card";
+      card.title = item.name;
+      const media = document.createElement("div");
+      media.className = "asset-media";
+      if (item.kind === "image") {
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.alt = item.name;
+        img.src = item.thumb || item.url;
+        img.addEventListener("error", () => {
+          img.remove();
+          const fallback = document.createElement("span");
+          fallback.className = "asset-icon";
+          fallback.textContent = "图";
+          media.appendChild(fallback);
+        }, { once: true });
+        media.appendChild(img);
+      } else {
+        const icon = document.createElement("span");
+        icon.className = "asset-icon";
+        icon.textContent = item.kind === "video" ? "▶" : "♪";
+        media.appendChild(icon);
+      }
+      const meta = document.createElement("div");
+      meta.className = "asset-meta";
+      const name = document.createElement("b");
+      name.textContent = item.name;
+      const info = document.createElement("span");
+      info.textContent = `${item.kind === "video" ? "视频" : item.kind === "audio" ? "音频" : "图片"} · ${fmtBytes(item.size)} · ${new Date(item.mtime).toLocaleString("zh-CN", { hour12: false })}`;
+      meta.append(name, info);
+      card.append(media, meta);
+      card.addEventListener("click", () => openPreview(item));
+      grid.appendChild(card);
+    }
+  }
+
+  async function loadLogs() {
+    if (state.logsLoading) return;
+    state.logsLoading = true;
+    $("logBox").textContent = "正在读取…";
+    try {
+      const { ok, body } = await request(`/api/launcher/logs?kind=${encodeURIComponent(state.logKind)}&lines=400`);
+      if (!ok || !body?.ok) throw new Error(body?.error || "日志接口不可用");
+      state.logs = body;
+      $("logBox").textContent = (body.lines || []).join("\n") || "暂无日志。";
+      $("logBox").scrollTop = $("logBox").scrollHeight;
+    } catch (error) {
+      $("logBox").textContent = `无法读取日志：${error.message}`;
+    } finally {
+      state.logsLoading = false;
+    }
+  }
+
+  async function loadSettings() {
+    try {
+      const { ok, body } = await request("/api/launcher/settings");
+      if (!ok || !body?.ok) throw new Error(body?.error || "设置接口不可用");
+      state.settings = body;
+      $("setRoot").textContent = body.root || "—";
+      $("setConfig").textContent = body.configPath || "—";
+      $("setComfyDir").textContent = body.comfyDir || "未配置";
+      $("setComfyUrl").textContent = body.comfyUrl || "—";
+      const ports = body.ports || {};
+      $("setPorts").textContent = `${ports.control ?? "—"} / ${ports.gateway ?? "—"} / ${ports.canvas ?? "—"}`;
+      $("setTargets").textContent = (body.targets || []).map((target) => `${target.label} ${target.version || ""}`.trim()).join(" · ") || "—";
+    } catch (error) {
+      $("setRoot").textContent = `无法读取设置：${error.message}`;
+    }
+  }
+
+  function openPreview(item) {
+    const body = $("previewBody");
+    body.innerHTML = "";
+    if (item.kind === "image") {
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = item.name;
+      body.appendChild(img);
+    } else if (item.kind === "video") {
+      const video = document.createElement("video");
+      video.src = item.url;
+      video.controls = true;
+      video.autoplay = true;
+      body.appendChild(video);
+    } else {
+      const audio = document.createElement("audio");
+      audio.src = item.url;
+      audio.controls = true;
+      audio.autoplay = true;
+      body.appendChild(audio);
+    }
+    $("previewTitle").textContent = item.name;
+    $("previewMeta").textContent = `${item.kind === "video" ? "视频" : item.kind === "audio" ? "音频" : "图片"}${item.size ? ` · ${fmtBytes(item.size)}` : ""}`;
+    const download = $("previewDownload");
+    download.href = item.url;
+    download.setAttribute("download", item.name);
+    $("previewBackdrop").hidden = false;
+  }
+
+  function closePreview() {
+    $("previewBackdrop").hidden = true;
+    $("previewBody").innerHTML = "";
+  }
+
+  $("startBtn").addEventListener("click", () => {
+    const running = Boolean(state.data?.services?.canvas?.running);
+    if (running) {
+      window.open(state.data.services.canvas.url || "http://127.0.0.1:3000/", "_blank", "noopener");
+      return;
+    }
+    void act("/api/launcher/start", { targetId: state.data?.activeTargetId });
+  });
+  $("stopBtn").addEventListener("click", () => void act("/api/launcher/stop", {}));
+  $("updateBtn").addEventListener("click", () => {
+    if ($("updateBtn").disabled) return;
+    void act("/api/launcher/update", { targetId: state.data?.activeTargetId });
+  });
+  $("checkupBtn").addEventListener("click", () => void runCheckup());
+  $("targetSeg").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-target-id]");
+    if (!button || button.disabled) return;
+    const targetId = button.dataset.targetId;
+    const running = Boolean(state.data?.services?.canvas?.running);
+    if (running && targetId !== state.data?.activeTargetId) {
+      setNotice("切换前需先停止当前画布。", "warn");
+      return;
+    }
+    if (targetId === state.data?.activeTargetId) return;
+    void act("/api/launcher/select", { targetId });
+  });
+  $("openOutputBtn").addEventListener("click", () => void act("/api/launcher/open-output", {}));
+  $("resourcesBtn").addEventListener("click", () => switchView("resources"));
+  $("navResources").addEventListener("click", () => switchView("resources"));
+  $("navLauncher").addEventListener("click", () => switchView("launcher"));
+  $("navAssets").addEventListener("click", () => switchView("assets"));
+  $("navLogs").addEventListener("click", () => switchView("logs"));
+  $("navSettings").addEventListener("click", () => switchView("settings"));
+  $("backBtn").addEventListener("click", () => switchView("launcher"));
+  $("assetsBack").addEventListener("click", () => switchView("launcher"));
+  $("logsBack").addEventListener("click", () => switchView("launcher"));
+  $("settingsBack").addEventListener("click", () => switchView("launcher"));
+  $("assetsRefresh").addEventListener("click", () => void loadAssets());
+  $("assetsOpenOutput").addEventListener("click", () => void request("/api/launcher/open-output", { method: "POST", body: "{}" }));
+  $("logsRefresh").addEventListener("click", () => void loadLogs());
+  $("logsOpen").addEventListener("click", () => void request("/api/launcher/open-path", { method: "POST", body: JSON.stringify({ kind: "root" }) }));
+  $("logLauncherTab").addEventListener("click", () => {
+    state.logKind = "launcher";
+    $("logLauncherTab").classList.add("on");
+    $("logGatewayTab").classList.remove("on");
+    void loadLogs();
+  });
+  $("logGatewayTab").addEventListener("click", () => {
+    state.logKind = "gateway";
+    $("logGatewayTab").classList.add("on");
+    $("logLauncherTab").classList.remove("on");
+    void loadLogs();
+  });
+  $("settingsOpenConfig").addEventListener("click", () => void request("/api/launcher/open-path", { method: "POST", body: JSON.stringify({ kind: "config" }) }));
+  $("settingsOpenRoot").addEventListener("click", () => void request("/api/launcher/open-path", { method: "POST", body: JSON.stringify({ kind: "root" }) }));
+  $("previewClose").addEventListener("click", () => closePreview());
+  $("previewBackdrop").addEventListener("click", (event) => {
+    if (event.target === $("previewBackdrop")) closePreview();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !$("previewBackdrop").hidden) closePreview();
+  });
+  document.querySelectorAll(".tab[data-filter]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.resourceFilter = tab.dataset.filter;
+      document.querySelectorAll(".tab[data-filter]").forEach((item) => item.classList.toggle("on", item === tab));
+      renderResourceList();
+      updateSelection();
+    });
+  });
+  $("resourceSearch").addEventListener("input", (event) => {
+    state.resourceSearch = event.target.value || "";
+    renderResourceList();
+    updateSelection();
+  });
+  $("packList").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-pack-id]");
+    if (!button) return;
+    state.resourcePack = button.dataset.packId;
+    if (state.resourcePack !== "all") state.expandedPacks.add(state.resourcePack);
+    renderResourcePacks();
+    renderResourceList();
+    updateSelection();
+    if (state.resourcePack !== "all") scrollPackIntoView(state.resourcePack);
+  });
+  $("clearSelection").addEventListener("click", () => {
+    state.selectedPacks.clear();
+    state.selectedOptional.clear();
+    renderResourceList();
+    updateSelection();
+  });
+  $("downloadSelected").addEventListener("click", () => {
+    const ids = selectedItems().map((item) => item.id);
+    if (!ids.length) return;
+    void installResources(ids).then((ok) => {
+      if (!ok) return;
+      state.selectedPacks.clear();
+      state.selectedOptional.clear();
+      renderResourceList();
+      updateSelection();
+    });
+  });
+  $("resourceRefresh").addEventListener("click", () => void refreshResources());
+  $("jobCancel").addEventListener("click", () => void cancelResourceJob());
+
+  const initialView = String(location.hash || "").replace(/^#/, "");
+  if (["resources", "assets", "logs", "settings"].includes(initialView)) switchView(initialView);
+  setInterval(load, 2000);
+  setInterval(() => { if (state.view === "resources") void pollResourceJob(); }, 1000);
+  load();
+})();
+</script>
+</body>
+</html>

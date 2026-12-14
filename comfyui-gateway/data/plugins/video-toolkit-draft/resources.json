@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "h3-fused-draft",
+      "label": "H3 融合草稿",
+      "description": "pi-H3 FL2VA + 4步 DWD 适配器 + SelfLift 2+2 + Spark-H3；文生/首尾帧/图片多参；480P，时长跟随主卡。",
+      "workflows": [
+        "video-h3-fused-draft",
+        "video-h3-fused-draft-ref"
+      ],
+      "workflowDependencies": {
+        "video-h3-fused-draft": [
+          "h3_te_qwen3vl_32b_int8_convrot",
+          "h3_audio_vae_fp32",
+          "h3_video_vae_int8",
+          "h3_latent_upscaler_3d_fp16",
+          "h3_selflift_node",
+          "h3_pi_h3_4step_dwd_adapter",
+          "h3_piflow_node",
+          "h3_spark_h3_node"
+        ],
+        "video-h3-fused-draft-ref": [
+          "h3_te_qwen3vl_32b_int8_convrot",
+          "h3_audio_vae_fp32",
+          "h3_video_vae_int8",
+          "h3_latent_upscaler_3d_fp16",
+          "h3_selflift_node",
+          "h3_pi_h3_4step_dwd_adapter",
+          "h3_piflow_node",
+          "h3_spark_h3_node"
+        ]
+      },
+      "resources": [
+        "h3_pi_h3_4step_dwd_adapter",
+        "h3_piflow_node",
+        "h3_spark_h3_node"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "h3_pi_h3_4step_dwd_adapter",
+      "type": "model",
+      "label": "pi-H3 4步 DWD 适配器 int8 ConvRot",
+      "target": "loras/pi_h3_4step_dwd_adapter_int8_convrot.safetensors",
+      "size": 2192176240,
+      "sha256": "a2fa1caae2cd4a12f85cc3eccd2a360fe9dabf430623d47deca619605e96ee6d",
+      "license": "MiniMax H3 Community License",
+      "autoInstall": false,
+      "downloadable": true,
+      "note": "pi-H3 官方 4 步 DWD int8 ConvRot 适配器；不要用 2 步适配器替代 4 步调度。",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_dwd_adapter_int8_convrot.safetensors",
+          "size": 2192176240,
+          "sha256": "a2fa1caae2cd4a12f85cc3eccd2a360fe9dabf430623d47deca619605e96ee6d"
+        }
+      ]
+    },
+    {
+      "id": "h3_piflow_node",
+      "type": "node",
+      "label": "ComfyUI-piFlow",
+      "target": "custom_nodes/ComfyUI-piFlow",
+      "size": 10777400,
+      "sha256": "29ab6bd5393b89cb262e1f18d5fd47903994c3401c3aeef0821ef0e12beeec6d",
+      "license": "Apache-2.0",
+      "autoInstall": false,
+      "note": "提供 pi-Flow Scheduler / DWD Decode / Load LakonLab Adapter；固定提交 e0ca46f 归档，安装或更新后需重启 ComfyUI。",
+      "provides": [
+        "pi-Flow Scheduler",
+        "DWD Decode",
+        "Load LakonLab Adapter"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Lakonik/ComfyUI-piFlow/archive/e0ca46f7a7dcd080d8ab1d759719e8bc046617f0.zip",
+          "size": 10777400,
+          "sha256": "29ab6bd5393b89cb262e1f18d5fd47903994c3401c3aeef0821ef0e12beeec6d"
+        }
+      ]
+    },
+    {
+      "id": "h3_spark_h3_node",
+      "type": "node",
+      "label": "ComfyUI Spark-H3",
+      "target": "custom_nodes/ComfyUI-Spark-H3",
+      "size": 8464464,
+      "sha256": "d610d19859fffe0eda69f0075749c4b4c1f5cd0ff0bc4967cbfac3466e007391",
+      "license": "Apache-2.0",
+      "autoInstall": false,
+      "note": "MiniMaxH3SparkAttentionSM89 0.2.0；Windows x86_64 SM89 cu130 发布包，4080S 已验证 active；安装/更新后需重启 ComfyUI。",
+      "provides": [
+        "MiniMaxH3SparkAttentionSM89"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/zechengtang/Spark-H3/releases/download/comfyui-v0.2.0/ComfyUI-Spark-H3-0.2.0-windows-x86_64-sm89-cu130.zip",
+          "size": 8464464,
+          "sha256": "d610d19859fffe0eda69f0075749c4b4c1f5cd0ff0bc4967cbfac3466e007391"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+    "id": "workflow-h3image",
+    "name": "H3-Image（工作流）",
+    "version": "1.0.1",
+    "kind": "workflow",
+    "apiVersion": 1,
+    "defaultEnabled": true,
+    "description": "MiniMax H3-Image 文生图与编辑工作流。",
+    "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+    },
+    "client": {
+        "entry": "index.js",
+        "inject": [
+            "canvas"
+        ]
+    },
+    "gateway": {
+        "entry": "gateway/index.js",
+        "inject": [
+            "gateway"
+        ]
+    },
+    "contributes": {
+        "workflows": [
+            "image-h3image"
+        ],
+        "resources": [
+            "h3-image",
+            "h3_realism_node",
+            "h3_audio_t8_node"
+        ]
+    },
+    "permissions": {
+        "network": [
+            "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+    }
+}

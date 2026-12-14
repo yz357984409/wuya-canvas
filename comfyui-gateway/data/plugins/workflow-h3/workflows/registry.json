@@ -1,0 +1,1346 @@
+{
+  "version": 1,
+  "workflows": [
+    {
+      "id": "video-h3-ref2va",
+      "videoPanel": {
+        "modes": [
+          {
+            "value": "text",
+            "labelKey": "textH3",
+            "hintKey": "textHint"
+          },
+          {
+            "value": "frames",
+            "labelKey": "framesH3",
+            "hintKey": "framesHint"
+          },
+          {
+            "value": "reference",
+            "labelKey": "referenceH3",
+            "hintKey": "referenceHint"
+          }
+        ],
+        "notifyModeChange": true,
+        "optimize": {
+          "kind": "h3",
+          "referenceLimit": 6,
+          "taskTypes": {
+            "reference": "全参考模式(Reference to Video)",
+            "text": "文生视频(T2VA)",
+            "last": "尾帧图生视频(L2VA)",
+            "both": "首尾帧视频(FL2VA)",
+            "first": "首帧图生视频(I2VA)"
+          }
+        },
+        "framePositions": [
+          {
+            "value": "first",
+            "labelKey": "firstFrame"
+          },
+          {
+            "value": "last",
+            "labelKey": "lastFrame"
+          },
+          {
+            "value": "both",
+            "labelKey": "bothFrames"
+          }
+        ],
+        "groups": [
+          {
+            "id": "video-boost",
+            "titleKey": "selfLiftMode",
+            "param": "videoSelfLiftMode",
+            "store": "config",
+            "defaultValue": "fast",
+            "columns": 2,
+            "options": [
+              {
+                "value": "fast",
+                "labelKey": "selfLiftFast"
+              },
+              {
+                "value": "quality",
+                "labelKey": "selfLiftQuality"
+              }
+            ],
+            "noteKey": "selfLiftHint"
+          }
+        ]
+      },
+      "transitionStepPlan": {
+        "fast": 6,
+        "quality": 5,
+        "default": 6
+      },
+      "name": "video-h3-ref2va",
+      "type": "video",
+      "file": "h3-ref2va-drama-vdn.json",
+      "description": "MiniMax-H3 单条目内切换 文生 / 首尾帧 / 多参（1–6 图 + 0–2 音频 + 0–1 视频）· SelfLift 单采 · 画布原链。",
+      "lora": {
+        "filter": "H3|minimax_h3|TaoMate-H3",
+        "source": "5"
+      },
+      "defaults": {
+        "76.strict_prompt_tags": false
+      },
+      "bindings": {
+        "prompt": {
+          "node": "9001",
+          "input": "text"
+        },
+        "width": {
+          "node": "76",
+          "input": "width",
+          "from": "size.width",
+          "transform": "snap32",
+          "default": 1344
+        },
+        "height": {
+          "node": "76",
+          "input": "height",
+          "from": "size.height",
+          "transform": "snap32",
+          "default": 768
+        },
+        "length": {
+          "node": "76",
+          "input": "length",
+          "from": "seconds",
+          "transform": "secondsToFrames17",
+          "fps": 24,
+          "default": 124
+        },
+        "seed": {
+          "node": "78",
+          "input": "seed",
+          "from": "params.seed",
+          "transform": "int",
+          "random": true
+        },
+        "steps": {
+          "node": "74",
+          "input": "steps",
+          "from": "params.steps",
+          "transform": "int",
+          "default": 8
+        },
+        "cfg": {
+          "node": "78",
+          "input": "cfg",
+          "from": "params.cfg",
+          "default": 1
+        },
+        "transition_step": {
+          "node": "78",
+          "input": "transition_step",
+          "from": "params.transition_step",
+          "transform": "int",
+          "default": 6
+        },
+        "lowres_scale": {
+          "node": "78",
+          "input": "lowres_scale",
+          "from": "params.lowres_scale",
+          "default": 0.6
+        },
+        "rho": {
+          "node": "78",
+          "input": "rho",
+          "from": "params.rho",
+          "default": 0
+        },
+        "w_min": {
+          "node": "78",
+          "input": "w_min",
+          "from": "params.w_min",
+          "default": 0.3
+        },
+        "w_max": {
+          "node": "78",
+          "input": "w_max",
+          "from": "params.w_max",
+          "default": 1
+        },
+        "task_type_text": {
+          "node": "76",
+          "input": "task_type",
+          "default": "auto",
+          "modes": [
+            "text"
+          ]
+        },
+        "task_type_frames": {
+          "node": "76",
+          "input": "task_type",
+          "from": "params.frameMode",
+          "map": {
+            "first": "I2VA",
+            "last": "L2VA",
+            "both": "FL2VA"
+          },
+          "default": "FL2VA",
+          "modes": [
+            "frames"
+          ]
+        },
+        "task_type_reference": {
+          "node": "76",
+          "input": "task_type",
+          "modes": [
+            "reference"
+          ],
+          "default": "Ref2VA"
+        },
+        "frames": {
+          "node": "76",
+          "input": "first_frame",
+          "from": "image",
+          "frameMode": true,
+          "firstInput": "first_frame",
+          "lastInput": "last_frame",
+          "max": 2,
+          "modes": [
+            "frames"
+          ]
+        },
+        "refs": {
+          "node": "76",
+          "input": "ref_images",
+          "from": "image",
+          "array": true,
+          "inputPrefix": "ref_images.ref_image_",
+          "min": 0,
+          "max": 6,
+          "modes": [
+            "reference"
+          ]
+        },
+        "videos": {
+          "node": "76",
+          "input": "ref_videos",
+          "from": "video",
+          "array": true,
+          "inputPrefix": "ref_videos.ref_video_",
+          "audioPrefix": "ref_video_audios.ref_video_audio_",
+          "min": 0,
+          "max": 1,
+          "loadType": "video",
+          "modes": [
+            "reference"
+          ]
+        },
+        "audios": {
+          "node": "76",
+          "input": "ref_audios",
+          "from": "audio",
+          "array": true,
+          "inputPrefix": "ref_audios.ref_audio_",
+          "min": 0,
+          "max": 2,
+          "loadType": "audio",
+          "modes": [
+            "reference"
+          ]
+        }
+      },
+      "parameters": [
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "min": 1,
+          "max": 2147483647,
+          "step": 1,
+          "description": "留空则每次随机"
+        },
+        {
+          "key": "steps",
+          "label": "步数",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "key": "cfg",
+          "label": "CFG",
+          "type": "number",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "key": "transition_step",
+          "label": "SelfLift 切换步",
+          "type": "number",
+          "min": 1,
+          "max": 7,
+          "step": 1,
+          "default": 6,
+          "description": "总 8 步：快速 6 步低清 + 2 步全分辨率；质量 5 步低清 + 3 步全分辨率"
+        },
+        {
+          "key": "lowres_scale",
+          "label": "SelfLift 低清比例",
+          "type": "number",
+          "min": 0.25,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.6
+        },
+        {
+          "key": "rho",
+          "label": "SelfLift 锚点校正",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0
+        },
+        {
+          "key": "w_min",
+          "label": "SelfLift w_min",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3
+        },
+        {
+          "key": "w_max",
+          "label": "SelfLift w_max",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1
+        }
+      ],
+      "label": "H3（VDN）",
+      "order": 10,
+      "modelMode": "multi",
+      "placement": [
+        "main"
+      ]
+    },
+    {
+      "id": "video-h3-ref2va-novdn",
+      "videoPanel": {
+        "modes": [
+          {
+            "value": "text",
+            "labelKey": "textH3",
+            "hintKey": "textHint"
+          },
+          {
+            "value": "frames",
+            "labelKey": "framesH3",
+            "hintKey": "framesHint"
+          },
+          {
+            "value": "reference",
+            "labelKey": "referenceH3",
+            "hintKey": "referenceHint"
+          }
+        ],
+        "notifyModeChange": true,
+        "optimize": {
+          "kind": "h3",
+          "referenceLimit": 6,
+          "taskTypes": {
+            "reference": "全参考模式(Reference to Video)",
+            "text": "文生视频(T2VA)",
+            "last": "尾帧图生视频(L2VA)",
+            "both": "首尾帧视频(FL2VA)",
+            "first": "首帧图生视频(I2VA)"
+          }
+        },
+        "framePositions": [
+          {
+            "value": "first",
+            "labelKey": "firstFrame"
+          },
+          {
+            "value": "last",
+            "labelKey": "lastFrame"
+          },
+          {
+            "value": "both",
+            "labelKey": "bothFrames"
+          }
+        ],
+        "groups": [
+          {
+            "id": "video-boost",
+            "titleKey": "selfLiftMode",
+            "param": "videoSelfLiftMode",
+            "store": "config",
+            "defaultValue": "fast",
+            "columns": 2,
+            "options": [
+              {
+                "value": "fast",
+                "labelKey": "selfLiftFast"
+              },
+              {
+                "value": "quality",
+                "labelKey": "selfLiftQuality"
+              }
+            ],
+            "noteKey": "selfLiftHint"
+          }
+        ]
+      },
+      "transitionStepPlan": {
+        "fast": 6,
+        "quality": 5,
+        "default": 6
+      },
+      "name": "video-h3-ref2va-novdn",
+      "type": "video",
+      "file": "h3-ref2va-drama.json",
+      "description": "MiniMax-H3 单条目内切换 文生 / 首尾帧 / 多参（1–6 图 + 0–2 音频 + 0–1 视频）· SelfLift 单采 · 画布原链。",
+      "lora": {
+        "filter": "H3|minimax_h3|TaoMate-H3",
+        "source": "5"
+      },
+      "defaults": {
+        "76.strict_prompt_tags": false
+      },
+      "bindings": {
+        "prompt": {
+          "node": "9001",
+          "input": "text"
+        },
+        "width": {
+          "node": "76",
+          "input": "width",
+          "from": "size.width",
+          "transform": "snap32",
+          "default": 1344
+        },
+        "height": {
+          "node": "76",
+          "input": "height",
+          "from": "size.height",
+          "transform": "snap32",
+          "default": 768
+        },
+        "length": {
+          "node": "76",
+          "input": "length",
+          "from": "seconds",
+          "transform": "secondsToFrames17",
+          "fps": 24,
+          "default": 124
+        },
+        "seed": {
+          "node": "78",
+          "input": "seed",
+          "from": "params.seed",
+          "transform": "int",
+          "random": true
+        },
+        "steps": {
+          "node": "74",
+          "input": "steps",
+          "from": "params.steps",
+          "transform": "int",
+          "default": 8
+        },
+        "cfg": {
+          "node": "78",
+          "input": "cfg",
+          "from": "params.cfg",
+          "default": 1
+        },
+        "transition_step": {
+          "node": "78",
+          "input": "transition_step",
+          "from": "params.transition_step",
+          "transform": "int",
+          "default": 6
+        },
+        "lowres_scale": {
+          "node": "78",
+          "input": "lowres_scale",
+          "from": "params.lowres_scale",
+          "default": 0.6
+        },
+        "rho": {
+          "node": "78",
+          "input": "rho",
+          "from": "params.rho",
+          "default": 0
+        },
+        "w_min": {
+          "node": "78",
+          "input": "w_min",
+          "from": "params.w_min",
+          "default": 0.3
+        },
+        "w_max": {
+          "node": "78",
+          "input": "w_max",
+          "from": "params.w_max",
+          "default": 1
+        },
+        "task_type_text": {
+          "node": "76",
+          "input": "task_type",
+          "default": "auto",
+          "modes": [
+            "text"
+          ]
+        },
+        "task_type_frames": {
+          "node": "76",
+          "input": "task_type",
+          "from": "params.frameMode",
+          "map": {
+            "first": "I2VA",
+            "last": "L2VA",
+            "both": "FL2VA"
+          },
+          "default": "FL2VA",
+          "modes": [
+            "frames"
+          ]
+        },
+        "task_type_reference": {
+          "node": "76",
+          "input": "task_type",
+          "modes": [
+            "reference"
+          ],
+          "default": "Ref2VA"
+        },
+        "frames": {
+          "node": "76",
+          "input": "first_frame",
+          "from": "image",
+          "frameMode": true,
+          "firstInput": "first_frame",
+          "lastInput": "last_frame",
+          "max": 2,
+          "modes": [
+            "frames"
+          ]
+        },
+        "refs": {
+          "node": "76",
+          "input": "ref_images",
+          "from": "image",
+          "array": true,
+          "inputPrefix": "ref_images.ref_image_",
+          "min": 0,
+          "max": 6,
+          "modes": [
+            "reference"
+          ]
+        },
+        "videos": {
+          "node": "76",
+          "input": "ref_videos",
+          "from": "video",
+          "array": true,
+          "inputPrefix": "ref_videos.ref_video_",
+          "audioPrefix": "ref_video_audios.ref_video_audio_",
+          "min": 0,
+          "max": 1,
+          "loadType": "video",
+          "modes": [
+            "reference"
+          ]
+        },
+        "audios": {
+          "node": "76",
+          "input": "ref_audios",
+          "from": "audio",
+          "array": true,
+          "inputPrefix": "ref_audios.ref_audio_",
+          "min": 0,
+          "max": 2,
+          "loadType": "audio",
+          "modes": [
+            "reference"
+          ]
+        }
+      },
+      "parameters": [
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "min": 1,
+          "max": 2147483647,
+          "step": 1,
+          "description": "留空则每次随机"
+        },
+        {
+          "key": "steps",
+          "label": "步数",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "key": "cfg",
+          "label": "CFG",
+          "type": "number",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "key": "transition_step",
+          "label": "SelfLift 切换步",
+          "type": "number",
+          "min": 1,
+          "max": 7,
+          "step": 1,
+          "default": 6,
+          "description": "8 步时最大 7"
+        },
+        {
+          "key": "lowres_scale",
+          "label": "SelfLift 低清比例",
+          "type": "number",
+          "min": 0.25,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.6
+        },
+        {
+          "key": "rho",
+          "label": "SelfLift 锚点校正",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0
+        },
+        {
+          "key": "w_min",
+          "label": "SelfLift w_min",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3
+        },
+        {
+          "key": "w_max",
+          "label": "SelfLift w_max",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1
+        }
+      ],
+      "label": "H3（无VDN）",
+      "order": 20,
+      "modelMode": "multi",
+      "placement": [
+        "main"
+      ]
+    },
+    {
+      "id": "video-h3-viggle-swap",
+      "videoPanel": {
+        "modes": [
+          {
+            "value": "reference",
+            "labelKey": "referenceH3"
+          }
+        ],
+        "forceMode": "reference",
+        "optimize": {
+          "kind": "h3",
+          "referenceLimit": 6,
+          "taskTypes": {
+            "reference": "全参考模式(Reference to Video)",
+            "text": "文生视频(T2VA)",
+            "last": "尾帧图生视频(L2VA)",
+            "both": "首尾帧视频(FL2VA)",
+            "first": "首帧图生视频(I2VA)"
+          }
+        }
+      },
+      "transitionStepPlan": {
+        "fast": 6,
+        "quality": 5,
+        "default": 6
+      },
+      "name": "video-h3-viggle-swap",
+      "type": "video",
+      "file": "h3-viggle-swap.json",
+      "description": "Viggle Remake, rebuilt from the official comfyui/workflows/remake_swap_ui.json and remake_edit_ui.json. Swap replaces 1–4 characters; edit changes objects, background, weather, light, costume or style. Source video supplies motion, camera, framing and the soundtrack; 1–4 reference images define the target. Six forwards at 24 fps, no CFG, 17n+5 frames from 90 to 345; SageAttention is an optional toggle.",
+      "bindings": {
+        "prompt": {
+          "node": "9001",
+          "input": "text"
+        },
+        "refs": {
+          "node": "6",
+          "input": "ref_1",
+          "from": "image",
+          "array": true,
+          "inputPrefix": "ref_",
+          "indexBase": 1,
+          "min": 1,
+          "max": 4
+        },
+        "videos": {
+          "node": "6",
+          "input": "source",
+          "from": "video",
+          "array": true,
+          "inputPrefix": "source",
+          "singleInput": "source",
+          "min": 1,
+          "max": 1,
+          "loadType": "video",
+          "loader": "vhs",
+          "forceRate": 24,
+          "frameLoadCap": 345,
+          "audioInput": "audio",
+          "sourceLengthInput": "frames",
+          "sourceLengthStatic": true
+        },
+        "seed": {
+          "node": "7",
+          "input": "seed",
+          "from": "params.seed",
+          "transform": "int",
+          "random": true
+        },
+        "short_edge": {
+          "node": "6",
+          "input": "short_edge",
+          "from": "params.short_edge",
+          "transform": "int",
+          "default": 480
+        },
+        "sage": {
+          "node": "30",
+          "input": "sage_attention",
+          "from": "params.sage",
+          "default": "auto"
+        },
+        "pins": {
+          "node": "6",
+          "input": "pins",
+          "from": "params.pins",
+          "default": ""
+        }
+      },
+      "parameters": [
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "min": 1,
+          "max": 2147483647,
+          "step": 1,
+          "description": "留空则每次随机"
+        },
+        {
+          "key": "sage",
+          "label": "SageAttention 加速",
+          "type": "select",
+          "options": [
+            "auto",
+            "disabled"
+          ],
+          "default": "auto",
+          "description": "auto=启用 SageAttention（124 帧 832×480 实测 106s，SSIM 0.974）；disabled=官方原速"
+        },
+        {
+          "key": "pins",
+          "label": "钉源帧（pins）",
+          "type": "string",
+          "default": "",
+          "description": "留空=不钉；每张参考图一个源帧号，用逗号分隔，例如 96；数量必须等于参考图数量"
+        },
+        {
+          "key": "short_edge",
+          "label": "短边分辨率",
+          "type": "number",
+          "min": 480,
+          "max": 736,
+          "step": 256,
+          "default": 480,
+          "description": "480=832×480；736=1280×736，显存不足时保持 480"
+        }
+      ],
+      "variants": {
+        "edit": {
+          "file": "h3-viggle-edit-pruned.json",
+          "label": "视频编辑",
+          "description": "源视频 + 1–4 张编辑参考图；改景/改物/天气/光照/服装/风格，保留人物动作、镜头、构图和源音轨。默认用 H3 pruned INT8 底模 + 官方 edit LoRA，6 步官方 edit sigmas，24GB 显存可跑，Sage 可关。"
+        },
+        "edit-singularity": {
+          "file": "h3-viggle-edit.json",
+          "label": "视频编辑（Singularity 高质量）",
+          "description": "同一套 edit LoRA 与 6 步官方 sigmas，底模换成 Singularity 未剪枝 INT8（34GB）；画质与 pruned 近乎同图，需要 32GB+ 显存并依赖 ComfyUI offload。pruned 底模缺失时自动回退到这条。"
+        }
+      },
+      "variantLabels": {
+        "edit": "视频编辑（pruned INT8 默认）",
+        "edit-singularity": "视频编辑（Singularity 未剪枝）"
+      },
+      "label": "H3 角色替换（Viggle Remake）",
+      "minMedia": 2,
+      "hidden": false,
+      "order": 150,
+      "variantFallbacks": {
+        "edit": "edit-singularity"
+      },
+      "modelMode": "reference",
+      "videoProvider": "viggle",
+      "placement": [
+        "toolbar"
+      ],
+      "pickerHidden": true
+    },
+    {
+      "id": "video-h3-fused-draft",
+      "videoPanel": {
+        "modes": [
+          {
+            "value": "frames",
+            "labelKey": "frames"
+          },
+          {
+            "value": "reference",
+            "labelKey": "reference"
+          }
+        ]
+      },
+      "transitionStepPlan": {
+        "fast": 6,
+        "quality": 5,
+        "default": 6
+      },
+      "name": "video-h3-fused-draft",
+      "type": "video",
+      "label": "H3 融合草稿",
+      "description": "H3 融合草稿：pi-H3 FL2VA + 4步 DWD 适配器 + SelfLift 2+2 + Spark warmup=0；支持文生/首尾帧；480P，时长跟随主卡。",
+      "file": "h3-fused-draft.json",
+      "bindings": {
+        "base_model": {
+          "node": "1",
+          "input": "unet_name",
+          "from": "params.fusedDraftBaseModel",
+          "required": true
+        },
+        "prompt": {
+          "node": "9001",
+          "input": "text"
+        },
+        "width": {
+          "node": "6",
+          "input": "width",
+          "from": "size.width",
+          "transform": "snap32",
+          "default": 832
+        },
+        "height": {
+          "node": "6",
+          "input": "height",
+          "from": "size.height",
+          "transform": "snap32",
+          "default": 480
+        },
+        "length": {
+          "node": "6",
+          "input": "length",
+          "from": "seconds",
+          "transform": "secondsToFrames17",
+          "fps": 24,
+          "default": 124
+        },
+        "seed": {
+          "node": "301",
+          "input": "seed",
+          "from": "params.seed",
+          "transform": "int",
+          "random": true
+        },
+        "fps": {
+          "node": "14",
+          "input": "fps",
+          "default": 24
+        },
+        "frames": {
+          "node": "6",
+          "input": "first_frame",
+          "from": "image",
+          "frameMode": true,
+          "firstInput": "first_frame",
+          "lastInput": "last_frame",
+          "max": 2,
+          "modes": [
+            "frames"
+          ]
+        }
+      },
+      "defaults": {},
+      "presets": {},
+      "parameters": [
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "min": 1,
+          "max": 2147483647,
+          "step": 1,
+          "description": "留空则每次随机"
+        }
+      ],
+      "lora": null,
+      "order": 191,
+      "pickerHidden": true,
+      "modelMode": "frames",
+      "placement": [
+        "internal"
+      ]
+    },
+    {
+      "id": "video-h3-fused-draft-ref",
+      "videoPanel": {
+        "modes": [
+          {
+            "value": "frames",
+            "labelKey": "frames"
+          },
+          {
+            "value": "reference",
+            "labelKey": "reference"
+          }
+        ]
+      },
+      "transitionStepPlan": {
+        "fast": 6,
+        "quality": 5,
+        "default": 6
+      },
+      "name": "video-h3-fused-draft-ref",
+      "type": "video",
+      "label": "H3 融合草稿（多参）",
+      "description": "H3 融合草稿图片多参：Ref2VA 底座 + 4步 DWD 适配器 + SelfLift 2+2 + Spark warmup=0；480P，时长跟随主卡。",
+      "file": "h3-fused-draft-ref.json",
+      "bindings": {
+        "base_model": {
+          "node": "1",
+          "input": "unet_name",
+          "from": "params.fusedDraftBaseModel",
+          "required": true
+        },
+        "prompt": {
+          "node": "9001",
+          "input": "text"
+        },
+        "width": {
+          "node": "6",
+          "input": "width",
+          "from": "size.width",
+          "transform": "snap32",
+          "default": 832
+        },
+        "height": {
+          "node": "6",
+          "input": "height",
+          "from": "size.height",
+          "transform": "snap32",
+          "default": 480
+        },
+        "length": {
+          "node": "6",
+          "input": "length",
+          "from": "seconds",
+          "transform": "secondsToFrames17",
+          "fps": 24,
+          "default": 124
+        },
+        "seed": {
+          "node": "301",
+          "input": "seed",
+          "from": "params.seed",
+          "transform": "int",
+          "random": true
+        },
+        "fps": {
+          "node": "14",
+          "input": "fps",
+          "default": 24
+        },
+        "refs": {
+          "node": "6",
+          "input": "ref_images",
+          "from": "image",
+          "array": true,
+          "inputPrefix": "ref_images.ref_image_",
+          "min": 1,
+          "max": 6,
+          "modes": [
+            "reference"
+          ]
+        }
+      },
+      "defaults": {},
+      "presets": {},
+      "parameters": [
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "min": 1,
+          "max": 2147483647,
+          "step": 1,
+          "description": "留空则每次随机"
+        }
+      ],
+      "lora": null,
+      "order": 192,
+      "pickerHidden": true,
+      "modelMode": "reference",
+      "placement": [
+        "internal"
+      ]
+    },
+    {
+      "id": "video-hyperflow-ref2va-6p2",
+      "videoPanel": {
+        "modes": [
+          {
+            "value": "text",
+            "labelKey": "textH3",
+            "hintKey": "textHint"
+          },
+          {
+            "value": "frames",
+            "labelKey": "framesH3",
+            "hintKey": "framesHint"
+          },
+          {
+            "value": "reference",
+            "labelKey": "referenceH3",
+            "hintKey": "referenceHint"
+          }
+        ],
+        "notifyModeChange": true,
+        "optimize": {
+          "kind": "h3",
+          "referenceLimit": 6,
+          "taskTypes": {
+            "reference": "全参考模式(Reference to Video)",
+            "text": "文生视频(T2VA)",
+            "last": "尾帧图生视频(L2VA)",
+            "both": "首尾帧视频(FL2VA)",
+            "first": "首帧图生视频(I2VA)"
+          }
+        },
+        "framePositions": [
+          {
+            "value": "first",
+            "labelKey": "firstFrame"
+          },
+          {
+            "value": "last",
+            "labelKey": "lastFrame"
+          },
+          {
+            "value": "both",
+            "labelKey": "bothFrames"
+          }
+        ],
+        "groups": [
+          {
+            "id": "video-boost",
+            "titleKey": "selfLiftMode",
+            "param": "videoSelfLiftMode",
+            "store": "config",
+            "defaultValue": "fast",
+            "columns": 2,
+            "options": [
+              {
+                "value": "fast",
+                "labelKey": "selfLiftFast"
+              },
+              {
+                "value": "quality",
+                "labelKey": "selfLiftQuality"
+              }
+            ],
+            "noteKey": "selfLiftHint"
+          }
+        ]
+      },
+      "transitionStepPlan": {
+        "fast": 6,
+        "quality": 5,
+        "default": 6
+      },
+      "name": "video-hyperflow-ref2va-6p2",
+      "type": "video",
+      "file": "video-hyperflow-ref2va-6p2.json",
+      "description": "HyperFlow H3 Flash INT8 · 文生 / 首尾帧 / 多参三模式 · 8 步 schedule（6 低清 / 2 高清 SelfLift）· 画布 Sage/Sol/TRT VAE/T8；模式内切换，不换模型。",
+      "defaults": {
+        "76.strict_prompt_tags": false
+      },
+      "bindings": {
+        "width": {
+          "node": "76",
+          "input": "width",
+          "from": "size.width",
+          "transform": "snap32",
+          "default": 1344
+        },
+        "height": {
+          "node": "76",
+          "input": "height",
+          "from": "size.height",
+          "transform": "snap32",
+          "default": 768
+        },
+        "length": {
+          "node": "76",
+          "input": "length",
+          "from": "seconds",
+          "transform": "secondsToFrames17",
+          "fps": 24,
+          "default": 124
+        },
+        "prompt": {
+          "node": "9001",
+          "input": "text"
+        },
+        "seed": {
+          "node": "78",
+          "input": "seed",
+          "from": "params.seed",
+          "transform": "int",
+          "random": true
+        },
+        "steps": {
+          "node": "74",
+          "input": "steps",
+          "from": "params.steps",
+          "transform": "int",
+          "default": 8
+        },
+        "cfg": {
+          "node": "78",
+          "input": "cfg",
+          "from": "params.cfg",
+          "default": 1
+        },
+        "transition_step": {
+          "node": "78",
+          "input": "transition_step",
+          "from": "params.transition_step",
+          "transform": "int",
+          "default": 6
+        },
+        "lowres_scale": {
+          "node": "78",
+          "input": "lowres_scale",
+          "from": "params.lowres_scale",
+          "default": 0.6
+        },
+        "rho": {
+          "node": "78",
+          "input": "rho",
+          "from": "params.rho",
+          "default": 0
+        },
+        "w_min": {
+          "node": "78",
+          "input": "w_min",
+          "from": "params.w_min",
+          "default": 0.3
+        },
+        "w_max": {
+          "node": "78",
+          "input": "w_max",
+          "from": "params.w_max",
+          "default": 1
+        },
+        "task_type_text": {
+          "node": "76",
+          "input": "task_type",
+          "modes": [
+            "text"
+          ],
+          "default": "auto"
+        },
+        "task_type_frames": {
+          "node": "76",
+          "input": "task_type",
+          "modes": [
+            "frames"
+          ],
+          "from": "params.frameMode",
+          "map": {
+            "first": "I2VA",
+            "last": "L2VA",
+            "both": "FL2VA"
+          },
+          "default": "FL2VA"
+        },
+        "task_type_reference": {
+          "node": "76",
+          "input": "task_type",
+          "modes": [
+            "reference"
+          ],
+          "default": "Ref2VA"
+        },
+        "frames": {
+          "node": "76",
+          "input": "first_frame",
+          "from": "image",
+          "frameMode": true,
+          "firstInput": "first_frame",
+          "lastInput": "last_frame",
+          "max": 2,
+          "modes": [
+            "frames"
+          ]
+        },
+        "refs": {
+          "node": "76",
+          "input": "ref_images",
+          "from": "image",
+          "array": true,
+          "inputPrefix": "ref_images.ref_image_",
+          "min": 0,
+          "max": 6,
+          "modes": [
+            "reference"
+          ]
+        },
+        "videos": {
+          "node": "76",
+          "input": "ref_videos",
+          "from": "video",
+          "array": true,
+          "inputPrefix": "ref_videos.ref_video_",
+          "audioPrefix": "ref_video_audios.ref_video_audio_",
+          "min": 0,
+          "max": 1,
+          "loadType": "video",
+          "modes": [
+            "reference"
+          ]
+        },
+        "audios": {
+          "node": "76",
+          "input": "ref_audios",
+          "from": "audio",
+          "array": true,
+          "inputPrefix": "ref_audios.ref_audio_",
+          "min": 0,
+          "max": 2,
+          "loadType": "audio",
+          "modes": [
+            "reference"
+          ]
+        }
+      },
+      "parameters": [
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "min": 1,
+          "max": 2147483647,
+          "step": 1,
+          "description": "留空则每次随机"
+        },
+        {
+          "key": "steps",
+          "label": "步数",
+          "type": "number",
+          "min": 4,
+          "max": 8,
+          "step": 2,
+          "default": 8,
+          "description": "HyperFlow 仅支持 4/6/8；8 = 6 低清 + 2 高清"
+        },
+        {
+          "key": "cfg",
+          "label": "CFG",
+          "type": "number",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "default": 1
+        },
+        {
+          "key": "transition_step",
+          "label": "SelfLift 低清步数",
+          "type": "number",
+          "min": 1,
+          "max": 7,
+          "step": 1,
+          "default": 6,
+          "description": "8 步时最大 7"
+        },
+        {
+          "key": "lowres_scale",
+          "label": "SelfLift 低清比例",
+          "type": "number",
+          "min": 0.25,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.6
+        },
+        {
+          "key": "rho",
+          "label": "SelfLift 锚点校正",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0
+        },
+        {
+          "key": "w_min",
+          "label": "SelfLift w_min",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3
+        },
+        {
+          "key": "w_max",
+          "label": "SelfLift w_max",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1
+        }
+      ],
+      "label": "H3（HyperFlow 6+2）",
+      "lora": null,
+      "order": 290,
+      "modelMode": "multi",
+      "placement": [
+        "main"
+      ]
+    }
+  ]
+}

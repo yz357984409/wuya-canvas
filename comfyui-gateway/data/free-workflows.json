@@ -1,0 +1,2684 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-11T18:24:30.893Z",
+  "workflows": [
+    {
+      "id": "free_bfcf8708-f914-4e58-90a6-fabca2ea24eb",
+      "name": "01.参考生图【comfyui资源网】",
+      "sourceRel": "01.参考生图【comfyui资源网】.json",
+      "sourceFormat": "ui",
+      "sourceSignature": "1753462563311:34564",
+      "sourceUpdatedAt": "2025-07-25T16:56:03.310Z",
+      "workflow": {
+        "135": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "ae.sft"
+          }
+        },
+        "136": {
+          "class_type": "DualCLIPLoader",
+          "inputs": {
+            "clip_name1": "t5xxl_fp8_e4m3fn",
+            "clip_name2": "clip_l",
+            "type": "flux"
+          }
+        },
+        "137": {
+          "class_type": "UNETLoader",
+          "inputs": {
+            "unet_name": "F.1基础模型_fp16",
+            "weight_dtype": "fp8_e4m3fn"
+          }
+        },
+        "138": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "161",
+              1
+            ],
+            "text": ""
+          }
+        },
+        "139": {
+          "class_type": "ConditioningZeroOut",
+          "inputs": {
+            "conditioning": [
+              "138",
+              0
+            ]
+          }
+        },
+        "140": {
+          "class_type": "EmptyLatentImage",
+          "inputs": {
+            "width": [
+              "176",
+              0
+            ],
+            "height": [
+              "176",
+              1
+            ]
+          }
+        },
+        "141": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "150",
+              0
+            ],
+            "vae": [
+              "135",
+              0
+            ]
+          }
+        },
+        "143": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "Chin-Length Layered Bob Hairstyles Versatile, Chic, and Stylis.jpg"
+          }
+        },
+        "147": {
+          "class_type": "ControlNetLoader",
+          "inputs": {
+            "control_net_name": "FLUX.1-dev-ControlNet-Union-Pro-InstantX.safetensors"
+          }
+        },
+        "148": {
+          "class_type": "SetUnionControlNetType",
+          "inputs": {
+            "control_net": [
+              "147",
+              0
+            ],
+            "type": "auto"
+          }
+        },
+        "149": {
+          "class_type": "ControlNetApplyAdvanced",
+          "inputs": {
+            "positive": [
+              "168",
+              0
+            ],
+            "negative": [
+              "139",
+              0
+            ],
+            "control_net": [
+              "148",
+              0
+            ],
+            "image": [
+              "160",
+              0
+            ],
+            "vae": [
+              "135",
+              0
+            ],
+            "strength": 0.8,
+            "start_percent": 0,
+            "end_percent": 0.6
+          }
+        },
+        "150": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "181",
+              0
+            ],
+            "positive": [
+              "149",
+              0
+            ],
+            "negative": [
+              "149",
+              1
+            ],
+            "latent_image": [
+              "140",
+              0
+            ],
+            "seed": 505220596201085,
+            "steps": 25,
+            "cfg": 1,
+            "sampler_name": "euler",
+            "scheduler": "beta",
+            "denoise": 1
+          }
+        },
+        "153": {
+          "class_type": "PreviewImage",
+          "inputs": {
+            "images": [
+              "160",
+              0
+            ]
+          }
+        },
+        "160": {
+          "class_type": "AIO_Preprocessor",
+          "inputs": {
+            "image": [
+              "143",
+              0
+            ],
+            "preprocessor": "DepthAnythingV2Preprocessor",
+            "resolution": 512
+          }
+        },
+        "161": {
+          "class_type": "LoraLoader",
+          "inputs": {
+            "model": [
+              "137",
+              0
+            ],
+            "clip": [
+              "136",
+              0
+            ],
+            "lora_name": "【慌慌】人物插画_半厚涂女生绘画_v1.0",
+            "strength_model": 1,
+            "strength_clip": 1
+          }
+        },
+        "168": {
+          "class_type": "FluxGuidance",
+          "inputs": {
+            "conditioning": [
+              "138",
+              0
+            ],
+            "guidance": 3.5
+          }
+        },
+        "171": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "141",
+              0
+            ],
+            "filename_prefix": "h_yu"
+          }
+        },
+        "176": {
+          "class_type": "ImageGenResolutionFromImage",
+          "inputs": {
+            "image": [
+              "178",
+              0
+            ]
+          }
+        },
+        "178": {
+          "class_type": "DF_Image_scale_to_side",
+          "inputs": {
+            "image": [
+              "143",
+              0
+            ]
+          }
+        },
+        "181": {
+          "class_type": "LoraLoaderModelOnly",
+          "inputs": {
+            "model": [
+              "161",
+              0
+            ],
+            "lora_name": "HABeautyFL_LORA【素影华裳】_1.0",
+            "strength_model": 0.4
+          }
+        },
+        "186": {
+          "class_type": "Image Comparer (rgthree)",
+          "inputs": {
+            "image_a": [
+              "143",
+              0
+            ],
+            "image_b": [
+              "141",
+              0
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "outputType": "image",
+        "prompt": {
+          "node": "138",
+          "input": "text"
+        },
+        "textInputs": [
+          {
+            "node": "138",
+            "input": "text",
+            "title": "",
+            "default": "",
+            "role": "shared",
+            "label": "文本框 1"
+          }
+        ],
+        "images": [
+          {
+            "node": "143",
+            "input": "image",
+            "title": "LoadImage"
+          }
+        ],
+        "masks": [],
+        "maskMode": null,
+        "sizes": [],
+        "ratios": [],
+        "batches": [],
+        "seeds": [
+          {
+            "node": "150",
+            "input": "seed",
+            "default": 505220596201085
+          }
+        ],
+        "stages": [],
+        "warnings": [],
+        "groupStages": [],
+        "flows": [],
+        "problems": [
+          {
+            "node": "135",
+            "title": "Load VAE",
+            "input": "vae_name",
+            "reason": "当前值「ae.sft」不在允许列表"
+          },
+          {
+            "node": "136",
+            "title": "Load CLIP (Dual)",
+            "input": "clip_name1",
+            "reason": "当前值「t5xxl_fp8_e4m3fn」不在允许列表"
+          },
+          {
+            "node": "136",
+            "title": "Load CLIP (Dual)",
+            "input": "clip_name2",
+            "reason": "当前值「clip_l」不在允许列表"
+          },
+          {
+            "node": "137",
+            "title": "Load Diffusion Model",
+            "input": "unet_name",
+            "reason": "当前值「F.1基础模型_fp16」不在允许列表"
+          },
+          {
+            "node": "147",
+            "title": "Load ControlNet Model",
+            "input": "control_net_name",
+            "reason": "允许列表为空"
+          },
+          {
+            "node": "161",
+            "title": "Load LoRA (Model and CLIP)",
+            "input": "lora_name",
+            "reason": "当前值「【慌慌】人物插画_半厚涂女生绘画_v1.0」不在允许列表"
+          },
+          {
+            "node": "178",
+            "title": "DF_Image_scale_to_side",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "181",
+            "title": "Load LoRA",
+            "input": "lora_name",
+            "reason": "当前值「HABeautyFL_LORA【素影华裳】_1.0」不在允许列表"
+          }
+        ]
+      },
+      "pageIds": [],
+      "preset": null,
+      "warnings": [],
+      "archivedAt": null,
+      "createdAt": "2026-12-08T05:52:48.000Z",
+      "updatedAt": "2026-12-08T05:53:11.494Z",
+      "params": [
+        {
+          "key": "f_150_steps",
+          "node": "150",
+          "input": "steps",
+          "label": "步数",
+          "group": "KSampler",
+          "type": "number",
+          "value": 25,
+          "options": [],
+          "min": 0,
+          "max": 50,
+          "step": 1
+        },
+        {
+          "key": "f_150_cfg",
+          "node": "150",
+          "input": "cfg",
+          "label": "CFG",
+          "group": "KSampler",
+          "type": "number",
+          "value": 1,
+          "options": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1
+        },
+        {
+          "key": "f_150_denoise",
+          "node": "150",
+          "input": "denoise",
+          "label": "降噪",
+          "group": "KSampler",
+          "type": "number",
+          "value": 1,
+          "options": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1
+        },
+        {
+          "key": "f_150_sampler_name",
+          "node": "150",
+          "input": "sampler_name",
+          "label": "采样器",
+          "group": "KSampler",
+          "type": "select",
+          "value": "euler",
+          "options": [
+            "euler",
+            "euler_cfg_pp",
+            "euler_ancestral",
+            "euler_ancestral_cfg_pp",
+            "heun",
+            "heunpp2",
+            "exp_heun_2_x0",
+            "exp_heun_2_x0_sde",
+            "dpm_2",
+            "dpm_2_ancestral",
+            "lms",
+            "dpm_fast",
+            "dpm_adaptive",
+            "dpmpp_2s_ancestral",
+            "dpmpp_2s_ancestral_cfg_pp",
+            "dpmpp_sde",
+            "dpmpp_sde_gpu",
+            "dpmpp_2m",
+            "dpmpp_2m_cfg_pp",
+            "dpmpp_2m_sde",
+            "dpmpp_2m_sde_gpu",
+            "dpmpp_2m_sde_heun",
+            "dpmpp_2m_sde_heun_gpu",
+            "dpmpp_3m_sde",
+            "dpmpp_3m_sde_gpu",
+            "ddpm",
+            "lcm",
+            "ipndm",
+            "ipndm_v",
+            "deis",
+            "cfgpp_ud10_ab",
+            "res_multistep",
+            "res_multistep_cfg_pp",
+            "res_multistep_ancestral",
+            "res_multistep_ancestral_cfg_pp",
+            "gradient_estimation",
+            "gradient_estimation_cfg_pp",
+            "er_sde",
+            "seeds_2",
+            "seeds_3",
+            "sa_solver",
+            "sa_solver_pece",
+            "ddim",
+            "uni_pc",
+            "uni_pc_bh2"
+          ]
+        },
+        {
+          "key": "f_150_scheduler",
+          "node": "150",
+          "input": "scheduler",
+          "label": "调度器",
+          "group": "KSampler",
+          "type": "select",
+          "value": "beta",
+          "options": [
+            "simple",
+            "sgm_uniform",
+            "karras",
+            "exponential",
+            "ddim_uniform",
+            "beta",
+            "normal",
+            "linear_quadratic",
+            "kl_optimal"
+          ]
+        },
+        {
+          "key": "f_168_guidance",
+          "node": "168",
+          "input": "guidance",
+          "label": "引导强度",
+          "group": "FluxGuidance",
+          "type": "number",
+          "value": 3.5,
+          "options": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1
+        },
+        {
+          "key": "f_149_strength",
+          "node": "149",
+          "input": "strength",
+          "label": "strength",
+          "group": "Apply ControlNet",
+          "type": "number",
+          "value": 0.8,
+          "options": [],
+          "min": 0,
+          "max": 10,
+          "step": 0.1
+        }
+      ]
+    },
+    {
+      "id": "free_c8496387-035a-4303-9496-96427c49d686",
+      "name": "01.参考生图【comfyui资源网】",
+      "sourceRel": "01.参考生图【comfyui资源网】.json",
+      "sourceFormat": "ui",
+      "sourceSignature": "1753462563311:34564",
+      "sourceUpdatedAt": "2025-07-25T16:56:03.310Z",
+      "workflow": {
+        "135": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "ae.sft"
+          }
+        },
+        "136": {
+          "class_type": "DualCLIPLoader",
+          "inputs": {
+            "clip_name1": "t5xxl_fp8_e4m3fn",
+            "clip_name2": "clip_l",
+            "type": "flux"
+          }
+        },
+        "137": {
+          "class_type": "UNETLoader",
+          "inputs": {
+            "unet_name": "F.1基础模型_fp16",
+            "weight_dtype": "fp8_e4m3fn"
+          }
+        },
+        "138": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "161",
+              1
+            ],
+            "text": ""
+          }
+        },
+        "139": {
+          "class_type": "ConditioningZeroOut",
+          "inputs": {
+            "conditioning": [
+              "138",
+              0
+            ]
+          }
+        },
+        "140": {
+          "class_type": "EmptyLatentImage",
+          "inputs": {
+            "width": [
+              "176",
+              0
+            ],
+            "height": [
+              "176",
+              1
+            ]
+          }
+        },
+        "141": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "150",
+              0
+            ],
+            "vae": [
+              "135",
+              0
+            ]
+          }
+        },
+        "143": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "Chin-Length Layered Bob Hairstyles Versatile, Chic, and Stylis.jpg"
+          }
+        },
+        "147": {
+          "class_type": "ControlNetLoader",
+          "inputs": {
+            "control_net_name": "FLUX.1-dev-ControlNet-Union-Pro-InstantX.safetensors"
+          }
+        },
+        "148": {
+          "class_type": "SetUnionControlNetType",
+          "inputs": {
+            "control_net": [
+              "147",
+              0
+            ],
+            "type": "auto"
+          }
+        },
+        "149": {
+          "class_type": "ControlNetApplyAdvanced",
+          "inputs": {
+            "positive": [
+              "168",
+              0
+            ],
+            "negative": [
+              "139",
+              0
+            ],
+            "control_net": [
+              "148",
+              0
+            ],
+            "image": [
+              "160",
+              0
+            ],
+            "vae": [
+              "135",
+              0
+            ],
+            "strength": 0.8,
+            "start_percent": 0,
+            "end_percent": 0.6
+          }
+        },
+        "150": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "181",
+              0
+            ],
+            "positive": [
+              "149",
+              0
+            ],
+            "negative": [
+              "149",
+              1
+            ],
+            "latent_image": [
+              "140",
+              0
+            ],
+            "seed": 505220596201085,
+            "steps": 25,
+            "cfg": 1,
+            "sampler_name": "euler",
+            "scheduler": "beta",
+            "denoise": 1
+          }
+        },
+        "153": {
+          "class_type": "PreviewImage",
+          "inputs": {
+            "images": [
+              "160",
+              0
+            ]
+          }
+        },
+        "160": {
+          "class_type": "AIO_Preprocessor",
+          "inputs": {
+            "image": [
+              "143",
+              0
+            ],
+            "preprocessor": "DepthAnythingV2Preprocessor",
+            "resolution": 512
+          }
+        },
+        "161": {
+          "class_type": "LoraLoader",
+          "inputs": {
+            "model": [
+              "137",
+              0
+            ],
+            "clip": [
+              "136",
+              0
+            ],
+            "lora_name": "【慌慌】人物插画_半厚涂女生绘画_v1.0",
+            "strength_model": 1,
+            "strength_clip": 1
+          }
+        },
+        "168": {
+          "class_type": "FluxGuidance",
+          "inputs": {
+            "conditioning": [
+              "138",
+              0
+            ],
+            "guidance": 3.5
+          }
+        },
+        "171": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "141",
+              0
+            ],
+            "filename_prefix": "h_yu"
+          }
+        },
+        "176": {
+          "class_type": "ImageGenResolutionFromImage",
+          "inputs": {
+            "image": [
+              "178",
+              0
+            ]
+          }
+        },
+        "178": {
+          "class_type": "DF_Image_scale_to_side",
+          "inputs": {
+            "image": [
+              "143",
+              0
+            ]
+          }
+        },
+        "181": {
+          "class_type": "LoraLoaderModelOnly",
+          "inputs": {
+            "model": [
+              "161",
+              0
+            ],
+            "lora_name": "HABeautyFL_LORA【素影华裳】_1.0",
+            "strength_model": 0.4
+          }
+        },
+        "186": {
+          "class_type": "Image Comparer (rgthree)",
+          "inputs": {
+            "image_a": [
+              "143",
+              0
+            ],
+            "image_b": [
+              "141",
+              0
+            ]
+          }
+        }
+      },
+      "bindings": {
+        "outputType": "image",
+        "prompt": {
+          "node": "138",
+          "input": "text"
+        },
+        "textInputs": [
+          {
+            "node": "138",
+            "input": "text",
+            "title": "",
+            "default": "",
+            "role": "shared",
+            "label": "文本框 1"
+          }
+        ],
+        "images": [
+          {
+            "node": "143",
+            "input": "image",
+            "title": "LoadImage"
+          }
+        ],
+        "masks": [],
+        "maskMode": null,
+        "sizes": [],
+        "ratios": [],
+        "batches": [],
+        "seeds": [
+          {
+            "node": "150",
+            "input": "seed",
+            "default": 505220596201085
+          }
+        ],
+        "stages": [],
+        "warnings": [],
+        "groupStages": [],
+        "flows": [],
+        "problems": [
+          {
+            "node": "135",
+            "title": "Load VAE",
+            "input": "vae_name",
+            "reason": "当前值「ae.sft」不在允许列表"
+          },
+          {
+            "node": "136",
+            "title": "Load CLIP (Dual)",
+            "input": "clip_name1",
+            "reason": "当前值「t5xxl_fp8_e4m3fn」不在允许列表"
+          },
+          {
+            "node": "136",
+            "title": "Load CLIP (Dual)",
+            "input": "clip_name2",
+            "reason": "当前值「clip_l」不在允许列表"
+          },
+          {
+            "node": "137",
+            "title": "Load Diffusion Model",
+            "input": "unet_name",
+            "reason": "当前值「F.1基础模型_fp16」不在允许列表"
+          },
+          {
+            "node": "147",
+            "title": "Load ControlNet Model",
+            "input": "control_net_name",
+            "reason": "允许列表为空"
+          },
+          {
+            "node": "161",
+            "title": "Load LoRA (Model and CLIP)",
+            "input": "lora_name",
+            "reason": "当前值「【慌慌】人物插画_半厚涂女生绘画_v1.0」不在允许列表"
+          },
+          {
+            "node": "178",
+            "title": "DF_Image_scale_to_side",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "181",
+            "title": "Load LoRA",
+            "input": "lora_name",
+            "reason": "当前值「HABeautyFL_LORA【素影华裳】_1.0」不在允许列表"
+          }
+        ]
+      },
+      "pageIds": [],
+      "preset": null,
+      "warnings": [],
+      "archivedAt": null,
+      "createdAt": "2026-12-08T05:53:53.419Z",
+      "updatedAt": "2026-12-08T05:53:53.419Z"
+    },
+    {
+      "id": "free_79e7b03c-7645-4a6a-a994-d06d005028d1",
+      "name": "[V0.1] MiniMax+H3_真实电影质感",
+      "sourceRel": "H3电影质感LoRA/[V0.1] MiniMax+H3_真实电影质感.json",
+      "sourceFormat": "ui",
+      "sourceSignature": "1790249112420:138592",
+      "sourceUpdatedAt": "2026-09-24T11:25:12.419Z",
+      "workflow": {
+        "277": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+          }
+        },
+        "278": {
+          "class_type": "KSamplerSelect",
+          "inputs": {
+            "sampler_name": "euler"
+          }
+        },
+        "279": {
+          "class_type": "BasicGuider",
+          "inputs": {
+            "model": [
+              "294",
+              0
+            ],
+            "conditioning": [
+              "292",
+              0
+            ]
+          }
+        },
+        "280": {
+          "class_type": "ComfyMathExpression",
+          "inputs": {
+            "values.a": [
+              "290",
+              0
+            ],
+            "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+          }
+        },
+        "281": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+          }
+        },
+        "282": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "283",
+              0
+            ],
+            "vae": [
+              "281",
+              0
+            ]
+          }
+        },
+        "283": {
+          "class_type": "SamplerCustomAdvanced",
+          "inputs": {
+            "noise": [
+              "289",
+              0
+            ],
+            "guider": [
+              "279",
+              0
+            ],
+            "sampler": [
+              "278",
+              0
+            ],
+            "sigmas": [
+              "295",
+              0
+            ],
+            "latent_image": [
+              "292",
+              1
+            ]
+          }
+        },
+        "284": {
+          "class_type": "VAEDecodeAudio",
+          "inputs": {
+            "samples": [
+              "283",
+              0
+            ],
+            "vae": [
+              "277",
+              0
+            ]
+          }
+        },
+        "285": {
+          "class_type": "CreateVideo",
+          "inputs": {
+            "images": [
+              "282",
+              0
+            ],
+            "audio": [
+              "284",
+              0
+            ],
+            "fps": 24,
+            "bit_depth": 8
+          }
+        },
+        "286": {
+          "class_type": "SaveVideo",
+          "inputs": {
+            "video": [
+              "285",
+              0
+            ],
+            "filename_prefix": "video/MiniMax_H3",
+            "format": "auto"
+          }
+        },
+        "287": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "291",
+              0
+            ]
+          }
+        },
+        "288": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "291",
+              1
+            ]
+          }
+        },
+        "289": {
+          "class_type": "RandomNoise",
+          "inputs": {
+            "noise_seed": 965846703177816
+          }
+        },
+        "290": {
+          "class_type": "PrimitiveFloat",
+          "inputs": {
+            "value": 5
+          },
+          "_meta": {
+            "title": "秒数"
+          }
+        },
+        "291": {
+          "class_type": "ResolutionSelector",
+          "inputs": {
+            "aspect_ratio": "16:9 (Widescreen)",
+            "megapixels": 1,
+            "multiple": 32
+          },
+          "_meta": {
+            "title": "比例及尺寸"
+          }
+        },
+        "292": {
+          "class_type": "MiniMaxH3ImageToVideo",
+          "inputs": {
+            "clip": [
+              "297",
+              0
+            ],
+            "vae": [
+              "281",
+              0
+            ],
+            "width": [
+              "291",
+              0
+            ],
+            "height": [
+              "291",
+              1
+            ],
+            "length": [
+              "280",
+              1
+            ],
+            "prompt": "DY\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, one continuous 10-second shot inside an old regional train moving through open countryside on a summer afternoon. A young man in a faded blue shirt sits alone beside an open window, wearing wired headphones and resting one elbow on the window frame. The camera holds a medium profile from across the aisle and slowly pushes in. Sunlight flickers rhythmically across his face as trees pass outside, alternating between warm light and soft shadow. His hair and shirt collar move gently in the incoming wind. He watches distant green fields, taps one finger quietly against his knee, then removes one headphone at 00:06.000 to listen to the real sound of the train and countryside. He leans slightly closer to the window and smiles at something passing outside. Keep the movement understated, the scenery naturally blurred, and the carriage softly aged. No dialogue, no readable signs, and no cuts.\n\noverall_soundscape: Train wheels maintain a steady metallic rhythm beneath rail-joint clicks, window wind, subtle carriage vibration, distant birds, and fabric movement.\n\nnon_diegetic_music: Sparse upright-piano chords at a slow tempo with soft brushed drums and a warm sustained bass note, gradually decreasing in volume near the end."
+          }
+        },
+        "293": {
+          "class_type": "PathchSageAttentionKJ",
+          "inputs": {
+            "model": [
+              "298",
+              0
+            ],
+            "sage_attention": "auto",
+            "allow_compile": false
+          }
+        },
+        "294": {
+          "class_type": "MiniMaxH3BlockCacheT8",
+          "inputs": {
+            "model": [
+              "293",
+              0
+            ],
+            "residual_diff_threshold": 0.14,
+            "start_percent": 0.15000000000000002,
+            "end_percent": 0.9000000000000001,
+            "max_consecutive_hits": 2,
+            "cache_device": "cpu",
+            "metric_stride": 8,
+            "verbose": false
+          }
+        },
+        "295": {
+          "class_type": "BasicScheduler",
+          "inputs": {
+            "model": [
+              "294",
+              0
+            ],
+            "scheduler": "beta",
+            "steps": 10,
+            "denoise": 1
+          }
+        },
+        "296": {
+          "class_type": "UNETLoader",
+          "inputs": {
+            "unet_name": "MiniMax-H3-FL2VA-int8-convrot.safetensors",
+            "weight_dtype": "default"
+          }
+        },
+        "297": {
+          "class_type": "CLIPLoader",
+          "inputs": {
+            "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+            "type": "minimax",
+            "device": "default"
+          }
+        },
+        "298": {
+          "class_type": "LoraLoaderModelOnly",
+          "inputs": {
+            "model": [
+              "299",
+              0
+            ],
+            "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "strength_model": 1
+          }
+        },
+        "299": {
+          "class_type": "LoraLoaderModelOnly",
+          "inputs": {
+            "model": [
+              "296",
+              0
+            ],
+            "lora_name": "电影镜头_000019000.safetensors",
+            "strength_model": 0.7000000000000002
+          }
+        }
+      },
+      "bindings": {
+        "outputType": "video",
+        "prompt": {
+          "node": "292",
+          "input": "prompt"
+        },
+        "textInputs": [
+          {
+            "node": "280",
+            "input": "expression",
+            "title": "",
+            "default": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+            "role": "unknown",
+            "label": "文本框 1"
+          },
+          {
+            "node": "292",
+            "input": "prompt",
+            "title": "",
+            "default": "DY\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, one continuous 10-second shot inside an old regional train moving through open countryside on a summer afternoon. A young man in a faded blue shirt sits alone beside an open window, wearing wired headphones and resting one elbow on the window frame. The camera holds a medium profile from across the aisle and slowly pushes in. Sunlight flickers rhythmically across his face as trees pass outside, alternating between warm light and soft shadow. His hair and shirt collar move gently in the incoming wind. He watches distant green fields, taps one finger quietly against his knee, then removes one headphone at 00:06.000 to listen to the real sound of the train and countryside. He leans slightly closer to the window and smiles at something passing outside. Keep the movement understated, the scenery naturally blurred, and the carriage softly aged. No dialogue, no readable signs, and no cuts.\n\noverall_soundscape: Train wheels maintain a steady metallic rhythm beneath rail-joint clicks, window wind, subtle carriage vibration, distant birds, and fabric movement.\n\nnon_diegetic_music: Sparse upright-piano chords at a slow tempo with soft brushed drums and a warm sustained bass note, gradually decreasing in volume near the end.",
+            "role": "unknown",
+            "label": "文本框 2"
+          }
+        ],
+        "images": [],
+        "masks": [],
+        "maskMode": null,
+        "sizes": [],
+        "ratios": [
+          {
+            "node": "291",
+            "input": "aspect_ratio",
+            "value": "16:9 (Widescreen)",
+            "options": [
+              "1:1 (Square)",
+              "2:3 (Portrait Photo)",
+              "3:2 (Photo)",
+              "3:4 (Portrait Standard)",
+              "4:3 (Standard)",
+              "9:16 (Portrait Widescreen)",
+              "16:9 (Widescreen)",
+              "21:9 (Ultrawide)"
+            ],
+            "ratios": [
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "9:16",
+              "16:9",
+              "21:9"
+            ]
+          }
+        ],
+        "batches": [],
+        "seeds": [
+          {
+            "node": "289",
+            "input": "noise_seed",
+            "default": 965846703177816
+          }
+        ],
+        "stages": [],
+        "warnings": [
+          "检测到 2 个文本输入，已全部显示；默认主提示词为「文本框 2」。"
+        ],
+        "groupStages": [],
+        "flows": [
+          {
+            "id": "flow:277",
+            "label": "文生视频",
+            "nodeIds": [
+              "277",
+              "279",
+              "280",
+              "281",
+              "282",
+              "283",
+              "284",
+              "285",
+              "286",
+              "287",
+              "288",
+              "289",
+              "293",
+              "294",
+              "297",
+              "298",
+              "296",
+              "299",
+              "278",
+              "295",
+              "292",
+              "291",
+              "290"
+            ],
+            "outputs": [
+              "286"
+            ],
+            "main": true,
+            "maskInputs": 0,
+            "textInputs": [
+              {
+                "node": "280",
+                "input": "expression",
+                "title": "",
+                "default": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+                "role": "unknown",
+                "label": "文本框 1"
+              },
+              {
+                "node": "292",
+                "input": "prompt",
+                "title": "",
+                "default": "DY\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, one continuous 10-second shot inside an old regional train moving through open countryside on a summer afternoon. A young man in a faded blue shirt sits alone beside an open window, wearing wired headphones and resting one elbow on the window frame. The camera holds a medium profile from across the aisle and slowly pushes in. Sunlight flickers rhythmically across his face as trees pass outside, alternating between warm light and soft shadow. His hair and shirt collar move gently in the incoming wind. He watches distant green fields, taps one finger quietly against his knee, then removes one headphone at 00:06.000 to listen to the real sound of the train and countryside. He leans slightly closer to the window and smiles at something passing outside. Keep the movement understated, the scenery naturally blurred, and the carriage softly aged. No dialogue, no readable signs, and no cuts.\n\noverall_soundscape: Train wheels maintain a steady metallic rhythm beneath rail-joint clicks, window wind, subtle carriage vibration, distant birds, and fabric movement.\n\nnon_diegetic_music: Sparse upright-piano chords at a slow tempo with soft brushed drums and a warm sustained bass note, gradually decreasing in volume near the end.",
+                "role": "unknown",
+                "label": "文本框 2"
+              }
+            ],
+            "primaryText": {
+              "node": "292",
+              "input": "prompt"
+            },
+            "stages": [],
+            "problems": [
+              {
+                "node": "296",
+                "title": "Load Diffusion Model",
+                "input": "unet_name",
+                "reason": "当前值「MiniMax-H3-FL2VA-int8-convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "297",
+                "title": "Load CLIP",
+                "input": "clip_name",
+                "reason": "当前值「qwen3vl_32b_minimax_h3_int8_convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "299",
+                "title": "Load LoRA",
+                "input": "lora_name",
+                "reason": "当前值「电影镜头_000019000.safetensors」不在允许列表"
+              }
+            ],
+            "internalId": "flow:277"
+          },
+          {
+            "id": "flow:219",
+            "label": "图生视频Latent放大",
+            "nodeIds": [
+              "219",
+              "220",
+              "221",
+              "222",
+              "223",
+              "224",
+              "225",
+              "226",
+              "227",
+              "228",
+              "229",
+              "230",
+              "231",
+              "232",
+              "233",
+              "234",
+              "235",
+              "236",
+              "237",
+              "238",
+              "239",
+              "240",
+              "241",
+              "244",
+              "245",
+              "247",
+              "249",
+              "248",
+              "251",
+              "246",
+              "243",
+              "242"
+            ],
+            "outputs": [
+              "248"
+            ],
+            "main": false,
+            "maskInputs": 0,
+            "textInputs": [
+              {
+                "node": "220",
+                "input": "expression",
+                "title": "",
+                "default": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+                "role": "unknown",
+                "label": "文本框 1"
+              },
+              {
+                "node": "246",
+                "input": "prompt",
+                "title": "",
+                "default": "DY\nMacro close-up of a sleek foundation bottle resting on intricately textured, warm amber rock formations. A narrow, intense cinematic spotlight slowly sweeps across the scene from left to right in extreme slow motion. As the light moves, it elegantly reveals the smooth matte finish of the bottle and highlights the deep, rich crevices of the canyon-like rocks, creating a dramatic interplay of light and shadow. High-end commercial product cinematography, luxurious atmosphere, warm golden lighting, photorealistic, 8k resolution, smooth subtle camera push-in.",
+                "role": "unknown",
+                "label": "文本框 2"
+              }
+            ],
+            "primaryText": {
+              "node": "246",
+              "input": "prompt"
+            },
+            "stages": [],
+            "problems": [
+              {
+                "node": "224",
+                "title": "Load Diffusion Model",
+                "input": "unet_name",
+                "reason": "当前值「MiniMax-H3-FL2VA-int8-convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "226",
+                "title": "Load CLIP",
+                "input": "clip_name",
+                "reason": "当前值「qwen3vl_32b_minimax_h3_int8_convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "238",
+                "title": "H3LatentUpscaleByJingchen573",
+                "input": "",
+                "reason": "节点类型不在 object_info（缺少自定义节点）"
+              },
+              {
+                "node": "242",
+                "title": "Load LoRA",
+                "input": "lora_name",
+                "reason": "当前值「电影镜头_000019000.safetensors」不在允许列表"
+              }
+            ],
+            "internalId": "flow:219"
+          },
+          {
+            "id": "flow:156",
+            "label": "文生视频Latent放大",
+            "nodeIds": [
+              "162",
+              "169",
+              "179",
+              "180",
+              "206",
+              "171",
+              "168",
+              "172",
+              "203",
+              "163",
+              "170",
+              "156",
+              "161",
+              "216",
+              "217",
+              "214",
+              "212",
+              "208",
+              "164",
+              "215",
+              "210",
+              "204",
+              "211",
+              "207",
+              "178",
+              "159",
+              "160",
+              "209",
+              "167",
+              "213",
+              "165"
+            ],
+            "outputs": [
+              "167"
+            ],
+            "main": false,
+            "maskInputs": 0,
+            "textInputs": [
+              {
+                "node": "165",
+                "input": "prompt",
+                "title": "",
+                "default": "DY\nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, one continuous 10-second shot inside an old regional train moving through open countryside on a summer afternoon. A young man in a faded blue shirt sits alone beside an open window, wearing wired headphones and resting one elbow on the window frame. The camera holds a medium profile from across the aisle and slowly pushes in. Sunlight flickers rhythmically across his face as trees pass outside, alternating between warm light and soft shadow. His hair and shirt collar move gently in the incoming wind. He watches distant green fields, taps one finger quietly against his knee, then removes one headphone at 00:06.000 to listen to the real sound of the train and countryside. He leans slightly closer to the window and smiles at something passing outside. Keep the movement understated, the scenery naturally blurred, and the carriage softly aged. No dialogue, no readable signs, and no cuts.\n\noverall_soundscape: Train wheels maintain a steady metallic rhythm beneath rail-joint clicks, window wind, subtle carriage vibration, distant birds, and fabric movement.\n\nnon_diegetic_music: Sparse upright-piano chords at a slow tempo with soft brushed drums and a warm sustained bass note, gradually decreasing in volume near the end.",
+                "role": "unknown",
+                "label": "文本框 1"
+              },
+              {
+                "node": "169",
+                "input": "expression",
+                "title": "",
+                "default": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+                "role": "unknown",
+                "label": "文本框 2"
+              }
+            ],
+            "primaryText": {
+              "node": "165",
+              "input": "prompt"
+            },
+            "stages": [],
+            "problems": [
+              {
+                "node": "171",
+                "title": "Load Diffusion Model",
+                "input": "unet_name",
+                "reason": "当前值「MiniMax-H3-FL2VA-int8-convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "172",
+                "title": "Load CLIP",
+                "input": "clip_name",
+                "reason": "当前值「qwen3vl_32b_minimax_h3_int8_convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "207",
+                "title": "Load LoRA",
+                "input": "lora_name",
+                "reason": "当前值「电影镜头_000019000.safetensors」不在允许列表"
+              },
+              {
+                "node": "215",
+                "title": "H3LatentUpscaleByJingchen573",
+                "input": "",
+                "reason": "节点类型不在 object_info（缺少自定义节点）"
+              }
+            ],
+            "internalId": "flow:156"
+          },
+          {
+            "id": "flow:253",
+            "label": "图生视频",
+            "nodeIds": [
+              "254",
+              "255",
+              "256",
+              "257",
+              "258",
+              "259",
+              "260",
+              "261",
+              "262",
+              "264",
+              "265",
+              "266",
+              "267",
+              "268",
+              "269",
+              "271",
+              "274",
+              "275",
+              "263",
+              "270",
+              "273",
+              "253",
+              "272",
+              "276"
+            ],
+            "outputs": [
+              "265"
+            ],
+            "main": false,
+            "maskInputs": 0,
+            "textInputs": [
+              {
+                "node": "256",
+                "input": "expression",
+                "title": "",
+                "default": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+                "role": "unknown",
+                "label": "文本框 1"
+              },
+              {
+                "node": "263",
+                "input": "prompt",
+                "title": "",
+                "default": "DY\nMacro close-up of a sleek foundation bottle resting on intricately textured, warm amber rock formations. A narrow, intense cinematic spotlight slowly sweeps across the scene from left to right in extreme slow motion. As the light moves, it elegantly reveals the smooth matte finish of the bottle and highlights the deep, rich crevices of the canyon-like rocks, creating a dramatic interplay of light and shadow. High-end commercial product cinematography, luxurious atmosphere, warm golden lighting, photorealistic, 8k resolution, smooth subtle camera push-in.",
+                "role": "unknown",
+                "label": "文本框 2"
+              }
+            ],
+            "primaryText": {
+              "node": "263",
+              "input": "prompt"
+            },
+            "stages": [],
+            "problems": [
+              {
+                "node": "273",
+                "title": "Load Diffusion Model",
+                "input": "unet_name",
+                "reason": "当前值「MiniMax-H3-FL2VA-int8-convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "274",
+                "title": "Load CLIP",
+                "input": "clip_name",
+                "reason": "当前值「qwen3vl_32b_minimax_h3_int8_convrot.safetensors」不在允许列表"
+              },
+              {
+                "node": "276",
+                "title": "Load LoRA",
+                "input": "lora_name",
+                "reason": "当前值「电影镜头_000019000.safetensors」不在允许列表"
+              }
+            ],
+            "internalId": "flow:253"
+          }
+        ],
+        "problems": [
+          {
+            "node": "296",
+            "title": "Load Diffusion Model",
+            "input": "unet_name",
+            "reason": "当前值「MiniMax-H3-FL2VA-int8-convrot.safetensors」不在允许列表"
+          },
+          {
+            "node": "297",
+            "title": "Load CLIP",
+            "input": "clip_name",
+            "reason": "当前值「qwen3vl_32b_minimax_h3_int8_convrot.safetensors」不在允许列表"
+          },
+          {
+            "node": "299",
+            "title": "Load LoRA",
+            "input": "lora_name",
+            "reason": "当前值「电影镜头_000019000.safetensors」不在允许列表"
+          }
+        ]
+      },
+      "pageIds": [
+        {
+          "id": "flow:277",
+          "signature": "286",
+          "label": "文生视频",
+          "outputs": [
+            "286"
+          ],
+          "nodeIds": [
+            "277",
+            "279",
+            "280",
+            "281",
+            "282",
+            "283",
+            "284",
+            "285",
+            "286",
+            "287",
+            "288",
+            "289",
+            "293",
+            "294",
+            "297",
+            "298",
+            "296",
+            "299",
+            "278",
+            "295",
+            "292",
+            "291",
+            "290"
+          ],
+          "main": true,
+          "active": true
+        },
+        {
+          "id": "flow:219",
+          "signature": "248",
+          "label": "图生视频Latent放大",
+          "outputs": [
+            "248"
+          ],
+          "nodeIds": [
+            "219",
+            "220",
+            "221",
+            "222",
+            "223",
+            "224",
+            "225",
+            "226",
+            "227",
+            "228",
+            "229",
+            "230",
+            "231",
+            "232",
+            "233",
+            "234",
+            "235",
+            "236",
+            "237",
+            "238",
+            "239",
+            "240",
+            "241",
+            "244",
+            "245",
+            "247",
+            "249",
+            "248",
+            "251",
+            "246",
+            "243",
+            "242"
+          ],
+          "main": false,
+          "active": true
+        },
+        {
+          "id": "flow:156",
+          "signature": "167",
+          "label": "文生视频Latent放大",
+          "outputs": [
+            "167"
+          ],
+          "nodeIds": [
+            "162",
+            "169",
+            "179",
+            "180",
+            "206",
+            "171",
+            "168",
+            "172",
+            "203",
+            "163",
+            "170",
+            "156",
+            "161",
+            "216",
+            "217",
+            "214",
+            "212",
+            "208",
+            "164",
+            "215",
+            "210",
+            "204",
+            "211",
+            "207",
+            "178",
+            "159",
+            "160",
+            "209",
+            "167",
+            "213",
+            "165"
+          ],
+          "main": false,
+          "active": true
+        },
+        {
+          "id": "flow:253",
+          "signature": "265",
+          "label": "图生视频",
+          "outputs": [
+            "265"
+          ],
+          "nodeIds": [
+            "254",
+            "255",
+            "256",
+            "257",
+            "258",
+            "259",
+            "260",
+            "261",
+            "262",
+            "264",
+            "265",
+            "266",
+            "267",
+            "268",
+            "269",
+            "271",
+            "274",
+            "275",
+            "263",
+            "270",
+            "273",
+            "253",
+            "272",
+            "276"
+          ],
+          "main": false,
+          "active": true
+        }
+      ],
+      "preset": null,
+      "warnings": [
+        "检测到 2 个文本输入，已全部显示；默认主提示词为「文本框 2」。"
+      ],
+      "archivedAt": null,
+      "createdAt": "2026-12-08T05:54:32.386Z",
+      "updatedAt": "2026-12-08T05:54:32.386Z"
+    },
+    {
+      "id": "free_d2b6e50e-c70c-4b1a-8a05-4490f8a8a675",
+      "name": "06全自动Minimax+H3+全自动小短片本地版工作流",
+      "sourceRel": "06全自动Minimax+H3+全自动小短片本地版工作流.json",
+      "sourceFormat": "ui",
+      "sourceSignature": "1791744655838:93862",
+      "sourceUpdatedAt": "2026-10-11T18:50:55.838Z",
+      "workflow": {
+        "3": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+          }
+        },
+        "5": {
+          "class_type": "UNETLoader",
+          "inputs": {
+            "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "weight_dtype": "default"
+          }
+        },
+        "6": {
+          "class_type": "VAELoader",
+          "inputs": {
+            "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+          }
+        },
+        "8": {
+          "class_type": "BasicGuider",
+          "inputs": {
+            "model": [
+              "194",
+              0
+            ],
+            "conditioning": [
+              "29",
+              0
+            ]
+          }
+        },
+        "9": {
+          "class_type": "SamplerCustomAdvanced",
+          "inputs": {
+            "noise": [
+              "140",
+              0
+            ],
+            "guider": [
+              "8",
+              0
+            ],
+            "sampler": [
+              "145",
+              0
+            ],
+            "sigmas": [
+              "146",
+              0
+            ],
+            "latent_image": [
+              "39",
+              1
+            ]
+          }
+        },
+        "10": {
+          "class_type": "ResolutionSelector",
+          "inputs": {
+            "aspect_ratio": "16:9 (Widescreen)",
+            "megapixels": 0.2,
+            "multiple": 32
+          },
+          "_meta": {
+            "title": "Resolution Selector (Size)"
+          }
+        },
+        "13": {
+          "class_type": "ExtractLinesByIndex",
+          "inputs": {
+            "input_text": [
+              "27",
+              0
+            ],
+            "index": [
+              "61",
+              0
+            ],
+            "delimiter": "==="
+          }
+        },
+        "19": {
+          "class_type": "CLIPLoader",
+          "inputs": {
+            "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "type": "minimax",
+            "device": "default"
+          }
+        },
+        "21": {
+          "class_type": "PrimitiveFloat",
+          "inputs": {
+            "value": [
+              "23",
+              0
+            ]
+          },
+          "_meta": {
+            "title": "时长"
+          }
+        },
+        "22": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "23",
+              0
+            ]
+          }
+        },
+        "23": {
+          "class_type": "easy convertAnything",
+          "inputs": {
+            "*": [
+              "25",
+              0
+            ],
+            "output_type": "float"
+          }
+        },
+        "24": {
+          "class_type": "ShowText|pysssss",
+          "inputs": {
+            "text": [
+              "13",
+              0
+            ]
+          }
+        },
+        "25": {
+          "class_type": "ExtractLinesByIndex",
+          "inputs": {
+            "input_text": [
+              "24",
+              0
+            ],
+            "delimiter": "&",
+            "index": 2
+          }
+        },
+        "26": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "30",
+              0
+            ]
+          }
+        },
+        "27": {
+          "class_type": "Text Multiline",
+          "inputs": {
+            "text": "## 段1（对应成片 00:00–00:15）— 婚夜钩子：盖头藏针\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide establishing shot of a royal wedding chamber deep in the night — tall dragon-and-phoenix red candles burning high with thick trails of wax, crimson embroidered drapes and bed curtains glowing in the warm red light, while cold blue moonlight and bamboo shadows press against the paper window in stark contrast. The camera pushes in with small amplitude at slow speed toward the bridal bed. Shen Jinghong — her face hidden beneath a red embroidered bridal veil, gold tassel hairpins strung with pearl chains faintly swaying beneath the veil's hem, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — sits perfectly upright at the edge of the bed, hands folded with demure stillness. A calm, knowing female narrator voice with a quick, slightly playful delivery (S1) says in an off-screen voiceover: <d>[Chinese] 大婚之夜，新娘的盖头下藏的不是娇羞，是一枚银针。</d> while no on-screen character's lips move. [Shot 2] At 00:06.000, the camera cuts to an extreme close-up beneath the veil's shadow: her slender fingers slowly draw a hair-thin silver needle from inside her sleeve, the needle tip flashing cold in the candlelight against the surrounding red glow. The narrator (S1) continues in an off-screen voiceover: <d>[Chinese] 她叫沈惊鸿，相府嫡女。三个时辰前，她被人打晕塞进花轿——今夜，是替她的好妹妹出嫁。</d> while no on-screen character's lips move. The camera holds the static close-up on the needle poised between her fingers as the segment ends.\n\noverall_soundscape: The deep hush of a night chamber — the soft crackle of burning candle wicks, distant night-watch drums far beyond the walls, the faint rustle of embroidered silk as her fingers move inside the sleeve, and a low night wind brushing the paper window.\n\nnon_diegetic_music: A low, suspenseful sustained string drone hangs beneath the scene, sparse and slow, layered with the muffled far-off beat of night-watch drums. No melody, no percussion beyond the drums — an oppressive, watchful stillness that holds through the end of the segment.\n\n===\n\n## 段2（对应成片 00:15–00:30）— 病王进门：各怀鬼胎\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, an extreme close-up matching the exact composition of the previous segment's final frame — the hair-thin silver needle poised between Shen Jinghong's fingers, glowing cold against the warm red candlelight of the wedding chamber. The camera holds a static shot for two seconds. During this buffer period, the candle flames gutter softly, the needle's glint shifts a fraction as her thumb adjusts its grip, and the pearl chains of her gold tassel hairpins tremble almost imperceptibly — micro-movements only, no dialogue, no camera motion. [Shot 2] At 00:02.000, the camera cuts to a wide shot as the chamber door is pushed open and cold blue night wind rolls in, making every candle flame bow at once. Xiao Zhi — a tall man in a dark black ceremonial wedding robe embroidered with gold python patterns, his face sickly pale yet his eyes sharp as blades — leans against the door frame with a low cough, then walks slowly toward the bed, his shadow stretching long across the red carpet. A calm, knowing female narrator voice with a quick, slightly playful delivery (S1) says in an off-screen voiceover: <d>[Chinese] 人人都说，靖王萧执笔活不过这个冬天。</d> while no on-screen character's lips move. [Shot 3] At 00:07.000, the camera cuts to a medium shot: beneath the red bridal veil, Shen Jinghong — hidden beneath a red embroidered bridal veil, gold tassel hairpins strung with pearl chains swaying beneath its hem, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — quietly turns the silver needle upright between her fingers. The camera shifts to a close-up of Xiao Zhi's pale hand slowly lifting the golden weighing rod from its tray. The narrator (S1) continues in an off-screen voiceover: <d>[Chinese] 可只有她知道——昨夜，这位病王爷一剑挑了三个刺客。</d> while no on-screen character's lips move. [Shot 4] At 00:12.000, the camera cuts to a close-up of Xiao Zhi's face; he coughs once into his fist, then lets a faint, unreadable smile surface, and a low male voice, hoarse from feigned illness yet carrying a quiet, dangerous steadiness, speaking at an unhurried rate (S2), says: <d>[Chinese] 爱妃，该掀盖头了。</d> The camera holds the static close-up on his pale, smiling face as the segment ends.\n\noverall_soundscape: The groan of the heavy door, a gust of cold night wind stirring the drapes and candle flames, his slow measured footsteps on carpet muffled by a suppressed cough, the faint clink of the golden weighing rod lifted from its metal tray, and the watch-drums continuing far outside.\n\nnon_diegetic_music: The suspenseful string drone from the previous segment continues underneath, now joined by extremely soft wooden-clapper ticks that gradually tighten in rhythm as Xiao Zhi crosses the room, winding the tension one notch higher without any melodic release.\n\n===\n\n## 段3（对应成片 00:30–00:45）— 掀盖头：银针对喉\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a close-up matching the exact composition of the previous segment's final frame — Xiao Zhi's pale, faintly smiling face in the warm red candlelight of the wedding chamber. The camera holds a static shot for two seconds. During this buffer period, his smile holds steady, his eyelashes lower a fraction with one slow breath, and a candle flame beside him flares and settles — micro-movements only, no dialogue, no camera motion. [Shot 2] At 00:02.000, the golden weighing rod whips the red bridal veil off in one sharp motion — the camera cuts to a tight close-up as Shen Jinghong's face is revealed: long black hair swept up into a high coiffure, gold tassel hairpins strung with pearl chains swinging on both sides of the coiffure, white jade teardrop earrings, bright almond-shaped eyes, vermilion lips, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — and her vermilion lips curve into a radiant, dangerous smile. In the same instant her silver needle presses against Xiao Zhi's throat, and his two fingers clamp the needle tip lightning-fast; their faces stop barely three inches apart as the candle between them bursts a bright spark. A young female voice, clear and bright with a blade-like playful edge (S1), says: <d>[Chinese] 王爷装病，我装乖——咱们，扯平了。</d> [Shot 3] At 00:08.500, the camera cuts to a close-up of Xiao Zhi — a tall man in a dark black ceremonial wedding robe embroidered with gold python patterns, his face sickly pale yet his eyes sharp as blades — all trace of the sickly act gone from his gaze. A low male voice, hoarse yet steady and unhurried (S2), says: <d>[Chinese] 相府嫡女，暗卫第一针。本王，等你很久了。</d> [Shot 4] At 00:12.500, the camera cuts to a medium two-shot: the two locked in a motionless stare, the needle still caught between her fingers and his, gold tassels settling to stillness. A calm, knowing female narrator voice with a quick, slightly playful delivery (S3) says in an off-screen voiceover: <d>[Chinese] 她这才明白，这场替嫁，从头到尾都是他的局。</d> while both on-screen characters' lips remain completely closed. The camera holds the static two-shot on their locked gaze as the segment ends.\n\noverall_soundscape: The sharp swish of the veil being whipped off, the tiny metallic ring of the needle caught between fingers, a candle spark popping loudly in the hush, the rustle of heavy embroidered silk, and two held breaths suspended between the two figures.\n\nnon_diegetic_music: At 00:00.000 the tense clapper texture from the previous segment erupts — a sweeping guzheng glissando and a massive drum strike land together on the first frame, followed by the full string ensemble surging at high intensity. The music rides at its peak through the veil-lift and the needle standoff, then holds on a sustained triumphant chord beneath the narrator's final line.\n\n===\n\n## 段4（对应成片 00:45–01:00）— 同盟达成：好戏才开始\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium two-shot matching the exact composition of the previous segment's final frame — Shen Jinghong and Xiao Zhi locked in a motionless stare in the red candlelight, the silver needle still caught between their fingers. The camera holds a static shot for two seconds. During this buffer period, the pearl chains of her gold tassel hairpins sway and settle, his wide sleeve stirs with a slow breath, and the candle flames lean gently — micro-movements only, no dialogue, no camera motion. [Shot 2] At 00:02.500, the camera cuts to a wider shot as the two each step half a pace back, the needle withdrawn. Outside the paper window, a dark figure flickers through the cold blue bamboo shadows, and a woman's faint laughter drifts from far away. A low male voice, hoarse yet steady and unhurried (S1), says: <d>[Chinese] 从今夜起，你与本王，是一条船上的人。</d> [Shot 3] At 00:07.000, the camera cuts to a close-up of Shen Jinghong — long black hair swept up into a high coiffure, gold tassel hairpins strung with pearl chains on both sides of the coiffure, white jade teardrop earrings, bright almond-shaped eyes, vermilion lips, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — as she casts a sidelong glance toward the window, then turns back with a bright, dazzling smile. A young female voice, clear and bright with a blade-like playful edge (S2), says: <d>[Chinese] 那王爷，可要坐稳了。</d> [Shot 4] At 00:10.500, the camera cuts to a medium wide shot from the front of the chamber: the two stand side by side before the towering red candles, crimson and gold against the cold blue window, as the image slowly darkens. A calm, knowing female narrator voice with a quick, slightly playful delivery (S3) says in an off-screen voiceover: <d>[Chinese] 她不知道的是，明早，她那位好妹妹就会带着退婚书登门——好戏，才刚刚开始。</d> while both on-screen characters' lips remain completely closed. The image fades slowly to black on their silhouettes as the segment ends.\n\noverall_soundscape: The whisper of sleeves and silk as the two step apart, a night wind stirring the bamboo outside, the faint distant laughter of a woman carried on that wind, the steady crackle of the red candles, and a slow settling silence as the light dies down.\n\nnon_diegetic_music: The surging strings from the previous segment recede into a sparse texture — solitary guzheng single notes over a low sustained string bass, open and ominous, leaving the ending deliberately unresolved. The music cuts off abruptly on the narrator's final word, leaving silence as the hook.\n"
+          },
+          "_meta": {
+            "title": "User Prompt"
+          }
+        },
+        "28": {
+          "class_type": "Text Multiline",
+          "inputs": {
+            "text": "test1"
+          },
+          "_meta": {
+            "title": "文件夹名称"
+          }
+        },
+        "29": {
+          "class_type": "MiniMaxH3MotionContext",
+          "inputs": {
+            "conditioning": [
+              "39",
+              0
+            ],
+            "vae": [
+              "6",
+              0
+            ],
+            "latent": [
+              "39",
+              1
+            ],
+            "context_latent": [
+              "54",
+              2
+            ],
+            "audio_vae": [
+              "3",
+              0
+            ],
+            "context_length": "22",
+            "audio_context_length": 24
+          }
+        },
+        "30": {
+          "class_type": "ExtractLinesByIndex",
+          "inputs": {
+            "input_text": [
+              "24",
+              0
+            ],
+            "delimiter": "&",
+            "index": 3
+          }
+        },
+        "31": {
+          "class_type": "ComfyMathExpression",
+          "inputs": {
+            "values.a": [
+              "21",
+              0
+            ],
+            "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+          }
+        },
+        "34": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "9",
+              0
+            ],
+            "vae": [
+              "6",
+              0
+            ]
+          }
+        },
+        "35": {
+          "class_type": "VAEDecodeAudio",
+          "inputs": {
+            "samples": [
+              "9",
+              0
+            ],
+            "vae": [
+              "3",
+              0
+            ]
+          }
+        },
+        "39": {
+          "class_type": "MiniMaxH3ReferenceToVideo",
+          "inputs": {
+            "clip": [
+              "19",
+              0
+            ],
+            "vae": [
+              "6",
+              0
+            ],
+            "audio_vae": [
+              "3",
+              0
+            ],
+            "ref_images.ref_image_0": [
+              "40",
+              0
+            ],
+            "prompt": [
+              "30",
+              0
+            ],
+            "width": [
+              "10",
+              0
+            ],
+            "height": [
+              "10",
+              1
+            ],
+            "length": [
+              "31",
+              1
+            ],
+            "ref_image_size": "match"
+          }
+        },
+        "40": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "截图0804.png"
+          }
+        },
+        "46": {
+          "class_type": "easy promptConcat",
+          "inputs": {
+            "prompt1": [
+              "28",
+              0
+            ],
+            "prompt2": [
+              "47",
+              0
+            ],
+            "separator": "/"
+          }
+        },
+        "47": {
+          "class_type": "Text Multiline",
+          "inputs": {
+            "text": "clip"
+          },
+          "_meta": {
+            "title": "User Prompt"
+          }
+        },
+        "54": {
+          "class_type": "easy forLoopStart",
+          "inputs": {
+            "initial_value1": [
+              "149",
+              0
+            ],
+            "total": [
+              "179",
+              0
+            ]
+          }
+        },
+        "55": {
+          "class_type": "easy forLoopEnd",
+          "inputs": {
+            "flow": [
+              "54",
+              0
+            ],
+            "initial_value1": [
+              "9",
+              0
+            ],
+            "initial_value2": [
+              "174",
+              0
+            ]
+          }
+        },
+        "61": {
+          "class_type": "MathExpression|pysssss",
+          "inputs": {
+            "a": [
+              "54",
+              1
+            ],
+            "expression": "a+2"
+          }
+        },
+        "68": {
+          "class_type": "PreviewAny",
+          "inputs": {
+            "source": [
+              "55",
+              0
+            ]
+          }
+        },
+        "78": {
+          "class_type": "easy cleanGpuUsed",
+          "inputs": {
+            "anything": [
+              "68",
+              0
+            ]
+          }
+        },
+        "80": {
+          "class_type": "easy saveVideo",
+          "inputs": {
+            "input_mode.images": [
+              "161",
+              0
+            ],
+            "input_mode.audio": [
+              "161",
+              1
+            ],
+            "filename_prefix": [
+              "46",
+              0
+            ],
+            "input_mode": "images+audio",
+            "input_mode.fps": 24,
+            "output_mode": "save",
+            "output_mode.save_metadata": false
+          }
+        },
+        "82": {
+          "class_type": "easy convertAnything",
+          "inputs": {
+            "*": [
+              "80",
+              1
+            ],
+            "output_type": "string"
+          }
+        },
+        "83": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "82",
+              0
+            ]
+          }
+        },
+        "120": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "29",
+              1
+            ]
+          }
+        },
+        "138": {
+          "class_type": "BasicGuider",
+          "inputs": {
+            "model": [
+              "194",
+              0
+            ],
+            "conditioning": [
+              "158",
+              0
+            ]
+          }
+        },
+        "140": {
+          "class_type": "RandomNoise",
+          "inputs": {
+            "noise_seed": 1000727438930488
+          }
+        },
+        "145": {
+          "class_type": "KSamplerSelect",
+          "inputs": {
+            "sampler_name": "euler"
+          }
+        },
+        "146": {
+          "class_type": "BasicScheduler",
+          "inputs": {
+            "model": [
+              "194",
+              0
+            ],
+            "scheduler": "beta",
+            "steps": 8,
+            "denoise": 1
+          }
+        },
+        "147": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "149",
+              0
+            ],
+            "vae": [
+              "6",
+              0
+            ]
+          }
+        },
+        "148": {
+          "class_type": "VAEDecodeAudio",
+          "inputs": {
+            "samples": [
+              "149",
+              0
+            ],
+            "vae": [
+              "3",
+              0
+            ]
+          }
+        },
+        "149": {
+          "class_type": "SamplerCustomAdvanced",
+          "inputs": {
+            "noise": [
+              "140",
+              0
+            ],
+            "guider": [
+              "138",
+              0
+            ],
+            "sampler": [
+              "145",
+              0
+            ],
+            "sigmas": [
+              "146",
+              0
+            ],
+            "latent_image": [
+              "158",
+              1
+            ]
+          }
+        },
+        "158": {
+          "class_type": "MiniMaxH3ReferenceToVideo",
+          "inputs": {
+            "clip": [
+              "19",
+              0
+            ],
+            "vae": [
+              "6",
+              0
+            ],
+            "audio_vae": [
+              "3",
+              0
+            ],
+            "ref_images.ref_image_0": [
+              "40",
+              0
+            ],
+            "prompt": [
+              "170",
+              0
+            ],
+            "width": [
+              "10",
+              0
+            ],
+            "height": [
+              "10",
+              1
+            ],
+            "length": [
+              "162",
+              1
+            ],
+            "ref_image_size": "match"
+          }
+        },
+        "161": {
+          "class_type": "MiniMaxH3MotionContextTrim",
+          "inputs": {
+            "images": [
+              "34",
+              0
+            ],
+            "audio": [
+              "35",
+              0
+            ],
+            "trim_frames": [
+              "29",
+              1
+            ],
+            "fps": 24,
+            "match_tail": true
+          }
+        },
+        "162": {
+          "class_type": "ComfyMathExpression",
+          "inputs": {
+            "values.a": [
+              "169",
+              0
+            ],
+            "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+          }
+        },
+        "165": {
+          "class_type": "ExtractLinesByIndex",
+          "inputs": {
+            "input_text": [
+              "27",
+              0
+            ],
+            "delimiter": "===",
+            "index": 1
+          }
+        },
+        "166": {
+          "class_type": "ShowText|pysssss",
+          "inputs": {
+            "text": [
+              "165",
+              0
+            ]
+          }
+        },
+        "167": {
+          "class_type": "ExtractLinesByIndex",
+          "inputs": {
+            "input_text": [
+              "166",
+              0
+            ],
+            "delimiter": "&",
+            "index": 2
+          }
+        },
+        "168": {
+          "class_type": "easy convertAnything",
+          "inputs": {
+            "*": [
+              "167",
+              0
+            ],
+            "output_type": "float"
+          }
+        },
+        "169": {
+          "class_type": "PrimitiveFloat",
+          "inputs": {
+            "value": [
+              "168",
+              0
+            ]
+          },
+          "_meta": {
+            "title": "时长"
+          }
+        },
+        "170": {
+          "class_type": "ExtractLinesByIndex",
+          "inputs": {
+            "input_text": [
+              "166",
+              0
+            ],
+            "delimiter": "&",
+            "index": 3
+          }
+        },
+        "171": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "170",
+              0
+            ]
+          }
+        },
+        "173": {
+          "class_type": "easy saveVideo",
+          "inputs": {
+            "input_mode.images": [
+              "147",
+              0
+            ],
+            "input_mode.audio": [
+              "148",
+              0
+            ],
+            "filename_prefix": [
+              "46",
+              0
+            ],
+            "input_mode": "images+audio",
+            "input_mode.fps": 24,
+            "output_mode": "save",
+            "output_mode.save_metadata": false
+          }
+        },
+        "174": {
+          "class_type": "easy batchAnything",
+          "inputs": {
+            "any_1": [
+              "54",
+              3
+            ],
+            "any_2": [
+              "82",
+              0
+            ]
+          }
+        },
+        "178": {
+          "class_type": "Int Literal",
+          "inputs": {
+            "int": 4
+          },
+          "_meta": {
+            "title": "段数"
+          }
+        },
+        "179": {
+          "class_type": "MathExpression|pysssss",
+          "inputs": {
+            "a": [
+              "178",
+              0
+            ],
+            "expression": "a-1"
+          }
+        },
+        "184": {
+          "class_type": "easy showAnything",
+          "inputs": {
+            "anything": [
+              "167",
+              0
+            ]
+          }
+        },
+        "189": {
+          "class_type": "LoraLoaderModelOnly",
+          "inputs": {
+            "model": [
+              "5",
+              0
+            ],
+            "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "strength_model": 1
+          }
+        },
+        "194": {
+          "class_type": "ModelAttentionBackend",
+          "inputs": {
+            "model": [
+              "189",
+              0
+            ],
+            "attention": "comfy kitchen attention"
+          }
+        },
+        "196": {
+          "class_type": "LoadVideo",
+          "inputs": {
+            "file": "clip_00006_.mp4"
+          }
+        },
+        "197": {
+          "class_type": "LoadVideo",
+          "inputs": {
+            "file": "clip_00007_.mp4"
+          }
+        },
+        "198": {
+          "class_type": "LoadVideo",
+          "inputs": {
+            "file": "clip_00008_.mp4"
+          }
+        },
+        "199": {
+          "class_type": "LoadVideo",
+          "inputs": {
+            "file": "clip_00009_.mp4"
+          }
+        }
+      },
+      "bindings": {
+        "outputType": "video",
+        "prompt": {
+          "node": "27",
+          "input": "text"
+        },
+        "textInputs": [
+          {
+            "node": "27",
+            "input": "text",
+            "title": "User Prompt",
+            "default": "## 段1（对应成片 00:00–00:15）— 婚夜钩子：盖头藏针\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide establishing shot of a royal wedding chamber deep in the night — tall dragon-and-phoenix red candles burning high with thick trails of wax, crimson embroidered drapes and bed curtains glowing in the warm red light, while cold blue moonlight and bamboo shadows press against the paper window in stark contrast. The camera pushes in with small amplitude at slow speed toward the bridal bed. Shen Jinghong — her face hidden beneath a red embroidered bridal veil, gold tassel hairpins strung with pearl chains faintly swaying beneath the veil's hem, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — sits perfectly upright at the edge of the bed, hands folded with demure stillness. A calm, knowing female narrator voice with a quick, slightly playful delivery (S1) says in an off-screen voiceover: <d>[Chinese] 大婚之夜，新娘的盖头下藏的不是娇羞，是一枚银针。</d> while no on-screen character's lips move. [Shot 2] At 00:06.000, the camera cuts to an extreme close-up beneath the veil's shadow: her slender fingers slowly draw a hair-thin silver needle from inside her sleeve, the needle tip flashing cold in the candlelight against the surrounding red glow. The narrator (S1) continues in an off-screen voiceover: <d>[Chinese] 她叫沈惊鸿，相府嫡女。三个时辰前，她被人打晕塞进花轿——今夜，是替她的好妹妹出嫁。</d> while no on-screen character's lips move. The camera holds the static close-up on the needle poised between her fingers as the segment ends.\n\noverall_soundscape: The deep hush of a night chamber — the soft crackle of burning candle wicks, distant night-watch drums far beyond the walls, the faint rustle of embroidered silk as her fingers move inside the sleeve, and a low night wind brushing the paper window.\n\nnon_diegetic_music: A low, suspenseful sustained string drone hangs beneath the scene, sparse and slow, layered with the muffled far-off beat of night-watch drums. No melody, no percussion beyond the drums — an oppressive, watchful stillness that holds through the end of the segment.\n\n===\n\n## 段2（对应成片 00:15–00:30）— 病王进门：各怀鬼胎\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, an extreme close-up matching the exact composition of the previous segment's final frame — the hair-thin silver needle poised between Shen Jinghong's fingers, glowing cold against the warm red candlelight of the wedding chamber. The camera holds a static shot for two seconds. During this buffer period, the candle flames gutter softly, the needle's glint shifts a fraction as her thumb adjusts its grip, and the pearl chains of her gold tassel hairpins tremble almost imperceptibly — micro-movements only, no dialogue, no camera motion. [Shot 2] At 00:02.000, the camera cuts to a wide shot as the chamber door is pushed open and cold blue night wind rolls in, making every candle flame bow at once. Xiao Zhi — a tall man in a dark black ceremonial wedding robe embroidered with gold python patterns, his face sickly pale yet his eyes sharp as blades — leans against the door frame with a low cough, then walks slowly toward the bed, his shadow stretching long across the red carpet. A calm, knowing female narrator voice with a quick, slightly playful delivery (S1) says in an off-screen voiceover: <d>[Chinese] 人人都说，靖王萧执笔活不过这个冬天。</d> while no on-screen character's lips move. [Shot 3] At 00:07.000, the camera cuts to a medium shot: beneath the red bridal veil, Shen Jinghong — hidden beneath a red embroidered bridal veil, gold tassel hairpins strung with pearl chains swaying beneath its hem, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — quietly turns the silver needle upright between her fingers. The camera shifts to a close-up of Xiao Zhi's pale hand slowly lifting the golden weighing rod from its tray. The narrator (S1) continues in an off-screen voiceover: <d>[Chinese] 可只有她知道——昨夜，这位病王爷一剑挑了三个刺客。</d> while no on-screen character's lips move. [Shot 4] At 00:12.000, the camera cuts to a close-up of Xiao Zhi's face; he coughs once into his fist, then lets a faint, unreadable smile surface, and a low male voice, hoarse from feigned illness yet carrying a quiet, dangerous steadiness, speaking at an unhurried rate (S2), says: <d>[Chinese] 爱妃，该掀盖头了。</d> The camera holds the static close-up on his pale, smiling face as the segment ends.\n\noverall_soundscape: The groan of the heavy door, a gust of cold night wind stirring the drapes and candle flames, his slow measured footsteps on carpet muffled by a suppressed cough, the faint clink of the golden weighing rod lifted from its metal tray, and the watch-drums continuing far outside.\n\nnon_diegetic_music: The suspenseful string drone from the previous segment continues underneath, now joined by extremely soft wooden-clapper ticks that gradually tighten in rhythm as Xiao Zhi crosses the room, winding the tension one notch higher without any melodic release.\n\n===\n\n## 段3（对应成片 00:30–00:45）— 掀盖头：银针对喉\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a close-up matching the exact composition of the previous segment's final frame — Xiao Zhi's pale, faintly smiling face in the warm red candlelight of the wedding chamber. The camera holds a static shot for two seconds. During this buffer period, his smile holds steady, his eyelashes lower a fraction with one slow breath, and a candle flame beside him flares and settles — micro-movements only, no dialogue, no camera motion. [Shot 2] At 00:02.000, the golden weighing rod whips the red bridal veil off in one sharp motion — the camera cuts to a tight close-up as Shen Jinghong's face is revealed: long black hair swept up into a high coiffure, gold tassel hairpins strung with pearl chains swinging on both sides of the coiffure, white jade teardrop earrings, bright almond-shaped eyes, vermilion lips, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — and her vermilion lips curve into a radiant, dangerous smile. In the same instant her silver needle presses against Xiao Zhi's throat, and his two fingers clamp the needle tip lightning-fast; their faces stop barely three inches apart as the candle between them bursts a bright spark. A young female voice, clear and bright with a blade-like playful edge (S1), says: <d>[Chinese] 王爷装病，我装乖——咱们，扯平了。</d> [Shot 3] At 00:08.500, the camera cuts to a close-up of Xiao Zhi — a tall man in a dark black ceremonial wedding robe embroidered with gold python patterns, his face sickly pale yet his eyes sharp as blades — all trace of the sickly act gone from his gaze. A low male voice, hoarse yet steady and unhurried (S2), says: <d>[Chinese] 相府嫡女，暗卫第一针。本王，等你很久了。</d> [Shot 4] At 00:12.500, the camera cuts to a medium two-shot: the two locked in a motionless stare, the needle still caught between her fingers and his, gold tassels settling to stillness. A calm, knowing female narrator voice with a quick, slightly playful delivery (S3) says in an off-screen voiceover: <d>[Chinese] 她这才明白，这场替嫁，从头到尾都是他的局。</d> while both on-screen characters' lips remain completely closed. The camera holds the static two-shot on their locked gaze as the segment ends.\n\noverall_soundscape: The sharp swish of the veil being whipped off, the tiny metallic ring of the needle caught between fingers, a candle spark popping loudly in the hush, the rustle of heavy embroidered silk, and two held breaths suspended between the two figures.\n\nnon_diegetic_music: At 00:00.000 the tense clapper texture from the previous segment erupts — a sweeping guzheng glissando and a massive drum strike land together on the first frame, followed by the full string ensemble surging at high intensity. The music rides at its peak through the veil-lift and the needle standoff, then holds on a sustained triumphant chord beneath the narrator's final line.\n\n===\n\n## 段4（对应成片 00:45–01:00）— 同盟达成：好戏才开始\n& 15 & \nintegrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium two-shot matching the exact composition of the previous segment's final frame — Shen Jinghong and Xiao Zhi locked in a motionless stare in the red candlelight, the silver needle still caught between their fingers. The camera holds a static shot for two seconds. During this buffer period, the pearl chains of her gold tassel hairpins sway and settle, his wide sleeve stirs with a slow breath, and the candle flames lean gently — micro-movements only, no dialogue, no camera motion. [Shot 2] At 00:02.500, the camera cuts to a wider shot as the two each step half a pace back, the needle withdrawn. Outside the paper window, a dark figure flickers through the cold blue bamboo shadows, and a woman's faint laughter drifts from far away. A low male voice, hoarse yet steady and unhurried (S1), says: <d>[Chinese] 从今夜起，你与本王，是一条船上的人。</d> [Shot 3] At 00:07.000, the camera cuts to a close-up of Shen Jinghong — long black hair swept up into a high coiffure, gold tassel hairpins strung with pearl chains on both sides of the coiffure, white jade teardrop earrings, bright almond-shaped eyes, vermilion lips, wearing a crimson wedding robe embroidered with gold phoenix patterns over a moon-white cross-collar ruqun — as she casts a sidelong glance toward the window, then turns back with a bright, dazzling smile. A young female voice, clear and bright with a blade-like playful edge (S2), says: <d>[Chinese] 那王爷，可要坐稳了。</d> [Shot 4] At 00:10.500, the camera cuts to a medium wide shot from the front of the chamber: the two stand side by side before the towering red candles, crimson and gold against the cold blue window, as the image slowly darkens. A calm, knowing female narrator voice with a quick, slightly playful delivery (S3) says in an off-screen voiceover: <d>[Chinese] 她不知道的是，明早，她那位好妹妹就会带着退婚书登门——好戏，才刚刚开始。</d> while both on-screen characters' lips remain completely closed. The image fades slowly to black on their silhouettes as the segment ends.\n\noverall_soundscape: The whisper of sleeves and silk as the two step apart, a night wind stirring the bamboo outside, the faint distant laughter of a woman carried on that wind, the steady crackle of the red candles, and a slow settling silence as the light dies down.\n\nnon_diegetic_music: The surging strings from the previous segment recede into a sparse texture — solitary guzheng single notes over a low sustained string bass, open and ominous, leaving the ending deliberately unresolved. The music cuts off abruptly on the narrator's final word, leaving silence as the hook.\n",
+            "role": "unknown",
+            "label": "User Prompt · #27"
+          },
+          {
+            "node": "28",
+            "input": "text",
+            "title": "文件夹名称",
+            "default": "test1",
+            "role": "unknown",
+            "label": "文件夹名称"
+          },
+          {
+            "node": "31",
+            "input": "expression",
+            "title": "",
+            "default": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+            "role": "unknown",
+            "label": "文本框 3"
+          },
+          {
+            "node": "46",
+            "input": "separator",
+            "title": "",
+            "default": "/",
+            "role": "unknown",
+            "label": "文本框 4"
+          },
+          {
+            "node": "47",
+            "input": "text",
+            "title": "User Prompt",
+            "default": "clip",
+            "role": "unknown",
+            "label": "User Prompt · #47"
+          },
+          {
+            "node": "61",
+            "input": "expression",
+            "title": "",
+            "default": "a+2",
+            "role": "unknown",
+            "label": "文本框 6"
+          },
+          {
+            "node": "162",
+            "input": "expression",
+            "title": "",
+            "default": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+            "role": "unknown",
+            "label": "文本框 7"
+          },
+          {
+            "node": "179",
+            "input": "expression",
+            "title": "",
+            "default": "a-1",
+            "role": "unknown",
+            "label": "文本框 8"
+          }
+        ],
+        "images": [
+          {
+            "node": "40",
+            "input": "image",
+            "title": "LoadImage"
+          }
+        ],
+        "masks": [],
+        "maskMode": null,
+        "sizes": [],
+        "ratios": [
+          {
+            "node": "10",
+            "input": "aspect_ratio",
+            "value": "16:9 (Widescreen)",
+            "options": [
+              "1:1 (Square)",
+              "2:3 (Portrait Photo)",
+              "3:2 (Photo)",
+              "3:4 (Portrait Standard)",
+              "4:3 (Standard)",
+              "9:16 (Portrait Widescreen)",
+              "16:9 (Widescreen)",
+              "21:9 (Ultrawide)"
+            ],
+            "ratios": [
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "9:16",
+              "16:9",
+              "21:9"
+            ]
+          }
+        ],
+        "batches": [],
+        "seeds": [
+          {
+            "node": "140",
+            "input": "noise_seed",
+            "default": 1000727438930488
+          }
+        ],
+        "stages": [],
+        "warnings": [
+          "检测到 8 个文本输入，已全部显示；默认主提示词为「User Prompt · #27」。"
+        ],
+        "groupStages": [],
+        "flows": [],
+        "problems": [
+          {
+            "node": "13",
+            "title": "ExtractLinesByIndex",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "25",
+            "title": "ExtractLinesByIndex",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "27",
+            "title": "User Prompt",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "28",
+            "title": "文件夹名称",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "30",
+            "title": "ExtractLinesByIndex",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "47",
+            "title": "User Prompt",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "80",
+            "title": "easy saveVideo",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "165",
+            "title": "ExtractLinesByIndex",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "167",
+            "title": "ExtractLinesByIndex",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "170",
+            "title": "ExtractLinesByIndex",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "173",
+            "title": "easy saveVideo",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          },
+          {
+            "node": "178",
+            "title": "段数",
+            "input": "",
+            "reason": "节点类型不在 object_info（缺少自定义节点）"
+          }
+        ]
+      },
+      "pageIds": [],
+      "preset": null,
+      "warnings": [
+        "检测到 8 个文本输入，已全部显示；默认主提示词为「User Prompt · #27」。"
+      ],
+      "archivedAt": null,
+      "createdAt": "2026-12-11T18:24:30.893Z",
+      "updatedAt": "2026-12-11T18:24:30.893Z"
+    }
+  ]
+}

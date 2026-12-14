@@ -1,0 +1,25 @@
+{
+  "format": "v8-bytecode+brotli",
+  "source": {
+    "file": "core.mjs",
+    "bytes": 2063399,
+    "sha256": "8e64b41cb62dd2abad908abda4d51df80e6fcc374f20a271579340512615afa9"
+  },
+  "artifact": {
+    "file": "core.jsc",
+    "bytes": 962747,
+    "sha256": "ae1bf7c3bceff818d39aec2a0626fe0375ecfa9ea665fa119dd56d6b5587294b"
+  },
+  "rawBytecodeBytes": 2705280,
+  "node": "24.18.0",
+  "v8": "13.6.233.17-node.50",
+  "buildFlags": [
+    "--predictable",
+    "--no-lazy",
+    "--no-flush-bytecode"
+  ],
+  "loader": {
+    "file": "core-loader.cjs",
+    "sha256": "306e0d2b0d2022d8876f889b8328f4277693c193fa2e3017dfa0a032970a10be"
+  }
+}

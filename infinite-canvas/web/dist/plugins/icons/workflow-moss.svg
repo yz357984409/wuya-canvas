@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="MOSS anime">
+  <rect width="48" height="48" rx="12" fill="#0f172a"/><rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="24" cy="23" r="10.5" fill="none" stroke="#f472b6" stroke-width="3"/>
+      <path d="M10.5 18c-1.8 5.2-1.2 10.6 2 14M37.5 18c1.8 5.2 1.2 10.6-2 14" fill="none" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="20" cy="22" r="2.1" fill="#fbcfe8"/>
+      <circle cx="28" cy="22" r="2.1" fill="#fbcfe8"/>
+      <path d="M21.5 28c1.6 1.2 3.4 1.2 5 0" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round"/>
+</svg>

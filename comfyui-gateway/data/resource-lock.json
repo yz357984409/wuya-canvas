@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "installed": {
+    "sage_h3": {
+      "version": "2026.11.18-3",
+      "target": "LLM/sageattention",
+      "size": 16871451,
+      "installedAt": "2026-12-07T23:11:13.804Z"
+    },
+    "qwenmultiangle": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-qwenmultiangle",
+      "size": 4559537,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "inpaint_cropandstitch": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-Inpaint-CropAndStitch",
+      "size": 161835,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "kjnodes": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/comfyui-kjnodes",
+      "size": 2634717,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "tespeed_moss": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/TE-Speed-MOSS",
+      "size": 245760,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_vdn_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-VDN-H3",
+      "size": 7313853,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_te_speed_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/TE-Speed-MiniMaxH3",
+      "size": 398955,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_audio_t8_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/minimax-h3-audio-t8",
+      "size": 6464467,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_yc_nodes": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-YCNodes-MiniMax-H3",
+      "size": 94573,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_selflift_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/comfyui-SelfLift",
+      "size": 330000,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_solattn_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-SolAttn_triton",
+      "size": 104848,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_trt_vae_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-H3VAE_TRT",
+      "size": 164610,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_vhs_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-VideoHelperSuite",
+      "size": 414305,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "prompt_llama_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-llama-cpp_vllm",
+      "size": 507412,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "prompt_florence_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-Florence2",
+      "size": 108099,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "prompt_te_man": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/TE_MAN",
+      "size": 74263373,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "prompt_llama_python": {
+      "version": "2026.11.18-3",
+      "target": "LLM/llama_cpp_python",
+      "size": 299142055,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "seedvr2_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-SeedVR2_VideoUpscaler",
+      "size": 2296099,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "viggle_remake_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-Viggle-Remake",
+      "size": 25959,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "seedvr2_dep_diffusers": {
+      "version": "2026.11.18-3",
+      "target": "SEEDVR2/runtime/seedvr2_dep_diffusers",
+      "size": 3554612,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "seedvr2_dep_rotary": {
+      "version": "2026.11.18-3",
+      "target": "SEEDVR2/runtime/seedvr2_dep_rotary",
+      "size": 5872,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "seedvr2_dep_omegaconf": {
+      "version": "2026.11.18-3",
+      "target": "SEEDVR2/runtime/seedvr2_dep_omegaconf",
+      "size": 254152,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "seedvr2_dep_opencv": {
+      "version": "2026.11.18-3",
+      "target": "SEEDVR2/runtime/seedvr2_dep_opencv",
+      "size": 38842521,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "seedvr2_dep_einops": {
+      "version": "2026.11.18-3",
+      "target": "SEEDVR2/runtime/seedvr2_dep_einops",
+      "size": 64359,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "qwen_angle_prompt": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/QwenAnglePrompt",
+      "size": 1200,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "krea2_edit_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/comfyui-krea2edit",
+      "size": 27009,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_fasth3_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/comfystreamerh3",
+      "size": 2600702,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_clipproj_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-ClipProj",
+      "size": 1838529,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "image3d_idol_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-Idol",
+      "size": 7173208,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "goohai_tools": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/Goohaitools-comfyui",
+      "size": 92008047,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "yue2_instrumental": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/yue2_instrumental",
+      "size": 46439,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "hyperflow_int8_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/comfyui_hyperflow_int8_nodes",
+      "size": 2324678,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "hyperflow_flash_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-HyperFlow-Flash",
+      "size": 641367,
+      "installedAt": "2026-12-07T23:30:01.003Z"
+    },
+    "h3_vae_onnx_decoder": {
+      "version": "2026.11.18-3",
+      "target": "vae/minimax_h3_vae_decoder.onnx",
+      "size": 1609440,
+      "installedAt": "2026-12-08T02:32:48.000Z"
+    },
+    "h3_vae_onnx_decoder_data": {
+      "version": "2026.11.18-3",
+      "target": "vae/minimax_h3_vae_decoder.onnx.data",
+      "size": 4847062144,
+      "installedAt": "2026-12-08T02:32:48.000Z"
+    },
+    "h3_vae_onnx_encoder": {
+      "version": "2026.11.18-3",
+      "target": "vae/minimax_h3_vae_encoder.onnx",
+      "size": 361041889,
+      "installedAt": "2026-12-08T02:32:48.000Z"
+    },
+    "h3_trt_vae_decoder_engine": {
+      "version": "2026.11.18-3",
+      "target": "vae/minimax_h3_vae_decoder.engine",
+      "size": 4856173116,
+      "installedAt": "2026-12-08T02:32:48.000Z"
+    },
+    "h3_trt_vae_encoder_engine": {
+      "version": "2026.11.18-3",
+      "target": "vae/minimax_h3_vae_encoder.engine",
+      "size": 362605148,
+      "installedAt": "2026-12-08T02:32:48.000Z"
+    },
+    "h3_vdn_stage_default_adapter": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/adapters/default/adapter_model.safetensors",
+      "size": 334026912,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "OmniSR_X4_DIV2K": {
+      "version": "2026.11.18-3",
+      "target": "upscale_models/OmniSR_X4_DIV2K.safetensors",
+      "sha256": "",
+      "size": 1697536,
+      "installedAt": "2026-12-08T03:21:39.220Z"
+    },
+    "taiyang_multiimage_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/TaiYang_MultiImage",
+      "size": 578995,
+      "installedAt": "2026-12-08T03:22:25.269Z"
+    },
+    "te_speed_qwen_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/TE-Speed-QwenImage21",
+      "size": 176358,
+      "installedAt": "2026-12-08T03:22:47.000Z"
+    },
+    "h3_vdn_stage_model": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/linear_branch/model.safetensors",
+      "size": 4279428112,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "h3_vdn_stage_turbo_adapter": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/adapters/turbo/adapter_model.safetensors",
+      "size": 851452696,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "h3_vdn_stage_spec": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/model_spec.json",
+      "size": 25705,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "h3_vdn_stage_metadata": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/metadata.json",
+      "size": 463,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "h3_vdn_stage_linear_config": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/linear_branch/config.json",
+      "size": 465,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "h3_vdn_stage_turbo_config": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/adapters/turbo/adapter_config.json",
+      "size": 22264,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "h3_vdn_stage_default_config": {
+      "version": "2026.11.18-3",
+      "target": "vdn/stage-dmd-step-250/adapters/default/adapter_config.json",
+      "size": 415,
+      "installedAt": "2026-12-08T03:43:55.000Z"
+    },
+    "krea2_promptstyler_node": {
+      "version": "2026.11.18-3",
+      "target": "custom_nodes/ComfyUI-Krea2-PromptStyler",
+      "size": 558921,
+      "installedAt": "2026-12-14T21:32:30.664Z"
+    },
+    "prompt_qwen_mmproj": {
+      "version": "2026.11.18-3",
+      "target": "LLM/mmproj-BF16.gguf",
+      "sha256": "853698ce7aa6c7ba732478bad280240969ddf7b0fcbf93900046f63903a83383",
+      "size": 921705024,
+      "installedAt": "2026-12-14T21:33:58.124Z"
+    }
+  },
+  "updatedAt": "2026-12-14T21:33:58.125Z"
+}

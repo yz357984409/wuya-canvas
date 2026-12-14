@@ -1,0 +1,1 @@
+var o="workflow-h3",e="H3 \u89C6\u9891\uFF08\u5DE5\u4F5C\u6D41\uFF09",t="1.0.1",n="H3 \u6B63\u5F0F\u89C6\u9891\uFF08VDN/\u65E0VDN\uFF09\u3001Viggle Remake \u4E0E HyperFlow\u3002",p=["canvas"];function r(){}export{r as apply,n as description,o as id,p as inject,e as name,t as version};

@@ -1,0 +1,73 @@
+{
+  "id": "free-card",
+  "name": "自由卡片",
+  "version": "1.1.1",
+  "kind": "feature",
+  "apiVersion": 1,
+  "defaultEnabled": false,
+  "description": "自由卡片节点、工作流绑定、参考图与生成；工作流库在画布侧栏。",
+  "engines": {
+    "canvas": ">=0.24",
+    "gateway": ">=0.24"
+  },
+  "client": {
+    "entry": "index.js",
+    "inject": [
+      "canvas"
+    ]
+  },
+  "gateway": {
+    "entry": "gateway/index.js",
+    "inject": [
+      "gateway"
+    ]
+  },
+  "contributes": {
+    "nodes": [
+      "free-card"
+    ],
+    "actions": [
+      "free-card:save"
+    ],
+    "sidebar": [
+      "library"
+    ],
+    "workflowPlacement": {
+      "image": [
+        "main"
+      ],
+      "video": [
+        "main"
+      ],
+      "other": []
+    },
+    "routes": [
+      "/api/free-workflows/sources",
+      "/api/free-workflows",
+      "/api/free-workflows/import",
+      "/api/free-workflows/:id",
+      "/api/free-workflows/:id/snapshots",
+      "/api/free-workflows/:id/snapshot",
+      "/api/free-workflows/:id/ui",
+      "/api/free-workflows/:id/graph",
+      "/api/free-workflows/:id/health",
+      "/api/free-workflows/:id/validate",
+      "/api/free-workflows/:id/params",
+      "/api/free-workflows/:id/open",
+      "/api/free-workflows/:id/sync",
+      "/api/free-workflows/:id"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "gateway"
+    ],
+    "secrets": "none",
+    "storage": "plugin",
+    "fs": "plugin"
+  },
+  "integrity": {
+    "sha256": null,
+    "signature": null
+  }
+}

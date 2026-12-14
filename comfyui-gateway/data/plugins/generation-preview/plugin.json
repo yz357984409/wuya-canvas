@@ -1,0 +1,45 @@
+{
+  "id": "generation-preview",
+  "name": "生成预览",
+  "version": "1.1.0",
+  "kind": "feature",
+  "apiVersion": 1,
+  "defaultEnabled": false,
+  "description": "生成中的采样预览：网关注入预览节点，画布由本插件显示当前图片/视频槽位的预览。",
+  "engines": {
+    "canvas": ">=0.24",
+    "gateway": ">=0.24"
+  },
+  "client": {
+    "entry": "index.js",
+    "inject": [
+      "canvas"
+    ]
+  },
+  "gateway": {
+    "entry": "gateway.js",
+    "inject": [
+      "gateway"
+    ]
+  },
+  "contributes": {
+    "overlays": [
+      "generation-preview:node-preview"
+    ],
+    "settings": [
+      "generation-preview"
+    ],
+    "resources": [
+      "kjnodes",
+      "h3_tiny_vae"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "gateway"
+    ],
+    "secrets": "none",
+    "storage": "plugin",
+    "fs": "none"
+  }
+}

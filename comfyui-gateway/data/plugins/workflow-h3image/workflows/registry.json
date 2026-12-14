@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "workflows": [
+    {
+      "id": "image-h3image",
+      "name": "image-h3image",
+      "label": "MiniMax H3-Image",
+      "type": "image",
+      "description": "MiniMax H3-Image：文生图 / 多图编辑；Realism 6 步、CFG1、原生约 16MP，最多 16 张参考图。",
+      "file": "image-h3image-t2i.json",
+      "variantLabels": {
+        "t2i": "文生图",
+        "edit": "多图编辑"
+      },
+      "bindings": {
+        "prompt": {
+          "node": "11",
+          "input": "value"
+        },
+        "seed": {
+          "node": "6",
+          "input": "seed",
+          "from": "params.seed",
+          "transform": "int",
+          "random": true
+        },
+        "width": {
+          "node": "4",
+          "input": "width",
+          "from": "size.width",
+          "transform": "snap32",
+          "default": 2048
+        },
+        "height": {
+          "node": "4",
+          "input": "height",
+          "from": "size.height",
+          "transform": "snap32",
+          "default": 2048
+        },
+        "refs": {
+          "node": "4",
+          "input": "images",
+          "from": "image",
+          "array": true,
+          "inputPrefix": "images.image_",
+          "indexBase": 1,
+          "min": 1,
+          "max": 16
+        }
+      },
+      "parameters": [
+        {
+          "key": "seed",
+          "label": "种子",
+          "type": "number",
+          "min": 1,
+          "max": 2147483647,
+          "step": 1,
+          "description": "留空每次随机"
+        }
+      ],
+      "resolutionTiers": [
+        {
+          "label": "4MP",
+          "pixels": 4194304
+        },
+        {
+          "label": "8MP",
+          "pixels": 8388608
+        },
+        {
+          "label": "16MP",
+          "pixels": 16777216
+        }
+      ],
+      "defaultTier": "16MP",
+      "variants": {
+        "t2i": {
+          "file": "image-h3image-t2i.json",
+          "label": "文生图",
+          "description": "官方 T2I：2048² 起，Realism 6 步 / CFG1（无 PE 扩写）",
+          "bindings": {
+            "prompt": {
+              "node": "11",
+              "input": "value"
+            },
+            "seed": {
+              "node": "6",
+              "input": "seed",
+              "from": "params.seed",
+              "transform": "int",
+              "random": true
+            },
+            "width": {
+              "node": "4",
+              "input": "width",
+              "from": "size.width",
+              "transform": "snap32",
+              "default": 2048
+            },
+            "height": {
+              "node": "4",
+              "input": "height",
+              "from": "size.height",
+              "transform": "snap32",
+              "default": 2048
+            }
+          }
+        },
+        "edit": {
+          "file": "image-h3image-edit.json",
+          "label": "多图编辑",
+          "description": "1–16 张参考图；第一张为目标图，prompt 用 <Picture N>；Realism 6 步；无 PE 扩写",
+          "bindings": {
+            "prompt": {
+              "node": "11",
+              "input": "value"
+            },
+            "seed": {
+              "node": "6",
+              "input": "seed",
+              "from": "params.seed",
+              "transform": "int",
+              "random": true
+            },
+            "width": {
+              "node": "4",
+              "input": "width",
+              "from": "size.width",
+              "transform": "snap32",
+              "default": 4096
+            },
+            "height": {
+              "node": "4",
+              "input": "height",
+              "from": "size.height",
+              "transform": "snap32",
+              "default": 4096
+            },
+            "refs": {
+              "node": "4",
+              "input": "images",
+              "from": "image",
+              "array": true,
+              "inputPrefix": "images.image_",
+              "indexBase": 1,
+              "min": 1,
+              "max": 16
+            }
+          }
+        }
+      },
+      "defaults": {},
+      "presets": {},
+      "stepPlan": {
+        "total": 6,
+        "steps": {
+          "6": 6
+        },
+        "absolute": {}
+      },
+      "lora": null,
+      "importedAt": "2026-11-11T00:00:00.000Z",
+      "source": {
+        "kind": "path",
+        "path": "C:\\Users\\Administrator\\Documents\\Qoder\\2026-10-24\\07842353\\comfyui-gateway\\workflows\\image-h3image-t2i.json"
+      },
+      "order": 260,
+      "tierLimits": {
+        "maxPixels": 16777216,
+        "maxEdge": 8192
+      },
+      "editDefaultTier": "4MP",
+      "placement": [
+        "main"
+      ]
+    }
+  ]
+}

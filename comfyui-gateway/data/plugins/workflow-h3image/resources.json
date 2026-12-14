@@ -1,0 +1,32 @@
+{
+    "schema": 1,
+    "resources": [
+        {
+            "id": "h3_realism_node",
+            "type": "node",
+            "label": "ComfyUI-H3-Realism 节点",
+            "target": "custom_nodes/ComfyUI-H3-Realism",
+            "size": 6840000,
+            "license": "见上游",
+            "note": "提供 H3RealismKSampler / H3RealismEmptyPicture；H3-Image 文生图与编辑必需；安装后重启 ComfyUI。",
+            "provides": [
+                "H3RealismKSampler",
+                "H3RealismSampler",
+                "H3RealismSigmas",
+                "H3RealismEmptyPicture",
+                "H3RealismResolutionSelector"
+            ],
+            "sources": [
+                {
+                    "url": "https://ghfast.top/https://github.com/igorls/comfyui-h3-sampler/archive/refs/heads/main.zip",
+                    "label": "国内加速"
+                },
+                {
+                    "url": "https://github.com/igorls/comfyui-h3-sampler/archive/refs/heads/main.zip",
+                    "label": "GitHub"
+                }
+            ]
+        }
+    ],
+    "packs": []
+}

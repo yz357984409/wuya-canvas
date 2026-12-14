@@ -1,0 +1,145 @@
+{
+    "id": "model3d",
+    "name": "3D 模型与场景",
+    "version": "1.1.1",
+    "kind": "mixed",
+    "apiVersion": 1,
+    "defaultEnabled": false,
+    "description": "图片转 3D 场景：H3-Image 全景扩图 + Qwen 接缝修复。",
+    "engines": {
+        "canvas": ">=0.24",
+        "gateway": ">=0.24",
+        "comfyui": ">=0.44"
+    },
+    "client": {
+        "inject": [
+            "canvas"
+        ],
+        "entry": "index.js"
+    },
+    "gateway": {
+        "entry": "gateway.js",
+        "inject": [
+            "gateway"
+        ]
+    },
+    "contributes": {
+        "nodes": [
+            "model3d"
+        ],
+        "actions": [
+            "model3d.create"
+        ],
+        "dialogs": [
+            "model3d.chooser"
+        ],
+        "routes": [
+            "/v1/images/scene3d"
+        ],
+        "workflows": [
+            "image-scene-3d",
+            "image-scene3d-pano",
+            "image-scene3d-seam"
+        ],
+        "resources": [
+            "image3d-scene",
+            "h3-image",
+            "qwen21",
+            "kjnodes",
+            "goohai_tools",
+            "te_speed_qwen_node"
+        ]
+    },
+    "models": [
+        {
+            "slot": "h3_image_unet",
+            "label": "H3-Image 主干",
+            "scope": [
+                "panorama"
+            ],
+            "anyOf": [
+                {
+                    "resource": "h3_image_unet_pruned_int8_convrot",
+                    "label": "H3-Image int8"
+                }
+            ]
+        },
+        {
+            "slot": "h3_te",
+            "label": "H3 文本编码器",
+            "scope": [
+                "panorama"
+            ],
+            "anyOf": [
+                {
+                    "resource": "h3_te_qwen3vl_32b_int8_convrot",
+                    "label": "Qwen3-VL-32B int8"
+                }
+            ]
+        },
+        {
+            "slot": "h3_vae",
+            "label": "H3-Image VAE",
+            "scope": [
+                "panorama"
+            ],
+            "anyOf": [
+                {
+                    "resource": "h3_image_vae_fp16",
+                    "label": "H3-Image VAE"
+                }
+            ]
+        },
+        {
+            "slot": "qwen_unet",
+            "label": "Qwen 2.1 主干",
+            "scope": [
+                "panorama"
+            ],
+            "anyOf": [
+                {
+                    "resource": "qwen_image_2.1_turbo_int8_convrot",
+                    "label": "Qwen 2.1 turbo int8"
+                }
+            ]
+        },
+        {
+            "slot": "qwen_te",
+            "label": "Qwen 2.1 文本编码器",
+            "scope": [
+                "panorama"
+            ],
+            "anyOf": [
+                {
+                    "resource": "qwen3vl_8b_int8_convrot",
+                    "label": "Qwen3-VL-8B int8"
+                }
+            ]
+        },
+        {
+            "slot": "qwen_vae",
+            "label": "Qwen 2.1 VAE",
+            "scope": [
+                "panorama"
+            ],
+            "anyOf": [
+                {
+                    "resource": "qwen_image_2.1_vae_bf16",
+                    "label": "Qwen 2.1 VAE bf16"
+                }
+            ]
+        }
+    ],
+    "permissions": {
+        "network": [
+            "gateway"
+        ],
+        "secrets": "none",
+        "storage": "plugin",
+        "fs": "none"
+    },
+    "integrity": {
+        "sha256": null,
+        "signature": null
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "schema": 1,
+    "resources": [
+        {
+            "id": "rife_node",
+            "type": "node",
+            "label": "ComfyUI-Frame-Interpolation（RIFE）",
+            "target": "custom_nodes/ComfyUI-Frame-Interpolation",
+            "size": 56204907,
+            "license": "见上游",
+            "note": "提供 RIFE VFI；视频插帧 2×/3× 必需，安装后重启 ComfyUI。节点包自带 rife49.pth；若缺失，首次运行会尝试补齐或自行搜索。",
+            "provides": [
+                "RIFE VFI"
+            ],
+            "sources": [
+                {
+                    "url": "https://ghfast.top/https://github.com/Fannovel16/ComfyUI-Frame-Interpolation/archive/refs/heads/main.zip",
+                    "label": "国内加速"
+                },
+                {
+                    "url": "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation/archive/refs/heads/main.zip",
+                    "label": "GitHub"
+                }
+            ]
+        },
+        {
+            "id": "qwen_image_2.1_bf16",
+            "type": "model",
+            "label": "Qwen Image 2.1 bf16 底模（视频编辑预览）",
+            "target": "diffusion_models/qwen_image_2.1_bf16.safetensors",
+            "size": 14230284584,
+            "license": "见上游（Qwen Image 2.1）",
+            "note": "OLDX/Qwen 视频编辑预览底模；优先 ModelScope。",
+            "sources": [
+                {
+                    "url": "https://www.modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/diffusion_models/qwen_image_2.1_bf16.safetensors",
+                    "label": "ModelScope"
+                },
+                {
+                    "url": "https://hf-mirror.com/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_bf16.safetensors",
+                    "label": "hf-mirror"
+                }
+            ]
+        },
+        {
+            "id": "p_q_image_2.1_6_steps",
+            "type": "model",
+            "label": "Qwen 2.1 6 步加速 LoRA（视频编辑预览）",
+            "target": "loras/p_q_image_2.1_6_steps_v0.2_comfyui_bf16.safetensors",
+            "size": 344061256,
+            "license": "见上游",
+            "downloadable": false,
+            "note": "视频编辑预览链使用；未找到可确认的国内下载源，请自行搜索同名 LoRA。"
+        },
+        {
+            "id": "oldx_qwen21_character_replace",
+            "type": "model",
+            "label": "OldX Qwen 2.1 人物替换 LoRA",
+            "target": "loras/oldx-qwen2.1人物替换.safetensors",
+            "size": 159436400,
+            "license": "见上游",
+            "downloadable": false,
+            "note": "视频编辑预览链使用；未找到可确认的国内下载源，请自行搜索同名 LoRA。"
+        }
+    ],
+    "packs": []
+}

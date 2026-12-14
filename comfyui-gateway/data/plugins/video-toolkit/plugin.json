@@ -1,0 +1,67 @@
+{
+  "id": "video-toolkit",
+  "name": "视频便捷工具包",
+  "version": "1.2.1",
+  "kind": "feature",
+  "apiVersion": 1,
+  "defaultParams": {
+    "viggleMode": "swap"
+  },
+  "defaultEnabled": true,
+  "description": "视频卡悬浮栏：视频编辑、RIFE 插帧 2×、视频超分；首尾帧/当前帧在右键菜单；多参生视频支持参考加速（设置→偏好设置开关）。",
+  "engines": {
+    "canvas": ">=0.24",
+    "gateway": ">=0.24",
+    "comfyui": ">=0.44"
+  },
+  "client": {
+    "entry": "index.js",
+    "inject": [
+      "canvas"
+    ]
+  },
+  "contributes": {
+    "actions": [
+      "video-toolkit.edit",
+      "video-toolkit.interpolate-2x",
+      "video-toolkit.upscale"
+    ],
+    "contextMenu": [
+      "video-toolkit.frame-first",
+      "video-toolkit.frame-last",
+      "video-toolkit.frame-current"
+    ],
+    "videoTransforms": [
+      "video-toolkit:reference-acceleration",
+      "video-toolkit:viggle-request"
+    ],
+    "preferences": [
+      "video-toolkit:reference-acceleration"
+    ],
+    "resources": [
+      "upscale",
+      "h3",
+      "qwen21",
+      "seedvr2_node",
+      "h3_vhs_node",
+      "rife_node",
+      "qwen_image_2.1_bf16",
+      "p_q_image_2.1_6_steps",
+      "oldx_qwen21_character_replace"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "gateway"
+    ],
+    "secrets": "none",
+    "storage": "plugin",
+    "fs": "plugin"
+  },
+  "gateway": {
+    "entry": "gateway/index.js",
+    "inject": [
+      "gateway"
+    ]
+  }
+}

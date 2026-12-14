@@ -1,0 +1,605 @@
+{
+ "title": "陆判",
+ "plan": {
+  "cast_summary": "ancient Chinese scholar Zhu Erdan and the underworld judge Lu Pan, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, candlelit",
+  "_style": "",
+  "assets": [
+   {
+    "name": "朱尔旦",
+    "type": "角色",
+    "desc": "汶上清瘦书生，青布方巾，青灰交领直裰",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body, never only three figures), front / strict 90-degree side / back full-body views of the SAME young male scholar, sallow thin face, plain humble features with a hint of cunning, willow brows, sharp phoenix eyes, minimalist nose, thin lips, black hair in a blue cloth Confucian cap, faded blue-grey cross-collar hanfu scholar robe, plain sash, cloth shoes, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, flat saturated mineral-pigment fills, NOT modern Japanese anime, NOT big-eyed manga, NOT 3D shading, NOT photorealistic, realistic adult body proportions about 9 heads tall, long legs, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "陆判",
+    "type": "角色",
+    "desc": "赤面虬髯阴司判官，玄黑描金云鹤官袍",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body), front / strict 90-degree side / back full-body views of the SAME red-faced bearded Underworld Judge, middle-aged imposing man, thick brows, sharp phoenix eyes, full curly black beard, faint golden glow on forehead, black judge's futou hat with spread wings, black robe with gold crane-and-cloud embroidery and jade belt, black boots, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, flat saturated mineral-pigment fills, NOT modern Japanese anime, NOT 3D shading, realistic adult body proportions about 9 heads tall, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "佩兰·丑脸",
+    "type": "角色",
+    "desc": "朱妻，面容粗陋身形纤细，靛蓝襦裙",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body), front / strict 90-degree side / back full-body views of the SAME slender young woman with a plain coarse face (broad face, thick brows, small eyes, full lips, sallow skin), gentle kind expression, black double buns with a wooden hairpin, indigo coarse-cloth cross-collar ruqun skirt, plain apron, cloth shoes, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, realistic adult body proportions about 9 heads tall, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "佩兰·绝色",
+    "type": "角色",
+    "desc": "换头后的佩兰，同身形服装仅换绝色脸",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body), IDENTICAL body, hairstyle and indigo ruqun outfit as the plain-faced version, front / strict 90-degree side / back full-body views of the SAME slender young woman, face replaced by an exquisite beauty (oval face, long upswept phoenix eyes, willow brows, cherry lips, fair jade skin), slightly uneasy expression, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, realistic adult body proportions about 9 heads tall, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "吴侍御",
+    "type": "角色",
+    "desc": "丧女之父，五十余岁官员，绛紫官袍",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body), front / strict 90-degree side / back full-body views of the SAME middle-aged official father, square face, thick mustache and beard, stern grieving brow, black wusha official hat, deep purple round-collar robe with gold chest emblem and jade belt, black boots, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, realistic adult body proportions about 9 heads tall, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "同窗甲",
+    "type": "角色",
+    "desc": "文会嘲讽者，锦衣书生执折扇",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body), front / strict 90-degree side / back full-body views of the SAME vain young scholar, fair face, thin lips, frivolous mocking eyes, square cloth cap, azurite brocade cross-collar robe with gold-trimmed border, holding a folding fan, cloth shoes, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, realistic adult body proportions about 9 heads tall, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "道士",
+    "type": "角色",
+    "desc": "王道长，羽衣道人背拂尘额朱砂",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body), front / strict 90-degree side / back full-body views of the SAME lean middle-aged Taoist priest, long beard, piercing eyes, cinnabar mark on forehead, moon-white Daoist robe under a grey crane-feather mantle, cord sash, cloud shoes, horsetail whisk on back, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, realistic adult body proportions about 9 heads tall, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "朱子",
+    "type": "角色",
+    "desc": "朱尔旦之子，十二三岁少年书生",
+    "prompt": "character design sheet, four-view turnaround, a separate large head-and-shoulders front close-up as the first left panel (FOUR panels total = 1 close-up + 3 full-body), front / strict 90-degree side / back full-body views of the SAME boy scholar aged 12-13, delicate bright features with insight, blue cloth straight robe, square cap, cloth shoes, Shanghai Animation Film Studio vivid gongbi heavy-color style, iron-wire ink outlines, gold-line detailing, realistic boy proportions, NOT chibi, flat pure white seamless background, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "铜镜",
+    "type": "道具",
+    "desc": "青铜手持镜",
+    "prompt": "single object product shot, the item alone centered on a flat pure white seamless background, an antique Chinese bronze hand mirror, circular, oxidized bronze rim with taotie and cloud patterns and a small knob at the back, slightly tarnished reflective face, Shanghai Animation Film Studio gongbi heavy-color, iron-wire ink outlines, gold-line detailing, no people, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "阴司陆氏黑玉印",
+    "type": "道具",
+    "desc": "阴司陆氏黑玉官印",
+    "prompt": "single object product shot, the item alone centered on a flat pure white seamless background, a small black-jade seal stamp of the Underworld Lu clan, square base, carved beast-knob handle, faint crimson glow in the engraved seal face, Shanghai Animation Film Studio gongbi heavy-color, iron-wire ink outlines, gold-line detailing, no people, no shadow, even lighting, 16:9"
+   },
+   {
+    "name": "文会堂",
+    "type": "场景",
+    "desc": "明代文会厅堂",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, ancient Chinese Ming-dynasty literary gathering hall interior, long wooden tables and benches, brushes ink stone and paper, a hanging wooden plaque, flickering candlesticks, night visible outside the lattice window, ink-wash and gongbi heavy-color, candlelit warm-dark tone, aged silk grain, cinematic wide, 16:9"
+   },
+   {
+    "name": "城隍庙·酒肆",
+    "type": "场景",
+    "desc": "城隍庙与酒肆",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, night scene of an ancient Chinese City-God temple gate and inner hall with a stern judge statue, red candles and tall incense, beside it a dim tavern with wooden tables and wine jars, ink-wash and gongbi heavy-color, candlelit warm-dark tone, aged silk grain, cinematic wide, 16:9"
+   },
+   {
+    "name": "朱家书房",
+    "type": "场景",
+    "desc": "清贫书生书房",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, a poor young scholar's study, wooden bookshelf, desk, a bronze mirror, an oil lamp, bamboo curtain, a moonlit window, ink-wash and gongbi heavy-color, candlelit warm-dark tone, aged silk grain, cinematic wide, 16:9"
+   },
+   {
+    "name": "朱家内室",
+    "type": "场景",
+    "desc": "夜室内木榻罗帐",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, an ancient Chinese bedroom interior at night, wooden couch with gauze canopy, a bronze mirror, candlesticks, warm-dark intimate light, ink-wash and gongbi heavy-color, aged silk grain, cinematic wide, 16:9"
+   },
+   {
+    "name": "吴府灵堂",
+    "type": "场景",
+    "desc": "缟素灵堂棺木",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, a mourning hall draped in white, white banners, a wooden coffin, eternal lamps, funeral couplets, an incense burner, cold somber tone, ink-wash and gongbi heavy-color, aged silk grain, cinematic wide, 16:9"
+   },
+   {
+    "name": "公堂",
+    "type": "场景",
+    "desc": "衙门公堂",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, an ancient Chinese yamen court hall, a hanging plaque reading just judgement, a striking block on the desk, runners' positions on both sides, stone pillars, stern imposing atmosphere, ink-wash and gongbi heavy-color, aged silk grain, cinematic wide, 16:9"
+   },
+   {
+    "name": "阴司判官署",
+    "type": "场景",
+    "desc": "幽暗阴司大殿",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, a dark Underworld judge's court, a great desk, the book of life and death, a red brush, rows of eerie candle flames, a black-jade seal, drifting mist, ink-wash and gongbi heavy-color, cold dark tone, aged silk grain, cinematic wide, 16:9"
+   },
+   {
+    "name": "街市·朱家宅门",
+    "type": "场景",
+    "desc": "明代街市与宅门",
+    "prompt": "environment concept art, the location alone in frame, empty establishing shot, no people, an ancient Chinese Ming-dynasty street with an examination-announcement wall and the gate of the Zhu residence, hanging lanterns, bluestone road, distant snowy hills, ink-wash and gongbi heavy-color, aged silk grain, cinematic wide, 16:9"
+   }
+  ],
+  "episodes": [
+   {
+    "title": "第一幕 文会受辱·换心",
+    "synopsis": "第一幕 文会受辱·换心",
+    "shots": [
+     {
+      "desc": "同窗甲掷判卷「朱氏子愚」，哄堂 ",
+      "shot_size": "全",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "同窗甲: 这五字，主考亲批！",
+      "characters": "朱尔旦,同窗甲,文会堂",
+      "prompt": "wide establishing shot, 同窗甲掷判卷「朱氏子愚」，哄堂，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "朱尔旦攥拳涨红，烛影 ",
+      "shot_size": "特",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "朱尔旦: 好……好一个愚字。",
+      "characters": "朱尔旦",
+      "prompt": "extreme close-up, 朱尔旦攥拳涨红，烛影，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "夜路城隍庙，朱尔旦仰看陆判神像 ",
+      "shot_size": "远",
+      "camera": "拉",
+      "duration": 5,
+      "dialogue": "朱尔旦: 你个泥胎，可肯陪我喝一杯？",
+      "characters": "朱尔旦,陆判,城隍庙·酒肆",
+      "prompt": "extreme long shot, 夜路城隍庙，朱尔旦仰看陆判神像，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "酒肆对坐斟酒，空像 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "朱尔旦: 判官兄，三杯。",
+      "characters": "朱尔旦,陆判,城隍庙·酒肆",
+      "prompt": "medium shot, 酒肆对坐斟酒，空像，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "赤面虬髯陆判睁眼现身 ",
+      "shot_size": "特",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "陆判: 世人皆怕我，唯你敢敬酒。",
+      "characters": "陆判",
+      "prompt": "extreme close-up, 赤面虬髯陆判睁眼现身，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "二人痛饮，朱醉拍案 ",
+      "shot_size": "中",
+      "camera": "缓拉",
+      "duration": 5,
+      "dialogue": "朱尔旦: 我愚，科举无望，此生完了。",
+      "characters": "朱尔旦,城隍庙·酒肆,朱家书房",
+      "prompt": "medium shot, 二人痛饮，朱醉拍案，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "陆判眯眼 ",
+      "shot_size": "中",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "陆判: 愚，可医。你，敢不敢？",
+      "characters": "陆判",
+      "prompt": "medium shot, 陆判眯眼，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "写意剖腹换入清冷光团，不见血 ",
+      "shot_size": "特",
+      "camera": "移",
+      "duration": 5,
+      "dialogue": "陆判: 才愚可换，心贪难医。这颗，算计心。",
+      "characters": "陆判,朱家书房",
+      "prompt": "extreme close-up, 写意剖腹换入清冷光团，不见血，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "天明朱尔旦摸胸恍然 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "朱尔旦: 我脑子里，全是文章！",
+      "characters": "朱尔旦",
+      "prompt": "medium shot, 天明朱尔旦摸胸恍然，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "挥笔成文，眼神骤变 ",
+      "shot_size": "特",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "陆判画外: 止步举人，莫入京城，藏拙守穷。",
+      "characters": "陆判,文会堂",
+      "prompt": "extreme close-up, 挥笔成文，眼神骤变，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "街榜，报喜人高喊 ",
+      "shot_size": "全",
+      "camera": "拉",
+      "duration": 5,
+      "dialogue": "报喜人: 朱老爷高中解元！",
+      "characters": "朱尔旦,同窗甲,街市·朱家宅门",
+      "prompt": "wide establishing shot, 街榜，报喜人高喊，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "同窗甲堆笑，朱冷淡 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "朱尔旦: 你也知我有眼无珠？",
+      "characters": "朱尔旦,同窗甲,文会堂",
+      "prompt": "medium shot, 同窗甲堆笑，朱冷淡，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "归家见发妻佩兰，眉微皱 ",
+      "shot_size": "中",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "朱尔旦: 我求的不是聪明，是让人看得起。",
+      "characters": "朱尔旦,佩兰·绝色,街市·朱家宅门",
+      "prompt": "medium shot, 归家见发妻佩兰，眉微皱，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     }
+    ]
+   },
+   {
+    "title": "第二幕 换头·命案·攀附",
+    "synopsis": "第二幕 换头·命案·攀附",
+    "shots": [
+     {
+      "desc": "朱再访陆判长跪 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "朱尔旦: 判官能换我心，可否换我妻之面？",
+      "characters": "朱尔旦,陆判,佩兰·绝色",
+      "prompt": "medium shot, 朱再访陆判长跪，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "陆判沉吟，朱笔一点 ",
+      "shot_size": "特",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "陆判: 换头，要命。你想清楚了？",
+      "characters": "朱尔旦,陆判,阴司判官署",
+      "prompt": "extreme close-up, 陆判沉吟，朱笔一点，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "吴府灵堂，美人停灵，阖府缟素 ",
+      "shot_size": "远",
+      "camera": "摇",
+      "duration": 5,
+      "dialogue": "仆画外: 小姐没了——",
+      "characters": "佩兰·绝色,吴侍御,吴府灵堂",
+      "prompt": "extreme long shot, 吴府灵堂，美人停灵，阖府缟素，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "陆判黑影掠上屋檐，不见血 ",
+      "shot_size": "全",
+      "camera": "移",
+      "duration": 5,
+      "dialogue": "陆判: 借你一貌，成全一段因果。",
+      "characters": "陆判",
+      "prompt": "wide establishing shot, 陆判黑影掠上屋檐，不见血，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "朱家内室佩兰颈际光纹缝合 ",
+      "shot_size": "特",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "陆判: 这脸，是别人拚死的。",
+      "characters": "朱尔旦,陆判,佩兰·绝色,朱家内室",
+      "prompt": "extreme close-up, 朱家内室佩兰颈际光纹缝合，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "天明佩兰对镜惊见绝色 ",
+      "shot_size": "特",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "佩兰: 这……这是我？",
+      "characters": "佩兰·绝色,铜镜",
+      "prompt": "extreme close-up, 天明佩兰对镜惊见绝色，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "朱推门怔住狂喜，佩兰不安 ",
+      "shot_size": "中",
+      "camera": "缓拉",
+      "duration": 5,
+      "dialogue": "佩兰: 我怎的不认得自己了。",
+      "characters": "朱尔旦,佩兰·绝色,街市·朱家宅门",
+      "prompt": "medium shot, 朱推门怔住狂喜，佩兰不安，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "邻妇围观啧叹 ",
+      "shot_size": "全",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "邻妇: 丑妻一夜成了第一美人！",
+      "characters": "佩兰·绝色,同窗甲",
+      "prompt": "wide establishing shot, 邻妇围观啧叹，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "吴府老仆猛停步死盯 ",
+      "shot_size": "近",
+      "camera": "急推",
+      "duration": 5,
+      "dialogue": "老仆: 这不是我家小姐的脸！",
+      "characters": "吴侍御,吴府灵堂",
+      "prompt": "close-up shot, 吴府老仆猛停步死盯，急推，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "老仆跪报，吴侍御拍案 ",
+      "shot_size": "中",
+      "camera": "移",
+      "duration": 5,
+      "dialogue": "吴侍御: 妖术！换头的贼！告！",
+      "characters": "吴侍御,朱家书房",
+      "prompt": "medium shot, 老仆跪报，吴侍御拍案，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "公堂威猛，朱被押跪 ",
+      "shot_size": "远",
+      "camera": "拉",
+      "duration": 5,
+      "dialogue": "吴侍御: 他以邪术窃我女首！",
+      "characters": "朱尔旦,吴侍御,公堂",
+      "prompt": "extreme long shot, 公堂威猛，朱被押跪，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "朱跪辩，佩兰出堂从容 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "佩兰: 头虽易，心未改，旧疤可验。",
+      "characters": "朱尔旦,佩兰·绝色,公堂",
+      "prompt": "medium shot, 朱跪辩，佩兰出堂从容，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "师爷低语，吴怒极 ",
+      "shot_size": "中",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "吴侍御: 难道我认不得亲生女儿！",
+      "characters": "吴侍御,朱子,公堂",
+      "prompt": "medium shot, 师爷低语，吴怒极，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "夜，朱伏案自语 ",
+      "shot_size": "中",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "朱尔旦: 判官……这事，你早算到了？",
+      "characters": "朱尔旦,陆判,朱家书房",
+      "prompt": "medium shot, 夜，朱伏案自语，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     }
+    ]
+   },
+   {
+    "title": "第三幕 阴司真相·因果·画皮钩",
+    "synopsis": "第三幕 阴司真相·因果·画皮钩",
+    "shots": [
+     {
+      "desc": "阴司陆判执卷，生死簿摊开 ",
+      "shot_size": "全",
+      "camera": "移",
+      "duration": 5,
+      "dialogue": "陆判: 你来了。坐。",
+      "characters": "陆判,阴司判官署",
+      "prompt": "wide establishing shot, 阴司陆判执卷，生死簿摊开，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "簿上有名，朱惊 ",
+      "shot_size": "特",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "朱尔旦: 这簿上……有我？",
+      "characters": "朱尔旦,阴司判官署",
+      "prompt": "extreme close-up, 簿上有名，朱惊，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "陆判缓缓揭底 ",
+      "shot_size": "中",
+      "camera": "缓拉",
+      "duration": 5,
+      "dialogue": "陆判: 换心、换头——你每步都在我算计里。",
+      "characters": "陆判",
+      "prompt": "medium shot, 陆判缓缓揭底，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "朱惊，陆判转冷 ",
+      "shot_size": "近",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "陆判: 我要吴侍御偿命。你，是刀。",
+      "characters": "朱尔旦,陆判,吴侍御",
+      "prompt": "close-up shot, 朱惊，陆判转冷，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "簿页燃起现「善终」二字 ",
+      "shot_size": "特",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "陆判: 你我酒肉情，到此为止。",
+      "characters": "陆判,阴司判官署",
+      "prompt": "extreme close-up, 簿页燃起现「善终」二字，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "朱跪求，陆判背身挥袖 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "陆判: 回去。藏好那枚黑玉印。",
+      "characters": "朱尔旦,陆判,阴司陆氏黑玉印",
+      "prompt": "medium shot, 朱跪求，陆判背身挥袖，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "梦醒见佩兰安睡，怔 ",
+      "shot_size": "全",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "朱尔旦: 才也貌也，皆外物。我险丧尽。",
+      "characters": "朱尔旦,佩兰·绝色,朱家内室",
+      "prompt": "wide establishing shot, 梦醒见佩兰安睡，怔，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "次日往吴府低头 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "朱尔旦: 岳父，此事……是我之罪。",
+      "characters": "朱尔旦,吴侍御,街市·朱家宅门",
+      "prompt": "medium shot, 次日往吴府低头，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "朱归家对镜忽陌生 ",
+      "shot_size": "近",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "朱尔旦: 这脸这心，到底哪个是我？",
+      "characters": "朱尔旦,铜镜,街市·朱家宅门",
+      "prompt": "close-up shot, 朱归家对镜忽陌生，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "三年后朱病卧枯槁，佩兰侍 ",
+      "shot_size": "远",
+      "camera": "拉",
+      "duration": 5,
+      "dialogue": "朱尔旦: 我算计一生，谁又算计了我？",
+      "characters": "朱尔旦,佩兰·绝色",
+      "prompt": "extreme long shot, 三年后朱病卧枯槁，佩兰侍，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "风雪夜陆判现身榻前 ",
+      "shot_size": "全",
+      "camera": "移",
+      "duration": 5,
+      "dialogue": "陆判: 朱尔旦，数尽。随我走一遭。",
+      "characters": "朱尔旦,陆判,朱家内室,街市·朱家宅门",
+      "prompt": "wide establishing shot, 风雪夜陆判现身榻前，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "陆判扶魂似笑非笑 ",
+      "shot_size": "特",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "陆判: 我判的，从来不是命——是你的心。",
+      "characters": "陆判",
+      "prompt": "extreme close-up, 陆判扶魂似笑非笑，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "阴司朱子伏案露慧光 ",
+      "shot_size": "中",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "陆判: 你儿，亦我故交，日后我当护之。",
+      "characters": "朱尔旦,陆判,朱子,朱家书房,阴司判官署",
+      "prompt": "medium shot, 阴司朱子伏案露慧光，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "陆判袖中黑玉印一闪 ",
+      "shot_size": "特",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "陆判: 这印，该物归原主了。",
+      "characters": "陆判,阴司陆氏黑玉印",
+      "prompt": "extreme close-up, 陆判袖中黑玉印一闪，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "阳间佩兰抚孤灯 ",
+      "shot_size": "远",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "佩兰: 他走了，倒落个干净。",
+      "characters": "朱尔旦,佩兰·绝色",
+      "prompt": "extreme long shot, 阳间佩兰抚孤灯，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "空书房旧神像香冷，王道长推门 ",
+      "shot_size": "全",
+      "camera": "移",
+      "duration": 5,
+      "dialogue": "道士: 陆判的印，怎落在朱家？",
+      "characters": "朱尔旦,陆判,道士,阴司陆氏黑玉印,城隍庙·酒肆,朱家书房,街市·朱家宅门",
+      "prompt": "wide establishing shot, 空书房旧神像香冷，王道长推门，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "道士拾印神色一变，剑气隐现 ",
+      "shot_size": "中",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "道士: 阴司陆氏……他还没死心。",
+      "characters": "朱尔旦,道士,阴司陆氏黑玉印,阴司判官署",
+      "prompt": "medium shot, 道士拾印神色一变，剑气隐现，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "道士驻足看朱子 ",
+      "shot_size": "中",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "道士: 心有慧光，像他爹，又不像。",
+      "characters": "朱尔旦,道士,朱子",
+      "prompt": "medium shot, 道士驻足看朱子，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "道士俯身看文章摇头 ",
+      "shot_size": "中",
+      "camera": "移",
+      "duration": 5,
+      "dialogue": "道士: 好文章。可惜字里全是算计。",
+      "characters": "道士",
+      "prompt": "medium shot, 道士俯身看文章摇头，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "道士望城隍庙 ",
+      "shot_size": "全",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "道士: 陆判私印现世，他要借朱家再下一局。",
+      "characters": "朱尔旦,陆判,道士,阴司陆氏黑玉印,城隍庙·酒肆",
+      "prompt": "wide establishing shot, 道士望城隍庙，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "陆判神像眼缝透红光 ",
+      "shot_size": "特",
+      "camera": "缓推",
+      "duration": 5,
+      "dialogue": "道士: 上一回换我心腹，这回我陪你算到底。",
+      "characters": "陆判,道士,城隍庙·酒肆",
+      "prompt": "extreme close-up, 陆判神像眼缝透红光，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "神像嘴角缓缓勾起一抹笑 ",
+      "shot_size": "特",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "陆判画外: 王道长，别来无恙？",
+      "characters": "陆判,道士,城隍庙·酒肆",
+      "prompt": "extreme close-up, 神像嘴角缓缓勾起一抹笑，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "道士与神像隔空对峙，烛火齐灭 ",
+      "shot_size": "远",
+      "camera": "急拉",
+      "duration": 5,
+      "dialogue": "道士画外: 这一局，才刚开始。",
+      "characters": "陆判,道士,城隍庙·酒肆",
+      "prompt": "extreme long shot, 道士与神像隔空对峙，烛火齐灭，急拉，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "阴司判官案朱笔落下，生死簿合拢 ",
+      "shot_size": "中",
+      "camera": "推",
+      "duration": 5,
+      "dialogue": "陆判画外: 换心者得慧，换貌者得宠，独换不得一个知足。下一篇，该轮到一张皮了。",
+      "characters": "朱尔旦,陆判,朱家书房,阴司判官署",
+      "prompt": "medium shot, 阴司判官案朱笔落下，生死簿合拢，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     },
+     {
+      "desc": "片尾预告字卡 ",
+      "shot_size": "字卡",
+      "camera": "固定",
+      "duration": 5,
+      "dialogue": "下篇·画皮",
+      "characters": "",
+      "prompt": "title card, 片尾预告字卡，字卡景，ancient Chinese Ming dynasty, Shanghai Animation Film Studio gongbi heavy-color, ink-wash, iron-wire outlines, candlelit warm-dark tone, no blood, cinematic, 16:9"
+     }
+    ]
+   }
+  ]
+ }
+}
