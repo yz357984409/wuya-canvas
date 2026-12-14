@@ -37,3 +37,6 @@ index-DRTkV5q_.js
 .DS_Store
 Thumbs.db
 comfyui-gateway/data/setup-status.json
+
+# dead bundles superseded by live index-DRTkV5q3.js
+index-DRTkV5q2.js
